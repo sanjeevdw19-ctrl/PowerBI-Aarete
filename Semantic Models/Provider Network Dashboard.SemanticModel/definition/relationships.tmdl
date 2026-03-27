@@ -1,0 +1,133 @@
+relationship 5a0bfece-70c4-482f-a641-a05537b156fa
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Provider/POS.NETWORK_EFFECTIVE_DT
+	toColumn: LocalDateTable_c915003f-29f7-4e1e-8f53-24ab9d4c6b7c.Date
+
+relationship 15524428-97d8-47fd-8b10-79ab751b0f7c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Provider/POS.NETWORK_END_DT
+	toColumn: LocalDateTable_4d770a4a-1e38-409d-809f-7f333fc7305c.Date
+
+relationship be816109-c2d7-4936-b941-2ff01c3713f5
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Provider/POS.POS_EFF
+	toColumn: LocalDateTable_3c7d1253-ef9c-4aac-bd4d-ce1ba074bb48.Date
+
+relationship 6c0a8b35-9f37-45b1-bf48-d5b307e0a42e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Provider/POS.POS_TERM
+	toColumn: LocalDateTable_4931daac-39bb-47ae-85da-816a94c6ad09.Date
+
+relationship 29f3e0f3-463a-4aa6-9bec-f6178f800887
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Member - Assigned PCP'.LAST_REFRESH_DATE
+	toColumn: LocalDateTable_cdb9de5e-9623-4906-96f0-73a376779518.Date
+
+relationship ee936441-1cc4-44e8-92af-24eda9a47a90
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Member - Assigned PCP'.MM_DATE
+	toColumn: LocalDateTable_edba9fc0-29cf-4f93-9e2b-0c54c8ced255.Date
+
+relationship 38490a97-55c0-44d4-8bf5-a406e003d2ad
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Member - Assigned PCP'.GROUP_ACTIVATION_DATE
+	toColumn: LocalDateTable_d3c0f198-5567-4046-986b-273a342be475.Date
+
+relationship 068958e6-d5e2-4ec5-8fd7-399de5b4e13f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Member - Assigned PCP'.GROUP_TERM_DATE
+	toColumn: LocalDateTable_4b2f7f58-7da9-4b9a-b661-fd67f12afc7d.Date
+
+relationship 9ae2f425-9475-4d2a-a376-c1672b01aabb
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: Provider/POS.'PCP Loc Concat'
+	toColumn: 'Member - Assigned PCP'.'Assigned PCP LOC Concat'
+
+relationship 7c597a52-af20-4184-84ae-cec90c69fdd8
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Member - Attributed PCP'.LAST_REFRESH_DATE
+	toColumn: LocalDateTable_ed9e5d97-54d7-45a6-9e23-15e897394964.Date
+
+relationship b7a494ca-2f01-49a2-9bd4-b46a17d5d56f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Member - Attributed PCP'.MM_DATE
+	toColumn: LocalDateTable_b6b95929-f4cc-4e2d-8629-fd9611394906.Date
+
+relationship 230a41e5-f054-4b07-80b6-56200019d50f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Member - Attributed PCP'.GROUP_ACTIVATION_DATE
+	toColumn: LocalDateTable_4b984a87-3082-4dfd-b320-f030d7f77c82.Date
+
+relationship a44a24c7-816f-4c19-9e82-1ca70551bf01
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Member - Attributed PCP'.GROUP_TERM_DATE
+	toColumn: LocalDateTable_5b88c68b-58db-4694-a3d2-94d6fd7a7943.Date
+
+relationship f43164e2-47ce-93c6-9ec7-dd1d74f0077e
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: Provider/POS.'PCP POS Concat'
+	toColumn: 'Member - Attributed PCP'.'Attr PCP POS Concat'
+
+relationship 2864aa5c-f96a-475a-b1df-60c0a1c6fa62
+	crossFilteringBehavior: bothDirections
+	fromColumn: Provider/POS.Network
+	toColumn: 'Current Mbr Network Totals'.NETWORK_NAME
+
+relationship cf9a97ea-42d9-4ed6-a550-8c89055bee91
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Claims.SERVICE_DT
+	toColumn: LocalDateTable_523c8121-4299-4cae-a0af-d02f938ff5cd.Date
+
+relationship 4ca573f1-3059-872b-d655-b4ab300b632b
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: Claims.POSPROVIDERCONCAT
+	toColumn: Provider/POS.'PCP POS Concat'
+
+relationship AutoDetected_fecd8b53-dcc9-4f56-b572-029928ecb7b6
+	fromColumn: Claims/Procedures.CLAIM_ID
+	toColumn: Claims.CLAIM_ID
+
+relationship 897b0f66-ef7f-42bd-8f7e-e7e882e7e9a4
+	joinOnDateBehavior: datePartOnly
+	fromColumn: PN_PRACTITIONERS.BIRTHDATE
+	toColumn: LocalDateTable_e1e05500-f74b-45f8-ae80-47a193621d69.Date
+
+relationship 008a3828-e68c-c93d-c815-c7111b3804f2
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: Provider/POS.UNIQUE_PROVIDER_ID
+	toColumn: PN_PRACTITIONERS.UNIQUE_PROVIDER_ID
+
+relationship AutoDetected_cd04fa35-7ad3-44e5-a452-2fcc8ff934dd
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: PN_PRACTITIONERS_INFO.UNIQUE_PROVIDER_ID
+	toColumn: PN_PRACTITIONERS.UNIQUE_PROVIDER_ID
+
+relationship 4fae5c36-8eed-3a1c-a3bb-9aacea36cf1f
+	fromColumn: Provider/POS.LOC_VENDOR_TIN
+	toColumn: PCG.VENDOR_TAX_ID
+
+relationship ec5c716d-7e65-405d-94e1-297cd39bab1b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Member Info'.LAST_REFRESH_DATE
+	toColumn: LocalDateTable_9aba0bd9-b400-4600-8362-4e95a81c6a81.Date
+
+relationship 8bf86cd3-78e5-45c2-b6f7-f55a65bbd282
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Member Info'.MM_DATE
+	toColumn: LocalDateTable_3f32b8c8-a92f-42aa-abf8-ed3a4f854a75.Date
+
+relationship 946b09a1-4b27-45a3-be2d-65c568a517e4
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Member Info'.GROUP_ACTIVATION_DATE
+	toColumn: LocalDateTable_01fbbc49-e06f-4085-8134-cdf41faaf5ad.Date
+
+relationship 004e5219-483e-439e-b5e8-05550bb7c349
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Member Info'.GROUP_TERM_DATE
+	toColumn: LocalDateTable_dcf669bd-8dc9-4f8d-afa4-94e857f4dd45.Date
+

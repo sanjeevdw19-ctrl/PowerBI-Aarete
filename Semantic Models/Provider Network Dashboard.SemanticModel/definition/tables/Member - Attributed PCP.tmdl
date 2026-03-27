@@ -1,0 +1,483 @@
+table 'Member - Attributed PCP'
+	lineageTag: 2ea4664e-e118-4c69-9fd4-9d07987038f0
+
+	column LAST_REFRESH_DATE
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 5afa8214-cc7f-4e8e-a4f6-192e08ea549e
+		summarizeBy: none
+		sourceColumn: LAST_REFRESH_DATE
+
+		variation Variation
+			isDefault
+			relationship: 7c597a52-af20-4184-84ae-cec90c69fdd8
+			defaultHierarchy: LocalDateTable_ed9e5d97-54d7-45a6-9e23-15e897394964.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column PATIENT_ID
+		dataType: string
+		lineageTag: 42ae3c2c-19d0-4777-bc51-a98b71c9cce0
+		summarizeBy: none
+		sourceColumn: PATIENT_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column MM_DATE
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 80b074e6-a3c9-4fa9-8c58-f7a760064255
+		summarizeBy: none
+		sourceColumn: MM_DATE
+
+		variation Variation
+			isDefault
+			relationship: b7a494ca-2f01-49a2-9bd4-b46a17d5d56f
+			defaultHierarchy: LocalDateTable_b6b95929-f4cc-4e2d-8629-fd9611394906.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column MEMBER_RATING_AREA
+		dataType: string
+		lineageTag: 46832881-be7c-42c8-a538-bdb3cb9b7264
+		summarizeBy: none
+		sourceColumn: MEMBER_RATING_AREA
+
+		annotation SummarizationSetBy = Automatic
+
+	column PATIENT_AGE
+		dataType: double
+		lineageTag: db8e3241-3c89-46b3-bbaa-84bf771f5e1f
+		summarizeBy: sum
+		sourceColumn: PATIENT_AGE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PATIENT_GENDER
+		dataType: string
+		lineageTag: 50f201c4-c021-4e2f-846a-478b5ee5b069
+		summarizeBy: none
+		sourceColumn: PATIENT_GENDER
+
+		annotation SummarizationSetBy = Automatic
+
+	column RELATION_TO_SUBSCRIBER
+		dataType: string
+		lineageTag: 11670e89-22f2-4c41-836d-44f232498894
+		summarizeBy: none
+		sourceColumn: RELATION_TO_SUBSCRIBER
+
+		annotation SummarizationSetBy = Automatic
+
+	column PATIENT_LANGUAGE
+		dataType: string
+		lineageTag: 77a07b5f-326a-4f6f-a5fc-4e88eafb209e
+		summarizeBy: none
+		sourceColumn: PATIENT_LANGUAGE
+
+		annotation SummarizationSetBy = Automatic
+
+	column RACE_1
+		dataType: string
+		lineageTag: c4228391-e71a-48f6-9526-466df826cb28
+		summarizeBy: none
+		sourceColumn: RACE_1
+
+		annotation SummarizationSetBy = Automatic
+
+	column RACE_2
+		dataType: string
+		lineageTag: 0334d4d2-4f2b-458d-95ff-62c7566d1544
+		summarizeBy: none
+		sourceColumn: RACE_2
+
+		annotation SummarizationSetBy = Automatic
+
+	column RACE_3
+		dataType: string
+		lineageTag: 0be5bf7d-ad0f-446a-bbf3-89ad86a3bb99
+		summarizeBy: none
+		sourceColumn: RACE_3
+
+		annotation SummarizationSetBy = Automatic
+
+	column RACE_4
+		dataType: string
+		lineageTag: 99ea2414-c8ed-476b-a403-d349515d9ddb
+		summarizeBy: none
+		sourceColumn: RACE_4
+
+		annotation SummarizationSetBy = Automatic
+
+	column RACE_5
+		dataType: string
+		lineageTag: 62243613-c663-4388-9939-e12992062042
+		summarizeBy: none
+		sourceColumn: RACE_5
+
+		annotation SummarizationSetBy = Automatic
+
+	column PATIENT_ETHNIC_GROUP
+		dataType: string
+		lineageTag: 954b30c8-608a-4643-a065-25ec34d61c0a
+		summarizeBy: none
+		sourceColumn: PATIENT_ETHNIC_GROUP
+
+		annotation SummarizationSetBy = Automatic
+
+	column NETWORK_NAME
+		dataType: string
+		lineageTag: 08777374-9ed8-44cd-a2a1-5f2495b6c795
+		summarizeBy: none
+		sourceColumn: NETWORK_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column PATIENT_COUNTY_NAME
+		dataType: string
+		lineageTag: f7220d2c-1e23-406a-b0a8-0a497772bce1
+		summarizeBy: none
+		sourceColumn: PATIENT_COUNTY_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column PATIENT_STATE_NAME
+		dataType: string
+		lineageTag: 42cf0f5b-87cf-4014-972d-9452c864e985
+		summarizeBy: none
+		sourceColumn: PATIENT_STATE_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column PATIENT_STATE_ABBR
+		dataType: string
+		lineageTag: 58e48f66-b1da-4b47-93ec-e311788b286b
+		summarizeBy: none
+		sourceColumn: PATIENT_STATE_ABBR
+
+		annotation SummarizationSetBy = Automatic
+
+	column BUSINESS_GROUP_TYPE_NAME
+		dataType: string
+		lineageTag: 42a148c4-6ea7-4fa7-803c-07782612f6f6
+		summarizeBy: none
+		sourceColumn: BUSINESS_GROUP_TYPE_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column BUSINESS_UNIT_CODE
+		dataType: string
+		lineageTag: 14af0d5a-1de6-4be9-9a76-e8131cc36974
+		summarizeBy: none
+		sourceColumn: BUSINESS_UNIT_CODE
+
+		annotation SummarizationSetBy = Automatic
+
+	column BUSINESS_UNIT_NAME
+		dataType: string
+		lineageTag: 4f66aaef-3d0a-4283-aa91-9737d7519760
+		summarizeBy: none
+		sourceColumn: BUSINESS_UNIT_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column SALES_REP_NAME
+		dataType: string
+		lineageTag: 1b525098-3a4d-4349-8d08-c947788a4548
+		summarizeBy: none
+		sourceColumn: SALES_REP_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column REPORT_GRP_19_NAME
+		dataType: string
+		lineageTag: 91f12977-4c74-4e1f-af80-54d426c84494
+		summarizeBy: none
+		sourceColumn: REPORT_GRP_19_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column GROUP_COUNTY_NAME
+		dataType: string
+		lineageTag: 16ed8b06-2d94-461c-8767-b5edb4e0c919
+		summarizeBy: none
+		sourceColumn: GROUP_COUNTY_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column GROUP_ACTIVATION_DATE
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 213bd196-e043-41e6-90ba-3aa77bc9f66f
+		summarizeBy: none
+		sourceColumn: GROUP_ACTIVATION_DATE
+
+		variation Variation
+			isDefault
+			relationship: 230a41e5-f054-4b07-80b6-56200019d50f
+			defaultHierarchy: LocalDateTable_4b984a87-3082-4dfd-b320-f030d7f77c82.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column GROUP_TERM_DATE
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 21eab3e7-6afc-48ea-afc0-f97040541316
+		summarizeBy: none
+		sourceColumn: GROUP_TERM_DATE
+
+		variation Variation
+			isDefault
+			relationship: a44a24c7-816f-4c19-9e82-1ca70551bf01
+			defaultHierarchy: LocalDateTable_5b88c68b-58db-4694-a3d2-94d6fd7a7943.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column VARIANT_ID
+		dataType: string
+		lineageTag: fe962c7a-af9f-41b6-a9d0-6b671cb03851
+		summarizeBy: none
+		sourceColumn: VARIANT_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column MM_STATE_MLR_CODE
+		dataType: double
+		lineageTag: b20204e0-a902-45f3-b312-26313ada102a
+		summarizeBy: sum
+		sourceColumn: MM_STATE_MLR_CODE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MM_STATE_MLR_NUMBER
+		dataType: string
+		lineageTag: 8b0f223f-fb78-47e4-a194-1e1fd66852bd
+		summarizeBy: none
+		sourceColumn: MM_STATE_MLR_NUMBER
+
+		annotation SummarizationSetBy = Automatic
+
+	column MEDICAL_LOB_CODE
+		dataType: double
+		lineageTag: a492c965-7761-413f-a1ea-48ca7f52494d
+		summarizeBy: sum
+		sourceColumn: MEDICAL_LOB_CODE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MEDICAL_LOB_NAME
+		dataType: string
+		lineageTag: 5b5e514c-5923-46ee-82a0-cc5c66443574
+		summarizeBy: none
+		sourceColumn: MEDICAL_LOB_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column MEDICAL_LOB_GROUP_NAME
+		dataType: string
+		lineageTag: 743a9549-cddf-4a3f-a7c2-651b75957099
+		summarizeBy: none
+		sourceColumn: MEDICAL_LOB_GROUP_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column MEDICAL_METAL_TIER_CODE
+		dataType: string
+		lineageTag: 248b1417-102d-44c5-a552-06e004b44065
+		summarizeBy: none
+		sourceColumn: MEDICAL_METAL_TIER_CODE
+
+		annotation SummarizationSetBy = Automatic
+
+	column MEDICAL_METAL_TIER_NAME
+		dataType: string
+		lineageTag: 7c326a1b-8741-463b-b446-3e3b256427bb
+		summarizeBy: none
+		sourceColumn: MEDICAL_METAL_TIER_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column MEDICAL_UNITY_PRODUCT_TYPE_NAME
+		dataType: string
+		lineageTag: a0f77ac0-9089-4b6c-9cf5-b3711196aa2b
+		summarizeBy: none
+		sourceColumn: MEDICAL_UNITY_PRODUCT_TYPE_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column CORPORATION_COUNTY_NAME
+		dataType: string
+		lineageTag: bdf78d19-80b2-497d-b382-5f13299282b3
+		summarizeBy: none
+		sourceColumn: CORPORATION_COUNTY_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column CORPORATION_STATE_ABBREVIATION
+		dataType: string
+		lineageTag: 583f5133-1780-4376-b876-72a5d3541a93
+		summarizeBy: none
+		sourceColumn: CORPORATION_STATE_ABBREVIATION
+
+		annotation SummarizationSetBy = Automatic
+
+	column PROVIDER_RISK_OWNER_NAME
+		dataType: string
+		lineageTag: 2c772702-166c-47bf-8914-a101e3a3526a
+		summarizeBy: none
+		sourceColumn: PROVIDER_RISK_OWNER_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column ORIGINAL_CORPORATION_ID
+		dataType: string
+		lineageTag: 1c900e5a-a8ea-4dcd-b22a-a511d3f51d77
+		summarizeBy: none
+		sourceColumn: ORIGINAL_CORPORATION_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CORPORATION_ID
+		dataType: string
+		lineageTag: 06fa601c-2511-4239-bec7-0c315985c6ea
+		summarizeBy: none
+		sourceColumn: CORPORATION_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CORPORATION_NAME
+		dataType: string
+		lineageTag: 20b9f369-b4af-4a6c-8b5c-933314ef6edb
+		summarizeBy: none
+		sourceColumn: CORPORATION_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column PCP_LOC_ID
+		dataType: double
+		lineageTag: bf12a302-06e5-4b15-9a7b-68b92a0208f5
+		summarizeBy: count
+		sourceColumn: PCP_LOC_ID
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PCP_LOC_NM
+		dataType: string
+		lineageTag: 88a08c1e-5f2c-4a6e-ac5f-3850e7de8728
+		summarizeBy: none
+		sourceColumn: PCP_LOC_NM
+
+		annotation SummarizationSetBy = Automatic
+
+	column PCP_PROVIDER_ID
+		dataType: string
+		lineageTag: cf457fe1-7479-4780-b6d3-1248086767d2
+		summarizeBy: none
+		sourceColumn: PCP_PROVIDER_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column PCP_PROVIDER_NM
+		dataType: string
+		lineageTag: 4dcb5944-e44f-46f6-a1f7-39e41bdd9bc0
+		summarizeBy: none
+		sourceColumn: PCP_PROVIDER_NM
+
+		annotation SummarizationSetBy = Automatic
+
+	column ATTR_PCG
+		dataType: string
+		lineageTag: 10739c6a-8e20-4060-9a61-12af8dd323e7
+		summarizeBy: none
+		sourceColumn: ATTR_PCG
+
+		annotation SummarizationSetBy = Automatic
+
+	column ATTR_POS_ID
+		dataType: string
+		lineageTag: 8cda75e7-9b16-4e2d-a29b-e31945bd0299
+		summarizeBy: none
+		sourceColumn: ATTR_POS_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ATTR_POS_NM
+		dataType: string
+		lineageTag: 4ddb65ac-1783-487d-9221-0452ff1b700f
+		summarizeBy: none
+		sourceColumn: ATTR_POS_NM
+
+		annotation SummarizationSetBy = Automatic
+
+	column ATTR_PROVIDER_ID
+		dataType: string
+		lineageTag: b629d43e-7830-476e-80bb-5e166a96979c
+		summarizeBy: none
+		sourceColumn: ATTR_PROVIDER_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ATTR_PROVIDER_NM
+		dataType: string
+		lineageTag: 1e662131-6a68-487f-8d1e-d63d8e3deb05
+		summarizeBy: none
+		sourceColumn: ATTR_PROVIDER_NM
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Attr PCP POS Concat' = CONCATENATE('Member - Attributed PCP'[ATTR_POS_ID],'Member - Attributed PCP'[ATTR_PROVIDER_ID])
+		lineageTag: 3b5e0a75-256f-44da-bf15-e8c0e75dc1d2
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column MBR_LATITUDE
+		dataType: double
+		lineageTag: 77de387f-4d63-48be-8ea9-fcd3ee6eab53
+		summarizeBy: sum
+		sourceColumn: MBR_LATITUDE
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MBR_LONGITUDE
+		dataType: double
+		lineageTag: eaa1efaf-a8c2-4b83-b847-678bcae79952
+		summarizeBy: sum
+		sourceColumn: MBR_LONGITUDE
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Member - Attributed PCP' = m
+		mode: import
+		source =
+				let
+				    Source = #"Member - Assigned PCP"
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

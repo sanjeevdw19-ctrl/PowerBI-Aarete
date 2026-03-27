@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "MLR Dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "5b91ea72-c141-9f4e-4f0c-eeeedfb29ec0"
+  }
+}

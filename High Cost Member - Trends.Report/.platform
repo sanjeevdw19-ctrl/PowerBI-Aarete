@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "High Cost Member - Trends"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "bffb006a-4991-9387-4f43-de2b7b4417b0"
+  }
+}

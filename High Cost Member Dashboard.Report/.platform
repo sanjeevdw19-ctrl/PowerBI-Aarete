@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "High Cost Member Dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "13363a66-2b1c-b941-43e2-e27ce5b468d0"
+  }
+}

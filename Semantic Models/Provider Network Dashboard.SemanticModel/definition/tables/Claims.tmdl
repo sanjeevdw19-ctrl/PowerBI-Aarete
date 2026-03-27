@@ -1,0 +1,382 @@
+table Claims
+	lineageTag: fdd5195e-6a11-4d2b-bda9-dd5faf4766af
+
+	measure 'Count of Claims' = DISTINCTCOUNT('Claims'[CLAIM_KEY])
+		formatString: #,0
+		lineageTag: 591d24dc-013d-4d01-9d25-c193ff36d11e
+
+	measure Allowed/Claim = SUM(Claims[TOTAL_ALLOWED_AMT])/[Count of Claims]
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 716a1ba2-f9f2-4e2a-9f82-0d4f79afd0b1
+
+	measure 'Claim Count 2023' = SUMX(FILTER(Claims, Claims[SERVICE_DT].[Year] = 2023), [Count of Claims])
+		formatString: 0
+		lineageTag: 3c5eabce-5f0d-4de7-af1a-325b7f585e20
+
+	measure 'Allowed Amount 2023' = SUMX(FILTER(Claims, Claims[SERVICE_DT].[Year] = 2023), [TOTAL_ALLOWED_AMT])
+		formatString: 0
+		lineageTag: 49dd6d62-e73d-4d0e-98d2-dba7a9f2bde4
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column TOTAL_ALLOWED_AMT
+		dataType: double
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 0e915576-64a8-446f-a4fd-3d21472451fd
+		summarizeBy: sum
+		sourceColumn: TOTAL_ALLOWED_AMT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column SERVICE_DT
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 4bd5fb9c-6ba5-4464-b34d-d1d63aedb768
+		summarizeBy: none
+		sourceColumn: SERVICE_DT
+
+		variation Variation
+			isDefault
+			relationship: cf9a97ea-42d9-4ed6-a550-8c89055bee91
+			defaultHierarchy: LocalDateTable_523c8121-4299-4cae-a0af-d02f938ff5cd.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column LOB_NM
+		dataType: string
+		lineageTag: 9a0c2af0-d09c-4330-ab90-937de5dcd65e
+		summarizeBy: none
+		sourceColumn: LOB_NM
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation __PBI_SemanticLinks = [{"LinkTarget":{"TableName":"Claims","TableItemName":"LOB_NM (groups)","ObjectType":4},"LinkType":"UsedInGroup"}]
+
+	column LOB_GRP_NM
+		dataType: string
+		lineageTag: 4b3577e0-7e0c-48c1-a31c-6961ba8cceb1
+		summarizeBy: none
+		sourceColumn: LOB_GRP_NM
+
+		annotation SummarizationSetBy = Automatic
+
+	column RISK_POOL
+		dataType: string
+		lineageTag: f5892181-f9b2-454f-bdd7-60d3244fb096
+		summarizeBy: none
+		sourceColumn: RISK_POOL
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearsSinceService = DATEDIFF(Claims[SERVICE_DT], TODAY(), YEAR)
+		formatString: 0
+		lineageTag: 2ae5d73b-7d8b-405d-aa9b-28c6a840f567
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column CLAIM_KEY
+		dataType: double
+		lineageTag: 9a7e42b9-8fc6-4bbb-9e8a-07c38180490d
+		summarizeBy: sum
+		sourceColumn: CLAIM_KEY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VENDOR_NM
+		dataType: string
+		lineageTag: 83b6ec7b-b1c4-48e0-a9c4-0c3be1a273b3
+		summarizeBy: none
+		sourceColumn: VENDOR_NM
+
+		annotation SummarizationSetBy = Automatic
+
+	column VENDOR_TAX_ID
+		dataType: string
+		lineageTag: 174c8e70-f8c8-47b3-9ffb-b11f3d81dd1b
+		summarizeBy: none
+		sourceColumn: VENDOR_TAX_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column VENDOR_TYPE_NM
+		dataType: string
+		lineageTag: 5f891323-6a21-4585-9cda-e930c80facc3
+		summarizeBy: none
+		sourceColumn: VENDOR_TYPE_NM
+
+		annotation SummarizationSetBy = Automatic
+
+	column APPLIED_NETWORK_NM
+		dataType: string
+		lineageTag: 9c216f6e-d12b-4a6f-a28d-5e507e8373d6
+		summarizeBy: none
+		sourceColumn: APPLIED_NETWORK_NM
+
+		annotation SummarizationSetBy = Automatic
+
+	column CLAIM_ID
+		dataType: string
+		lineageTag: 0155cff0-e5ae-4ae9-8df6-593044a8d907
+		summarizeBy: none
+		sourceColumn: CLAIM_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column POSPROVIDERCONCAT
+		dataType: string
+		lineageTag: 891b4c32-cc65-4719-9c4a-89d35d4431d7
+		summarizeBy: none
+		sourceColumn: POSPROVIDERCONCAT
+
+		annotation SummarizationSetBy = Automatic
+
+	column CLAIM_STATUS_NM
+		dataType: string
+		lineageTag: f7629cb7-db7c-4649-b65f-d01a0befcc8d
+		summarizeBy: none
+		sourceColumn: CLAIM_STATUS_NM
+
+		annotation SummarizationSetBy = Automatic
+
+	column EVIPS_SPECIALTY
+		dataType: string
+		lineageTag: 90d4f603-45af-478f-9450-7afafbe8afd1
+		summarizeBy: none
+		sourceColumn: EVIPS_SPECIALTY
+
+		annotation SummarizationSetBy = Automatic
+
+	column PRACTITIONER_NAME
+		dataType: string
+		lineageTag: 1b2eb297-141a-4a0a-a09c-4aeba5b970ca
+		summarizeBy: none
+		sourceColumn: PRACTITIONER_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column EDW_SPECIALTY
+		dataType: string
+		lineageTag: c9e12a34-fac7-4ca5-9b0b-8b5aee6333da
+		summarizeBy: none
+		sourceColumn: EDW_SPECIALTY
+
+		annotation SummarizationSetBy = Automatic
+
+	column YEARS_SINCE_SERVICE
+		dataType: double
+		lineageTag: 77636c37-cff9-4e3d-b1ed-f821c16db670
+		summarizeBy: sum
+		sourceColumn: YEARS_SINCE_SERVICE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'LOB_NM (groups)' =
+			SWITCH(
+				TRUE,
+				ISBLANK('Claims'[LOB_NM]),
+				"(Blank)",
+				'Claims'[LOB_NM] IN {"BADGERCARE (ALL OTHER)",
+					"DUAL SPECIAL NEEDS PLAN (DSNP)",
+					"HMO (DED/COPAY)",
+					"HMO COINSURANCE",
+					"HMO COPAY",
+					"HMO DEDUCTIBLE",
+					"HMO HSA",
+					"INDIVIDUAL (EXCL PERS OPT)",
+					"INDIVIDUAL PERSONAL OPTIONS",
+					"INDIVIDUAL PERSONAL OPTIONS HSA",
+					"LOCAL",
+					"LOCAL HSA",
+					"MEDICAID SSI",
+					"MEDICARE (ALL OTHER)",
+					"MEDICARE (SELECT)",
+					"MEDICARE ADVANTAGE",
+					"SENIOR CHOICE",
+					"STATE",
+					"STATE HSA"},
+				"HMO",
+				'Claims'[LOB_NM] IN {"POS (DED/COPAY)",
+					"POS COPAY",
+					"POS DEDUCTIBLE",
+					"POS HSA"},
+				"POS",
+				'Claims'[LOB_NM] IN {"DUAL TIER PPO",
+					"DUAL TIER PPO HSA"},
+				"PPO",
+				'Claims'[LOB_NM] IN {"*NOT SPECIFIED"},
+				"Unknown",
+				'Claims'[LOB_NM]
+			)
+		lineageTag: a4ff524c-ff0d-4988-8b6e-8a1052c19165
+		summarizeBy: none
+
+		extendedProperty GroupingMetadata =
+				{
+				  "version": 0,
+				  "groupedColumns": [
+				    {
+				      "Column": {
+				        "Expression": {
+				          "SourceRef": {
+				            "Entity": "Claims"
+				          }
+				        },
+				        "Property": "LOB_NM"
+				      }
+				    }
+				  ]
+				}
+
+		annotation GroupingDesignState = {"Version":0,"Sources":[{"Name":"c","Entity":"Claims"}],"GroupedColumns":[{"Column":{"Expression":{"SourceRef":{"Source":"c"}},"Property":"LOB_NM"}}],"GroupItems":[{"DisplayName":"(Blank)","BlankDefaultPlaceholder":true},{"DisplayName":"HMO","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"c"}},"Property":"LOB_NM"}}],"Values":[[{"Literal":{"Value":"'BADGERCARE (ALL OTHER)'"}}],[{"Literal":{"Value":"'DUAL SPECIAL NEEDS PLAN (DSNP)'"}}],[{"Literal":{"Value":"'HMO (DED/COPAY)'"}}],[{"Literal":{"Value":"'HMO COINSURANCE'"}}],[{"Literal":{"Value":"'HMO COPAY'"}}],[{"Literal":{"Value":"'HMO DEDUCTIBLE'"}}],[{"Literal":{"Value":"'HMO HSA'"}}],[{"Literal":{"Value":"'INDIVIDUAL (EXCL PERS OPT)'"}}],[{"Literal":{"Value":"'INDIVIDUAL PERSONAL OPTIONS'"}}],[{"Literal":{"Value":"'INDIVIDUAL PERSONAL OPTIONS HSA'"}}],[{"Literal":{"Value":"'LOCAL'"}}],[{"Literal":{"Value":"'LOCAL HSA'"}}],[{"Literal":{"Value":"'MEDICAID SSI'"}}],[{"Literal":{"Value":"'MEDICARE (ALL OTHER)'"}}],[{"Literal":{"Value":"'MEDICARE (SELECT)'"}}],[{"Literal":{"Value":"'MEDICARE ADVANTAGE'"}}],[{"Literal":{"Value":"'SENIOR CHOICE'"}}],[{"Literal":{"Value":"'STATE'"}}],[{"Literal":{"Value":"'STATE HSA'"}}]]}}},{"DisplayName":"POS","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"c"}},"Property":"LOB_NM"}}],"Values":[[{"Literal":{"Value":"'POS (DED/COPAY)'"}}],[{"Literal":{"Value":"'POS COPAY'"}}],[{"Literal":{"Value":"'POS DEDUCTIBLE'"}}],[{"Literal":{"Value":"'POS HSA'"}}]]}}},{"DisplayName":"PPO","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"c"}},"Property":"LOB_NM"}}],"Values":[[{"Literal":{"Value":"'DUAL TIER PPO'"}}],[{"Literal":{"Value":"'DUAL TIER PPO HSA'"}}]]}}},{"DisplayName":"Unknown","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"c"}},"Property":"LOB_NM"}}],"Values":[[{"Literal":{"Value":"'*NOT SPECIFIED'"}}]]}}}]}
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Claims = m
+		mode: import
+		source = ```
+				let
+				 Source = Value.NativeQuery(Snowflake.Databases(#"Snowflake Server",#"Snowflake Warehouse",[Role=#"Snowflake Role"]){[Name=#"Snowflake Database - Claims"]}[Data], "
+				
+				/* This query pulls in claims info from previous three calendar years to
+				 * current YTD for all providers listed in the Provider table in the 
+				 * Provider Network dashboard.
+				 */
+				
+				with prov as (
+				/* Code simplified from Provider Network Provider table, used as an
+				 * inner join to ensure unneeded results are not pulled in
+				 */
+					select distinct
+					pp.provider_id,
+					pp.master_provider_key,
+					pp.practitioner_name,
+					max(ppi.specialtyname) AS evips_specialty
+					
+				    FROM TST.analytics.pn_practitioners pp
+				    	LEFT JOIN TST.analytics.PN_PRACTITIONERS_INFO ppi
+				    		ON ppi.UNIQUE_PROVIDER_ID = pp.UNIQUE_PROVIDER_ID 
+				    		AND PRIMARYSPECIALTY = 'Y'
+				    
+				    GROUP BY ALL 
+				)
+				
+				, risk_pool AS (
+				/* CTE to find members' assigned risk pools
+				 */
+					select 
+					risk2.rider_nm,
+					mem2.MEMBER_MASTER_PATIENT_KEY,
+					mem2.MEMBER_EFFECTIVE_DT,
+					mem2.MEMBER_EXPIRATION_DT,
+					mem2.MASTER_COVERAGE_KEY
+					FROM prod.edwview.DIM_RIDER risk2
+					join prod.edwview.FACT_MEMBERSHIP mem2 on (risk2.RIDER_KEY=mem2.RISK_RIDER_KEY)
+					WHERE mem2.DELETE_ROW_FLG = 'N' and mem2.UNTY_ACTIVE_FLG = 'Y'
+				)
+				
+				
+				
+				/* MAIN */
+				
+				select distinct
+					clm.claim_key, --PRIMARY KEY
+					clm.claim_id,
+					concat(
+				        coalesce(to_varchar(pos.pos_id), ''),
+				        '-',
+				        coalesce(prov.provider_id, '')
+				    ) AS POSProviderConcat, --FOREIGN KEY to Provider table
+					sum(clm.total_allowed_amt) as total_allowed_amt,
+					clm.service_dt,
+					datediff(YEAR,clm.service_dt,current_date) AS years_since_service,
+					plan.lob_nm,
+					plan.lob_grp_nm,
+					substr(risk.rider_nm,8) AS RISK_POOL, --substr removes 'RISK - ' from start of each string
+					vendor.vendor_nm,
+					vendor.tax_id AS vendor_tax_id,
+					vendor.vendor_type_nm,
+					clmcd.applied_network_nm, --out of network claim categorization
+					clmst.claim_status_nm,
+					prov.evips_specialty,
+					prov.practitioner_name,
+				    PROVIDER_SPECIALTY.PROVIDER_SPECIALTY_NM_1 as edw_specialty
+				    
+				
+				from prov
+				
+					inner join prod.edwview.fact_medical_claim_header clm 
+						on (    prov.master_provider_key = clm.claim_master_provider_key
+								and year(clm.service_dt) >= year(current_date)-3 --lookback 3 calendar years
+								and clm.service_dt <= current_date --service date only looks until current date
+								and clm.DELETE_ROW_FLG= 'N' AND clm.CURR_ROW_FLG = 'Y' )
+								
+					LEFT JOIN prod.edwview.dim_medical_plan plan
+						ON (	plan.master_benefit_plan_key = clm.applied_master_medical_plan_key
+								AND plan.curr_row_flg = 'Y' and plan.delete_row_flg = 'N')
+								
+					LEFT JOIN risk_pool risk
+						ON (	risk.member_master_patient_key = clm.master_patient_key
+								AND clm.service_dt BETWEEN risk.member_effective_dt AND risk.member_expiration_dt
+								AND risk.master_coverage_key = clm.applied_master_coverage_key)
+								
+					LEFT JOIN prod.edwview.dim_vendor_cur vendor
+						ON (	clm.master_vendor_key = vendor.master_vendor_key)
+						
+					LEFT JOIN prod.edwview.dim_medical_claim_cd clmcd
+						ON (	clm.MEDICAL_CLAIM_CD_KEY = clmcd.MEDICAL_CLAIM_CD_KEY
+								AND clmcd.DELETE_ROW_FLG= 'N')
+								
+					LEFT JOIN prod.EDWVIEW.DIM_CLAIM_STATUS clmst
+						ON (	clm.CLAIM_STATUS_KEY = clmst.CLAIM_STATUS_KEY)
+						
+					LEFT JOIN prod.EDWVIEW.DIM_MEDICAL_CLAIM dclm
+						ON (	dclm.CLAIM_KEY = clm.CLAIM_KEY)
+					
+					LEFT JOIN prod.EDWVIEW.DIM_POS pos 
+						ON (	clm.MASTER_POS_KEY = pos.MASTER_POS_KEY 
+								AND pos.CURR_ROW_FLG = 'Y')
+				
+				    LEFT JOIN ( 
+				      select a.provider_id, a.master_provider_key, 
+				    a.provider_specialty_cd provider_specialty_cd_1, f.provider_specialty_nm provider_specialty_nm_1,
+				    b.provider_specialty_cd provider_specialty_cd_2, g.provider_specialty_nm provider_specialty_nm_2
+				    from 
+				    prod.edwview.xref_provider_specialty a
+				    left join prod.edwview.xref_provider_specialty b on a.master_provider_key = b.master_provider_key and b.line=2 and b.delete_row_flg = 'N'
+				    left join prod.edwview.dim_provider_specialty f on a.provider_specialty_key = f.provider_specialty_key
+				    left join prod.edwview.dim_provider_specialty g on b.provider_specialty_key = g.provider_specialty_key
+				    where  a.line = 1 and  a.delete_row_flg = 'N'
+				    )  PROVIDER_SPECIALTY 
+				        ON PROVIDER_SPECIALTY.MASTER_PROVIDER_KEY=clm.CLAIM_MASTER_PROVIDER_KEY
+							
+				WHERE 
+					dclm.CLAIM_SEQ_TYPE_CD = 'L' --Last line claims
+					--and prov.provider_id in ('100066','711762')
+				
+				GROUP BY ALL
+				
+				
+				    ", null, [EnableFolding=true]),
+				    #"Replaced Value" = Table.ReplaceValue(Source,"","*NOT SPECIFIED",Replacer.ReplaceValue,{"LOB_NM"}),
+				    #"Replaced Value1" = Table.ReplaceValue(#"Replaced Value","","Unknown",Replacer.ReplaceValue,{"EVIPS_SPECIALTY"}),
+				    #"Replaced Value2" = Table.ReplaceValue(#"Replaced Value1",null,"Unknown",Replacer.ReplaceValue,{"EVIPS_SPECIALTY"}),
+				    #"Replaced Value3" = Table.ReplaceValue(#"Replaced Value2",null,"Unknown",Replacer.ReplaceValue,{"EDW_SPECIALTY"}),
+				    #"Replaced Value4" = Table.ReplaceValue(#"Replaced Value3",null,"Unknown",Replacer.ReplaceValue,{"RISK_POOL"}),
+				    #"Replaced Value5" = Table.ReplaceValue(#"Replaced Value4",null,"Unknown",Replacer.ReplaceValue,{"LOB_NM"})
+				in
+				    #"Replaced Value5"
+				```
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

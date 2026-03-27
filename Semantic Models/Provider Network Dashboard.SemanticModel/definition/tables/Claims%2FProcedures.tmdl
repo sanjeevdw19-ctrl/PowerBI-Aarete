@@ -1,0 +1,225 @@
+table Claims/Procedures
+	lineageTag: 9f2ef416-6602-49aa-89c1-9376ede5b180
+
+	measure 'Procedure Count' = COUNTROWS('Claims/Procedures')
+		formatString: #,0
+		lineageTag: 31454069-1d03-42f8-9044-18bcd599e865
+
+	measure '% Clean' = ```
+			
+			DIVIDE(
+			    CALCULATE(
+			        DISTINCTCOUNT('Claims/Procedures'[CLAIM_ID]), 
+			        FILTER(Claims, Claims[CLAIM_STATUS_NM] = "Clean")
+			    ),
+			    DISTINCTCOUNT('Claims/Procedures'[CLAIM_ID])
+			)
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 4c97771a-2753-4893-8972-581ff4aa9316
+
+	measure '% Denied' = ```
+			
+			DIVIDE(
+			    CALCULATE(
+			        DISTINCTCOUNT('Claims/Procedures'[CLAIM_ID]), 
+			        FILTER(Claims, Claims[CLAIM_STATUS_NM] = "Denied")
+			    ),
+			    DISTINCTCOUNT('Claims/Procedures'[CLAIM_ID])
+			)
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 8abe3624-7186-451a-a69e-b69ae5df5573
+
+	column PROCEDURE_NM
+		dataType: string
+		lineageTag: d51f4595-12b8-4db6-ac6a-cfdc206f49df
+		summarizeBy: none
+		sourceColumn: PROCEDURE_NM
+
+		annotation SummarizationSetBy = Automatic
+
+	column CLAIM_ID
+		dataType: string
+		lineageTag: a3739b74-777e-4a06-8e97-52c7af190f2a
+		summarizeBy: none
+		sourceColumn: CLAIM_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CODE_SOURCE
+		dataType: string
+		lineageTag: 38d74ca1-8f55-477e-be50-40e4ccbffb0d
+		summarizeBy: none
+		sourceColumn: CODE_SOURCE
+
+		annotation SummarizationSetBy = Automatic
+
+	column PROCEDURE_CD
+		dataType: string
+		lineageTag: e0b1cfda-4af0-47b1-a43f-cd22b76bbf9c
+		summarizeBy: none
+		sourceColumn: PROCEDURE_CD
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Claims/Procedures = m
+		mode: import
+		source = ```
+				let
+				    Source = Value.NativeQuery(Snowflake.Databases(#"Snowflake Server",#"Snowflake Warehouse",[Role=#"Snowflake Role"]){[Name=#"Snowflake Database - Claims"]}[Data], "
+				
+				/* This query pulls in procedure info for all claims appearing in the Claims table
+				 * in the Provider Network dashboard. For CMS claims, procedure codes are pulled in.
+				 * For UB claims, DRG and revenue codes are pulled in. These results are all unioned.
+				 */
+				
+				with prov as (
+				/* Code simplified from Provider Network Provider table, used as an
+				 * inner join to ensure unneeded results are not pulled in
+				 */
+					select distinct
+					prov2.master_provider_key
+					
+				    FROM
+				        prod.edwview.fact_provider_network pnet
+				
+				        JOIN prod.edwview.dim_provider_all_cur prov2
+				            on pnet.provider_id = prov2.provider_id
+				            and prov2.src_systm_ind = 'EPIC'
+				            and prov2.active_status = 'ACTIVE'  
+				
+				        join prod.edwview.dim_provider_network_cd pcd
+				            on pnet.provider_network_cd_key = pcd.provider_network_cd_key
+				            and pcd.src_systm_ind = 'EPIC'
+				
+				        join prod.edwview.dim_network_cur net
+				            on pnet.network_id = net.network_id
+				            and net.src_systm_ind = 'EPIC'
+				
+				        join prod.edwview.fact_provider_pos ppos
+				            on pnet.provider_id = ppos.provider_id
+				            and (pnet.pos_id = ppos.pos_id or pnet.pos_id = '-2')
+				            and ppos.src_systm_ind = 'EPIC'
+				            and nvl(ppos.delete_row_flg,'N') <> 'Y'
+				            and current_date between ppos.start_dt and nvl(termination_dt,'2999-12-31')
+				
+				        join (select provider_id,pos_id,max(post_tm) as post_tm
+				            from prod.edwview.fact_provider_pos
+				            where src_systm_ind = 'EPIC'
+				            and nvl(delete_row_flg,'N') <> 'Y'
+				            group by provider_id,pos_id
+				        ) ppos2 on ppos.provider_id = ppos2.provider_id
+				            and ppos.pos_id = ppos2.pos_id
+				            and ppos.post_tm = ppos2.post_tm
+				
+				        join prod.edwview.dim_pos_cur pos
+				            on ppos.pos_id = pos.pos_id
+				            and pos.src_systm_ind = 'EPIC'
+				            and pos.loc_type_nm = 'PLACE OF SERVICE'
+				
+					where pnet.src_systm_ind = 'EPIC'
+					and nvl(pnet.delete_row_flg,'N') <> 'Y'
+					and current_date between pnet.network_effective_dt and pnet.network_end_dt
+					and pcd.network_affiliation_status_nm <> 'NOT ELIGIBLE'
+				)
+				
+				, clm as (
+				/* Code simplified from Provider Network Claims table, used as an
+				 * inner join to ensure unneeded results are not pulled in
+				 */
+				    select distinct
+				    clm.claim_key,
+				    clm.claim_id,
+				    clm.MASTER_DRG_KEY 
+				
+				    from prov
+				
+				    inner join prod.edwview.fact_medical_claim_header clm 
+				        on (    prov.master_provider_key = clm.claim_master_provider_key
+				                and year(clm.service_dt) >= year(current_date)-3
+				                and clm.service_dt <= current_date
+				                and clm.DELETE_ROW_FLG= 'N' AND clm.CURR_ROW_FLG = 'Y' )
+				                
+					LEFT JOIN prod.EDWVIEW.DIM_CLAIM_STATUS clmst
+						ON (	clm.CLAIM_STATUS_KEY = clmst.CLAIM_STATUS_KEY)
+						
+					LEFT JOIN prod.EDWVIEW.DIM_MEDICAL_CLAIM dclm
+						ON (	dclm.CLAIM_KEY = clm.CLAIM_KEY)
+							
+				WHERE 
+					dclm.CLAIM_SEQ_TYPE_CD = 'L'
+				)
+				
+				
+				
+				/* MAIN */
+				
+					select DISTINCT --CMS claims
+						clm.claim_id,
+						'CPT' AS code_source,
+						line.procedure_cd,
+						dproc.procedure_nm
+					
+					from clm 
+						
+						LEFT JOIN prod.EDWVIEW.FACT_MEDICAL_CLAIM_LINE line
+							ON (	clm.claim_key = line.claim_key)
+							
+						left join prod.edwview.dim_procedure dproc
+							on line.master_procedure_key = dproc.master_procedure_key
+							AND dproc.delete_row_flg = 'N' AND dproc.curr_row_flg = 'Y'
+					
+					where 
+						line.master_procedure_key >= 0 -- -1 or -2 are unspecified or invalid values, those procedures are filtered OUT
+					
+					
+				UNION ALL 
+				
+					select DISTINCT --revenue codes
+						clm.claim_id,
+						'REV' AS code_source,
+						revcd.revenue_cd AS procedure_cd,
+						revcd.revenue_cd_nm AS procedure_nm
+					
+					from clm 
+						
+						LEFT JOIN prod.EDWVIEW.FACT_MEDICAL_CLAIM_LINE line
+							ON (	clm.claim_key = line.claim_key)
+							
+						left join prod.edwview.dim_revenue_cd revcd
+							on line.master_revenue_cd_key = revcd.master_revenue_cd_key
+							AND revcd.delete_row_flg = 'N' AND revcd.curr_row_flg = 'Y'
+					
+					where 
+						line.revenue_cd_key >= 0 -- -1 or -2 are unspecified or invalid values, those procedures are filtered OUT
+					
+				UNION ALL 
+				
+					SELECT distinct--UB claims
+						clm.claim_id,
+						'DRG' AS code_source,
+						drg.drg_cd AS procedure_cd,
+						drg.drg_desc AS PROCEDURE_nm
+					
+					from clm 
+						
+						LEFT JOIN prod.EDWVIEW.DIM_DRG drg
+							ON (	DRG.MASTER_DRG_KEY = clm.MASTER_DRG_KEY 
+									and DRG.CURR_ROW_FLG = 'Y' AND drg.DELETE_ROW_FLG = 'N')
+					
+					where 
+						clm.master_drg_key >= 0 -- -1 or -2 are unspecified or invalid values, those procedures are filtered OUT
+				
+				
+				
+				
+				    ", null, [EnableFolding=true])
+				in
+				    Source
+				```
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

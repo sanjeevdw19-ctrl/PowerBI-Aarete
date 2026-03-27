@@ -1,0 +1,850 @@
+table Provider/POS
+	lineageTag: 83771159-cee4-4e31-94b0-0d185c73844e
+
+	measure 'Assigned Mbr Ct' = DISTINCTCOUNT('Member - Assigned PCP'[PATIENT_ID])
+		formatString: #,0
+		lineageTag: 14b0c076-9f26-46a3-a728-ec1bb2f41d71
+
+	measure 'Attributed Mbr Ct' = DISTINCTCOUNT('Member - Attributed PCP'[PATIENT_ID])
+		formatString: 0
+		lineageTag: 89a097af-2561-46cb-80b4-85c9e7d73008
+
+	measure 'evips check' = COUNT('eVIPS - Practitioners'[LastName])
+		formatString: 0
+		lineageTag: 12cd63c3-70b0-4081-ba30-5b78ab3a91d6
+
+	measure 'Current Mbr Network Count' = sum('Current Mbr Network Totals'[Patient Count])
+		formatString: 0
+		lineageTag: b029c36c-ccc9-4d02-99a3-a7e28855bbc7
+
+	column PROVIDER_KEY
+		dataType: double
+		lineageTag: 6bf3207f-44ee-4d61-a760-550cb6ceb4c1
+		summarizeBy: sum
+		sourceColumn: PROVIDER_KEY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PROVIDER_ID
+		dataType: string
+		lineageTag: 31f7a85d-15b9-4b37-affe-9af4c6c8365f
+		summarizeBy: none
+		sourceColumn: PROVIDER_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column NATIONAL_PROVIDER_ID
+		dataType: string
+		lineageTag: f1ece726-7c3b-49cc-8f8c-82804df25fc8
+		summarizeBy: none
+		sourceColumn: NATIONAL_PROVIDER_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column PROVIDER_NM
+		dataType: string
+		lineageTag: ffa58f4f-c591-4055-93bb-5d789d3d22c7
+		summarizeBy: none
+		sourceColumn: PROVIDER_NM
+
+		annotation SummarizationSetBy = Automatic
+
+	column PROVIDER_LAST_NM
+		dataType: string
+		lineageTag: 4eb60df2-f2ad-430b-9420-d3a3f5243c96
+		summarizeBy: none
+		sourceColumn: PROVIDER_LAST_NM
+
+		annotation SummarizationSetBy = Automatic
+
+	column PROVIDER_FIRST_NM
+		dataType: string
+		lineageTag: cffe7c3d-7800-466c-8f61-79d105214a4a
+		summarizeBy: none
+		sourceColumn: PROVIDER_FIRST_NM
+
+		annotation SummarizationSetBy = Automatic
+
+	column PROVIDER_MIDDLE_NM
+		dataType: string
+		lineageTag: bc199499-77f9-4da2-a7c5-5133221c2115
+		summarizeBy: none
+		sourceColumn: PROVIDER_MIDDLE_NM
+
+		annotation SummarizationSetBy = Automatic
+
+	column PROVIDER_TYPE
+		dataType: string
+		lineageTag: a21ad936-da48-40c7-b3a5-5a29b5530ae8
+		summarizeBy: none
+		sourceColumn: PROVIDER_TYPE
+
+		annotation SummarizationSetBy = Automatic
+
+	column STAFF_RESOURCE
+		dataType: string
+		lineageTag: 1de91d0c-f915-45da-8baf-28124159967d
+		summarizeBy: none
+		sourceColumn: STAFF_RESOURCE
+
+		annotation SummarizationSetBy = Automatic
+
+	column CLINICIAN_TITLE
+		dataType: string
+		lineageTag: 5b324d7f-1bde-444b-9f45-2c4984b8df54
+		summarizeBy: none
+		sourceColumn: CLINICIAN_TITLE
+
+		annotation SummarizationSetBy = Automatic
+
+	column DOCTORS_DEGREE
+		dataType: string
+		lineageTag: d297f349-4a45-4883-a95b-f612dbfc2a83
+		summarizeBy: none
+		sourceColumn: DOCTORS_DEGREE
+
+		annotation SummarizationSetBy = Automatic
+
+	column REPORT_GRP_12_NM
+		dataType: string
+		lineageTag: 550b1b0e-fcb3-44ef-95dc-05269754c816
+		summarizeBy: none
+		sourceColumn: REPORT_GRP_12_NM
+
+		annotation SummarizationSetBy = Automatic
+
+	column REPORT_GRP_13_NM
+		dataType: string
+		lineageTag: 4c8e775c-3023-491b-8675-a5cccefa023c
+		summarizeBy: none
+		sourceColumn: REPORT_GRP_13_NM
+
+		annotation SummarizationSetBy = Automatic
+
+	column PCP_FLG
+		dataType: string
+		lineageTag: 58a3e406-bedd-411b-86c4-fb5c2dca21e0
+		summarizeBy: none
+		sourceColumn: PCP_FLG
+
+		annotation SummarizationSetBy = Automatic
+
+	column NETWORK_ORDER
+		dataType: double
+		lineageTag: c85771a1-9702-45bf-a702-46c5acc83ab0
+		summarizeBy: sum
+		sourceColumn: NETWORK_ORDER
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SUPER_NETWORK_ID
+		dataType: string
+		lineageTag: 291df3e6-1e9f-49da-99ea-4b777fd37d58
+		summarizeBy: none
+		sourceColumn: SUPER_NETWORK_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column SUPER_NETWORK_NM
+		dataType: string
+		lineageTag: 288079a7-7edb-4390-bad8-339d1a2b0be1
+		summarizeBy: none
+		sourceColumn: SUPER_NETWORK_NM
+
+		annotation SummarizationSetBy = Automatic
+
+	column NETWORK_EFFECTIVE_DT
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f2d48073-6b45-449b-a8dd-04c20b49528c
+		summarizeBy: none
+		sourceColumn: NETWORK_EFFECTIVE_DT
+
+		variation Variation
+			isDefault
+			relationship: 5a0bfece-70c4-482f-a641-a05537b156fa
+			defaultHierarchy: LocalDateTable_c915003f-29f7-4e1e-8f53-24ab9d4c6b7c.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column NETWORK_END_DT
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b35ac1ec-c016-4c4c-8fa1-fa16ac2b00c6
+		summarizeBy: none
+		sourceColumn: NETWORK_END_DT
+
+		variation Variation
+			isDefault
+			relationship: 15524428-97d8-47fd-8b10-79ab751b0f7c
+			defaultHierarchy: LocalDateTable_4d770a4a-1e38-409d-809f-7f333fc7305c.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column NET_AFFIL_ORDER
+		dataType: double
+		lineageTag: d9f81671-7110-4c96-ae3b-b2f7cbb3ceaa
+		summarizeBy: sum
+		sourceColumn: NET_AFFIL_ORDER
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column NETWORK_AFFILIATION_STATUS_NM
+		dataType: string
+		lineageTag: d70cd2a0-da40-4ae2-95d7-b46500e9493d
+		summarizeBy: none
+		sourceColumn: NETWORK_AFFILIATION_STATUS_NM
+
+		annotation SummarizationSetBy = Automatic
+
+	column NETWORK_AFFILIATION_LEVEL_NM
+		dataType: string
+		lineageTag: eec4fb98-a9e7-4a77-884d-d8830607ed9b
+		summarizeBy: none
+		sourceColumn: NETWORK_AFFILIATION_LEVEL_NM
+
+		annotation SummarizationSetBy = Automatic
+
+	column EAF_ID_LINE_NBR
+		dataType: double
+		lineageTag: 07d064ea-fcb7-4260-a077-98a9d593bed0
+		summarizeBy: sum
+		sourceColumn: EAF_ID_LINE_NBR
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column NET_POS_ID
+		dataType: double
+		lineageTag: 85ac0353-c2ca-4922-9ec8-29cae5d8df03
+		summarizeBy: count
+		sourceColumn: NET_POS_ID
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column POS_ID
+		dataType: string
+		lineageTag: ee98ed5c-15de-4e26-b854-318ab9b2729a
+		summarizeBy: none
+		sourceColumn: POS_ID
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column POS_NM
+		dataType: string
+		lineageTag: a0bdd579-6a4e-4bc1-aef7-16b63b853101
+		summarizeBy: none
+		sourceColumn: POS_NM
+
+		annotation SummarizationSetBy = Automatic
+
+	column POS_EFF
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 4aa2c50f-075e-4b24-8719-def24ad87829
+		summarizeBy: none
+		sourceColumn: POS_EFF
+
+		variation Variation
+			isDefault
+			relationship: be816109-c2d7-4936-b941-2ff01c3713f5
+			defaultHierarchy: LocalDateTable_3c7d1253-ef9c-4aac-bd4d-ce1ba074bb48.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column POS_TERM
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f0bc0fc8-0338-4293-8461-8f621c41bfbe
+		summarizeBy: none
+		sourceColumn: POS_TERM
+
+		variation Variation
+			isDefault
+			relationship: 6c0a8b35-9f37-45b1-bf48-d5b307e0a42e
+			defaultHierarchy: LocalDateTable_4931daac-39bb-47ae-85da-816a94c6ad09.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column PRIMARY_POS
+		dataType: string
+		lineageTag: fb3c0e65-1da5-4284-bef1-d62f6d53dc90
+		summarizeBy: none
+		sourceColumn: PRIMARY_POS
+
+		annotation SummarizationSetBy = Automatic
+
+	column LOC_ID
+		dataType: string
+		lineageTag: 9cd3875e-8528-4f68-b2e3-c690f3f0b65f
+		summarizeBy: none
+		sourceColumn: LOC_ID
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column LOC_NM
+		dataType: string
+		lineageTag: f9f68f5e-3a14-4a9a-ac89-0728d055ae71
+		summarizeBy: none
+		sourceColumn: LOC_NM
+
+		annotation SummarizationSetBy = Automatic
+
+	column POS_ADDR1
+		dataType: string
+		lineageTag: c13351c6-4473-4752-b5e5-ef45b6add030
+		summarizeBy: none
+		sourceColumn: POS_ADDR1
+
+		annotation SummarizationSetBy = Automatic
+
+	column POS_ADDR_2
+		dataType: string
+		lineageTag: ad1b39a9-47fe-49a7-ac1f-7b11018e0225
+		summarizeBy: none
+		sourceColumn: POS_ADDR_2
+
+		annotation SummarizationSetBy = Automatic
+
+	column POS_CITY
+		dataType: string
+		lineageTag: 302e41e1-7242-4a61-9d65-510a041d6c10
+		summarizeBy: none
+		sourceColumn: POS_CITY
+
+		annotation SummarizationSetBy = Automatic
+
+	column POS_STATE
+		dataType: string
+		lineageTag: 964417c4-e24e-4692-8e39-87b8115702fb
+		summarizeBy: none
+		sourceColumn: POS_STATE
+
+		annotation SummarizationSetBy = Automatic
+
+	column POS_ZIP
+		dataType: string
+		lineageTag: 3836e0da-ad15-498d-95c3-171900eb05bf
+		summarizeBy: none
+		sourceColumn: POS_ZIP
+
+		annotation SummarizationSetBy = Automatic
+
+	column POS_ZIP_EXT
+		dataType: string
+		lineageTag: 57a7c269-22bb-4e17-b25f-b8eb7fe3863a
+		summarizeBy: none
+		sourceColumn: POS_ZIP_EXT
+
+		annotation SummarizationSetBy = Automatic
+
+	column POS_COUNTY_NM
+		dataType: string
+		lineageTag: 5067b633-4881-41cd-ae19-1bf1e5c41635
+		summarizeBy: none
+		sourceColumn: POS_COUNTY_NM
+
+		annotation SummarizationSetBy = Automatic
+
+	column POS_PHONE_NBR
+		dataType: string
+		lineageTag: 0d14c594-13ea-4304-951d-0bae5ec06b9f
+		summarizeBy: none
+		sourceColumn: POS_PHONE_NBR
+
+		annotation SummarizationSetBy = Automatic
+
+	column POS_LATITUDE
+		dataType: double
+		lineageTag: 439bc281-4f2f-4199-b50b-a4e836f23873
+		summarizeBy: sum
+		sourceColumn: POS_LATITUDE
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column POS_LONGITUDE
+		dataType: double
+		lineageTag: 0a86f1ca-837d-43d2-9435-2268bcee5db7
+		summarizeBy: sum
+		sourceColumn: POS_LONGITUDE
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column NETWORK_ID
+		dataType: string
+		lineageTag: f23e3ca0-dcc3-422d-892a-25ff344823ca
+		summarizeBy: none
+		sourceColumn: NETWORK_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column NETWORK_NM
+		dataType: string
+		lineageTag: 3ae49623-e1be-49c9-9a55-4226afd8334b
+		summarizeBy: none
+		sourceColumn: NETWORK_NM
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PCP Loc Concat' = CONCATENATE('Provider/POS'[LOC_ID],'Provider/POS'[PROVIDER_ID])
+		lineageTag: 99f95d28-a0df-4e53-914b-501d950db6e0
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Network =
+			IF('Provider/POS'[NETWORK_NM] IN{"BADGERCARE PLUS AND/OR MEDICAID SSI","QUARTZ BADGERCARE (QHBPC WI)","QUARTZ MEDICAID (QHPC WI)"},"BADGERCARE PLUS AND/OR MEDICAID SSI",
+			IF('Provider/POS'[NETWORK_NM] IN{"GUNDERSEN HEALTH SYSTEM","QUARTZ GUNDERSEN HEALTH SYSTEM"},"GUNDERSEN HEALTH SYSTEM",
+			IF('Provider/POS'[NETWORK_NM] IN{"MEDICARE ADVANTAGE","AURORA HEALTH CARE - QMA WI","GUNDERSEN HEALTH SYSTEM- QMA IA","GUNDERSEN HEALTH SYSTEM- QMA MN","GUNDERSEN HEALTH SYSTEM- QMA WI","UW HEALTH  - QMA WI","UW HEALTH - QMA IL"}, "MEDICARE ADVANTAGE",
+			IF('Provider/POS'[NETWORK_NM] IN{"QUARTZ ALIGN","QUARTZ ASO","QUARTZ ASO RUN OUT"},"QUARTZ ASO",
+			IF('Provider/POS'[NETWORK_NM] IN{"QUARTZ ALIGN PLUS"},"QUARTZ ALIGN PLUS",
+			IF('Provider/POS'[NETWORK_NM] IN{"QUARTZ CENTRAL NETWORK STATE AND LOCAL","QUARTZ CENTRAL STATE & LOCAL"},"QUARTZ CENTRAL STATE & LOCAL",
+			IF('Provider/POS'[NETWORK_NM] IN{"QUARTZ ONE","QUARTZ ONE (QHBPC IL)","QUARTZ ONE (QHBPC WI)","QUARTZ MY CHOICE (QHBPC WI)","UNITY MY CHOICE"},"QUARTZ ONE",
+			IF('Provider/POS'[NETWORK_NM] IN{"QUARTZ ONE FOCUS","QUARTZ ONE FOCUS (QHBPC WI)"},"QUARTZ ONE FOCUS",
+			IF('Provider/POS'[NETWORK_NM] IN{"QUARTZ ONE PLUS","QUARTZ ONE PLUS (QHBPC WI)"},"QUARTZ ONE PLUS",
+			IF('Provider/POS'[NETWORK_NM] IN{"QUARTZ BELOIT ONE (QHBPC WI)","UNITY BELOIT ONE"},"UNITY BELOIT ONE",
+			IF('Provider/POS'[NETWORK_NM] IN{"QUARTZ PERFORMANCE","QUARTZ PERFORMANCE (QHBPC IL)"},"QUARTZ PERFORMANCE",
+			IF('Provider/POS'[NETWORK_NM] IN{"QUARTZ PERFORMANCE PLUS","QUARTZ PERFORMANCE PLUS (QHBPC IL)","QUARTZ PERFORMANCE PLUS (QHPC IL)"},"QUARTZ PERFORMANCE PLUS",
+			IF('Provider/POS'[NETWORK_NM] IN{"QUARTZ SOUTHWEST"},"QUARTZ SOUTHWEST",
+			IF('Provider/POS'[NETWORK_NM] IN{"QUARTZ SWEDISHAMERICAN"},"QUARTZ SWEDISHAMERICAN",
+			IF('Provider/POS'[NETWORK_NM] IN{"QUARTZ WEST STATE & LOCAL","QUARTZ WEST NETWORK STATE AND LOCAL"},"QUARTZ WEST STATE & LOCAL",
+			IF('Provider/POS'[NETWORK_NM] IN{"QUARTZ SELECT","QUARTZ SELECT (QHPC IA)","QUARTZ SELECT (QHPC WI)","QUARTZ SELECT (QHPMC MN)","SELECT"},"SELECT",
+			IF('Provider/POS'[NETWORK_NM] IN{"QUARTZ TIERED CHOICE PLUS (QHBPC WI)","TIERED CHOICE PLUS"},"TIERED CHOICE PLUS",
+			IF('Provider/POS'[NETWORK_NM] IN{"QUARTZ COMMUNITY NETWORK STATE AND LOCAL"},"QUARTZ COMMUNITY STATE & LOCAL",
+			IF('Provider/POS'[NETWORK_NM] IN{"UNITY AGNESIAN/FOND DU LAC"},"AGNESIAN/FOND DU LAC",
+			IF('Provider/POS'[NETWORK_NM] IN{"QUARTZ DIVINE SAVIOR (QHBPC WI)","UNITY DIVINE SAVIOR"},"UNITY DIVINE SAVIOR",
+			IF('Provider/POS'[NETWORK_NM] IN{"QUARTZ PCP RIDER","UNITY PCP RIDER","QUARTZ PCP RIDER (QHBPC WI)"},"UNITY PCP RIDER",
+			IF('Provider/POS'[NETWORK_NM] IN{"QUARTZ SWEDISHAMERICAN VISION ONLY"},"SWEDISHAMERICAN VISION ONLY",
+			IF('Provider/POS'[NETWORK_NM] IN{"UNITY UW PCP IN DANE CNTY"},"UW PCP IN DANE CNTY",
+			IF('Provider/POS'[NETWORK_NM] IN{"UNITY UW PCP IN LIMITED CNTY EXCLUDING DANE CNTY"},"UW PCP IN LIMITED CNTY EXCLUDING DANE CNTY",
+			IF('Provider/POS'[NETWORK_NM] IN{"SENIOR PREFERRED - PROHEALTH (WI)"},"SENIOR PREFERRED PROHEALTH",
+			IF('Provider/POS'[NETWORK_NM] IN{"QUARTZ UW HEALTH NETWORK STATE AND LOCAL"},"UW HEALTH STATE & LOCAL",
+			IF('Provider/POS'[NETWORK_NM] IN{"UNITY DANE STATE & LOCAL"},"UNITY DANE STATE & LOCAL",
+			IF('Provider/POS'[NETWORK_NM] IN{"QUARTZ SELECT INDIVIDUAL (QHPC IA)"},"QUARTZ SELECT INDIVIDUAL",
+			IF('Provider/POS'[NETWORK_NM] IN{"UNITY UW SPECIALIST"},"UW SPECIALIST",
+			IF(AND('Provider/POS'[NETWORK_NM] = "",'Provider/POS'[SUPER_NETWORK_NM] IN{"UNITY REGIONAL STATE & LOCAL"}),"UNITY REGIONAL STATE & LOCAL",
+			IF(AND('Provider/POS'[NETWORK_NM] = "",'Provider/POS'[SUPER_NETWORK_NM] IN{"UNITY DANE STATE & LOCAL"}),"UNITY DANE STATE & LOCAL",
+			IF(AND('Provider/POS'[NETWORK_NM] = "",'Provider/POS'[SUPER_NETWORK_NM] IN{"UNITY SMDV-PORTAGE PCP RIDER"}),"SMDV - PORTAGE PCP RIDER",
+			IF(AND('Provider/POS'[NETWORK_NM] = "",'Provider/POS'[SUPER_NETWORK_NM] IN{"SENIOR PREFERRED GUNDERSEN"}),"SENIOR PREFERRED GUNDERSEN",
+			IF(AND('Provider/POS'[NETWORK_NM] = "",'Provider/POS'[SUPER_NETWORK_NM] IN{"SENIOR PREFERRED SWEDISHAMERICAN"}),"SENIOR PREFERRED SWEDISHAMERICAN",
+			IF(AND('Provider/POS'[NETWORK_NM] = "",'Provider/POS'[SUPER_NETWORK_NM] IN{"QUARTZ PERFORMANCE 2021"}),"QUARTZ PERFORMANCE",
+			IF(AND('Provider/POS'[NETWORK_NM] = "",'Provider/POS'[SUPER_NETWORK_NM] IN{"QUARTZ PRIME"}),"QUARTZ PRIME",
+			"N/A"))))))))))))))))))))))))))))))))))))
+		lineageTag: fdb7d81d-7211-4551-9280-829a5bdb2c8a
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PCP POS Concat' =
+			
+			CONCATENATE(
+			    'Provider/POS'[POS_ID],
+			    "-" & 'Provider/POS'[PROVIDER_ID]
+			)
+		lineageTag: 7d650188-6b04-4cca-8b6f-4f00ad692ea4
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column LOC_RISK_OWNER
+		dataType: string
+		lineageTag: 523b3320-20c0-4931-a746-ad254feb91a1
+		summarizeBy: none
+		sourceColumn: LOC_RISK_OWNER
+
+		annotation SummarizationSetBy = Automatic
+
+	column PROVIDER_SPECIALTY_NM
+		dataType: string
+		lineageTag: 2b21f12f-91e0-468f-a5b5-d8c098a2005d
+		summarizeBy: none
+		sourceColumn: PROVIDER_SPECIALTY_NM
+
+		annotation SummarizationSetBy = Automatic
+
+	column LOC_VENDOR_ID
+		dataType: string
+		lineageTag: b80fa034-9dcc-47ca-b9f3-16f296eb235c
+		summarizeBy: none
+		sourceColumn: LOC_VENDOR_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column LOC_VENDOR_NM
+		dataType: string
+		lineageTag: 39b09d92-1245-4a07-8332-f8714c42c8af
+		summarizeBy: none
+		sourceColumn: LOC_VENDOR_NM
+
+		annotation SummarizationSetBy = Automatic
+
+	column LOC_VENDOR_TIN
+		dataType: string
+		lineageTag: ee96b3b7-72c4-4a51-a9df-2a2ec163c2c3
+		summarizeBy: none
+		sourceColumn: LOC_VENDOR_TIN
+
+		annotation SummarizationSetBy = Automatic
+
+	column LOC_PCG
+		dataType: string
+		lineageTag: e5cef667-e918-44c2-9518-7e8de435be90
+		summarizeBy: none
+		sourceColumn: LOC_PCG
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Attributed Provider Sponsor' = SWITCH('Provider/POS'[LOC_PCG],"AURORA HEALTH CARE","AAH-WI","GHS","GHS","PRO HEALTH","PROHEALTH","SAHS","UW HEALTH IL","UWH","UWH","MERITER HOSPITAL INC","MERITER HOSPITAL INC","GHS AFFILIATES","GHS AFFILIATES","UNITYPOINT HEALTH","UNITYPOINT HEALTH","OTHER")
+		lineageTag: 08d3c828-0fe7-4cb8-b1e7-fe617f1cf8a5
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PCG Type' = If('Provider/POS'[Attributed Provider Sponsor] = "OTHER","NON-SPONSOR","SPONSOR")
+		lineageTag: 12f1f0f7-0732-4c95-92b2-54d3facd1640
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation __PBI_SemanticLinks = [{"LinkTarget":{"TableName":"Provider/POS","TableItemName":"PCG Type (groups)","ObjectType":4},"LinkType":"UsedInGroup"}]
+
+	column MASTER_PROVIDER_KEY
+		dataType: string
+		lineageTag: b78f7e16-1b81-4233-930f-03bd872b12bb
+		summarizeBy: none
+		sourceColumn: MASTER_PROVIDER_KEY
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column UNIQUE_PROVIDER_ID
+		dataType: string
+		lineageTag: 4fe6c112-f11b-45b4-8d4b-d98de2754221
+		summarizeBy: none
+		sourceColumn: UNIQUE_PROVIDER_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PCG Type (groups)' =
+			SWITCH(
+				TRUE,
+				ISBLANK('Provider/POS'[PCG Type]),
+				"(Blank)",
+				'Provider/POS'[PCG Type] IN {"SPONSOR"},
+				"Sponsor",
+				"Non-Sponsor"
+			)
+		lineageTag: ab82a29c-7ee9-4e0a-97a9-e9de3c22ed34
+		summarizeBy: none
+
+		extendedProperty GroupingMetadata =
+				{
+				  "version": 0,
+				  "groupedColumns": [
+				    {
+				      "Column": {
+				        "Expression": {
+				          "SourceRef": {
+				            "Entity": "Provider/POS"
+				          }
+				        },
+				        "Property": "PCG Type"
+				      }
+				    }
+				  ]
+				}
+
+		annotation GroupingDesignState = {"Version":0,"Sources":[{"Name":"p","Entity":"Provider/POS"}],"GroupedColumns":[{"Column":{"Expression":{"SourceRef":{"Source":"p"}},"Property":"PCG Type"}}],"GroupItems":[{"DisplayName":"(Blank)","BlankDefaultPlaceholder":true},{"DisplayName":"Sponsor","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"p"}},"Property":"PCG Type"}}],"Values":[[{"Literal":{"Value":"'SPONSOR'"}}]]}}},{"DisplayName":"Non-Sponsor"}]}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Primary POS County' = IF('Provider/POS'[PRIMARY_POS] = "Y", 'Provider/POS'[POS_COUNTY_NM], BLANK())
+		lineageTag: a9c0d286-110c-47f2-a172-7f905402de50
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Provider/POS = m
+		mode: import
+		source = ```
+				let
+				Source = Value.NativeQuery(Snowflake.Databases(#"Snowflake Server",#"Snowflake Warehouse",[Role=#"Snowflake Role"]){[Name=#"Snowflake Database - Claims"]}[Data], "
+				with prov as (
+				select distinct
+				prov.provider_key,
+				prov.master_provider_key,
+				prov.provider_id,
+				prov.national_provider_id,
+				prov.provider_nm,
+				prov.provider_last_nm,
+				prov.provider_first_nm,
+				prov.provider_middle_nm,
+				prov.provider_type,
+				prov.staff_resource,
+				prov.clinician_title,
+				prov.doctors_degree,
+				prov.report_grp_12_nm,
+				prov.report_grp_13_nm,
+				prov.pcp_flg,
+				pnet.line_nbr as network_order,
+				pnet.network_id,
+				net.network_nm,
+				pnet.network_effective_dt,
+				pnet.network_end_dt,
+				rank() over(partition by prov.provider_id,pnet.network_id,pos.pos_id order by line_nbr) as rnk,
+				case when pcd.network_affiliation_status_cd = 2 then 1
+				    when pcd.network_affiliation_status_cd = 1 then 2
+				    when pcd.network_affiliation_status_cd = 4 then 3
+				    else 4 end as net_affil_order,
+				pcd.network_affiliation_status_nm,
+				pcd.network_affiliation_level_nm,
+				ppos.eaf_id_line_nbr,
+				pnet.pos_id as net_pos_id,
+				pos.pos_id,
+				pos.pos_nm,
+				ppos.start_dt as pos_eff,
+				nvl(ppos.termination_dt,'2999-12-31') as pos_term,
+				ppos.first_pos_flg as primary_pos,
+				loc.pos_id as loc_id,
+				loc.pos_nm as loc_nm,
+				loc.report_grp_9_cd as loc_vendor_id,
+				loc.report_grp_9_nm as loc_vendor_nm
+				
+				from prod.edwview.fact_provider_network pnet
+				join prod.edwview.dim_provider_network_cd pcd
+				    on pnet.provider_network_cd_key = pcd.provider_network_cd_key
+				    and pcd.src_systm_ind = 'EPIC'
+				join prod.edwview.dim_network_cur net
+				    on pnet.network_id = net.network_id
+				    and net.src_systm_ind = 'EPIC'
+				join prod.edwview.fact_provider_pos ppos
+				    on pnet.provider_id = ppos.provider_id
+				    and (pnet.pos_id = ppos.pos_id or pnet.pos_id = '-2')
+				    and ppos.src_systm_ind = 'EPIC'
+				    and nvl(ppos.delete_row_flg,'N') <> 'Y'
+				    and current_date between ppos.start_dt and nvl(termination_dt,'2999-12-31')
+				join (select provider_id,pos_id,max(post_tm) as post_tm
+				    from prod.edwview.fact_provider_pos
+				    where src_systm_ind = 'EPIC'
+				    and nvl(delete_row_flg,'N') <> 'Y'
+				    group by provider_id,pos_id
+				    ) ppos2 on ppos.provider_id = ppos2.provider_id
+				    and ppos.pos_id = ppos2.pos_id
+				    and ppos.post_tm = ppos2.post_tm
+				join prod.edwview.dim_pos_cur pos
+				    on ppos.pos_id = pos.pos_id
+				    and pos.src_systm_ind = 'EPIC'
+				    and pos.loc_type_nm = 'PLACE OF SERVICE'
+				left join (select ppos.*,pos.pos_nm,loc.report_grp_10_cd,loc.report_grp_9_cd,loc.report_grp_9_nm
+				    from prod.edwview.fact_provider_pos ppos
+				    join (select provider_id,pos_id,max(post_tm) as post_tm
+				        from prod.edwview.fact_provider_pos
+				        where src_systm_ind = 'EPIC'
+				        and nvl(delete_row_flg,'N') <> 'Y'
+				        group by provider_id,pos_id
+				        order by 1,2,3
+				        ) ppos2 on ppos.provider_id = ppos2.provider_id
+				        and ppos.pos_id = ppos2.pos_id and ppos.post_tm = ppos2.post_tm
+				    join prod.edwview.dim_pos_cur pos
+				    on ppos.pos_id = pos.pos_id
+				    and pos.src_systm_ind = 'EPIC'
+				    and pos.loc_type_nm = 'LOCATION'
+				    join prod.edwview.dim_location_cur loc
+				        on pos.pos_id = loc.loc_id
+				        and loc.src_systm_ind = 'EPIC'
+				    )loc
+				    on pnet.provider_id = loc.provider_id
+				    and pos.pos_id = loc.report_grp_10_cd
+				join prod.edwview.dim_provider_all_cur prov
+				    on pnet.provider_id = prov.provider_id
+				    and prov.src_systm_ind = 'EPIC'
+				    and prov.active_status = 'ACTIVE'  
+				    
+				where pnet.src_systm_ind = 'EPIC'
+				and nvl(pnet.delete_row_flg,'N') <> 'Y'
+				and current_date between pnet.network_effective_dt and pnet.network_end_dt
+				
+				--and prov.provider_id = '70065101'
+				
+				order by prov.provider_id,pnet.line_nbr,pos.pos_id
+				
+				)
+				select distinct
+				pp.unique_provider_id,
+				prov.provider_key,
+				prov.master_provider_key,
+				prov.provider_id,
+				prov.national_provider_id,
+				prov.provider_nm,
+				prov.provider_last_nm,
+				prov.provider_first_nm,
+				prov.provider_middle_nm,
+				prov.provider_type,
+				prov.staff_resource,
+				prov.clinician_title,
+				prov.doctors_degree,
+				prov.report_grp_12_nm,
+				prov.report_grp_13_nm,
+				prov.pcp_flg,
+				prov.network_order,
+				prov.network_id,
+				prov.network_nm,
+				subnet.subnet_id,
+				subnet.subnet_nm,
+				prov.network_effective_dt,
+				prov.network_end_dt,
+				prov.net_affil_order,
+				prov.network_affiliation_status_nm,
+				prov.network_affiliation_level_nm,
+				prov.eaf_id_line_nbr,
+				prov.net_pos_id,
+				prov.pos_id,
+				prov.pos_nm,
+				prov.pos_eff,
+				prov.pos_term,
+				prov.primary_pos,
+				prov.loc_id,
+				prov.loc_nm,
+				prov.loc_vendor_id,
+				prov.loc_vendor_nm,
+				ven.tax_id as loc_vendor_tin,
+				nvl(pcg.provider_contract_group,ven.vendor_nm) as loc_pcg,
+				addr2.addr_line_1 as pos_addr1,
+				addr2.addr_line_2 as pos_addr_2,
+				addr2.city_nm as pos_city,
+				addr2.state_abbr as pos_state,
+				addr2.zip_cd as pos_zip,
+				addr2.zip_extension as pos_zip_ext,
+				addr2.county_nm as pos_county_nm,
+				addr.phone_nbr as pos_phone_nbr,
+				coord.lat as pos_latitude,
+				coord.lng as pos_longitude,
+				risk.risk_owner_nm as loc_risk_owner,
+				spec2.provider_specialty_nm
+				
+				from prov
+				left join prod.edwview.xref_pos_addr_cur addr
+				    on prov.pos_id = addr.pos_id
+				    and addr.src_systm_ind = 'EPIC'
+				left join prod.edwview.dim_addr addr2
+				    on addr.addr_key = addr2.addr_key
+				    and addr2.src_systm_ind = 'EPIC'
+				    and nvl(addr2.delete_row_flg,'N') <> 'Y'
+				left join prod.edwview.xref_provider_specialty spec1
+				    on prov.provider_id = spec1.provider_id
+				    and nvl(spec1.delete_row_flg,'N') <> 'Y'
+				left join prod.edwview.dim_provider_specialty spec2
+				    on spec1.provider_specialty_key = spec2.provider_specialty_key
+				    and nvl(spec2.delete_row_flg,'N') <> 'Y' 
+				left join (select npay.network_id,
+				    net.network_nm,
+				    cast(npay.payors_id as varchar) as subnet_id,
+				    pay.payor_nm as subnet_nm
+				    from prod.clunity.clarity_net_payor npay
+				    left join prod.edwview.dim_payor_cur pay
+				        on npay.payors_id = pay.payor_id
+				        and pay.src_systm_ind = 'EPIC'
+				    left join prod.edwview.dim_network_cur net
+				        on npay.network_id = net.network_id
+				        and net.src_systm_ind = 'EPIC'
+				    where current_date between payor_from_date and nvl(payor_thru_date,'2999-12-31')
+				    and npay.active_flg = 'Y'
+				    UNION
+				    select npay.network_id,
+				    net.network_nm,
+				    cast(npay.network_id as varchar) as subnet_id,
+				    net.network_nm as subnet_nm
+				    from prod.clunity.clarity_net_payor npay
+				    left join prod.edwview.dim_network_cur net
+				        on npay.network_id = net.network_id
+				        and net.src_systm_ind = 'EPIC'
+				    where current_date between payor_from_date and nvl(payor_thru_date,'2999-12-31')
+				    and npay.active_flg = 'Y'
+				    order by 2,4
+				) subnet
+				    on prov.network_id = subnet.network_id
+				left join (select distinct
+				    lat.facility_id as pos_id,
+				    lat.address_details_val as lat,
+				    lng.address_details_val as lng
+				    from prod.clunity.eaf_addl_addr_details lat
+				    join prod.clunity.eaf_addl_addr_details lng
+				    on lat.facility_id = lng.facility_id
+				    and lng.address_details_c = 2
+				    and lng.active_flg = 'Y'
+				    where lat.address_details_c = 1
+				    and lat.active_flg = 'Y'
+				    order by 1
+				    )coord
+				    on prov.pos_id = coord.pos_id
+				left join (select distinct
+				hx.facility_id,
+				hx.related_org_id as risk_owner_id,
+				risk.pos_name as risk_owner_nm
+				
+				from prod.clunity.ext_org_relation_hx hx
+				join prod.clunity.clarity_pos risk
+				    on hx.related_org_id = risk.pos_id
+				    and risk.active_flg = 'Y'
+				    and current_date between hx.operational_start_dt and nvl(hx.operational_end_dt,'2999-12-31')
+				order by 1,2
+				    )risk
+				    on prov.loc_id = risk.facility_id
+				left join prod.edwview.dim_vendor_cur ven
+				    on prov.loc_vendor_id = ven.vendor_id
+				    and ven.src_systm_ind = 'EPIC'
+				left join prod.udd.xref_provider_contract_group pcg
+				    on ven.tax_id = pcg.vendor_tax_id
+				left join tst.analytics.pn_practitioners as pp
+				    on prov.master_provider_key = pp.master_provider_key
+				    
+				where prov.rnk = 1
+				and prov.network_affiliation_status_nm <> 'NOT ELIGIBLE'
+				
+				order by provider_id,provider_key,network_order,subnet_id,pos_id
+				
+				
+				
+				
+				    ", null, [EnableFolding=true]),
+				    #"Renamed Columns" = Table.RenameColumns(Source,{{"NETWORK_NM", "SUPER_NETWORK_NM"}, {"NETWORK_ID", "SUPER_NETWORK_ID"}, {"SUBNET_ID", "NETWORK_ID"}, {"SUBNET_NM", "NETWORK_NM"}}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Renamed Columns",null,"N/A",Replacer.ReplaceValue,{"LOC_RISK_OWNER"}),
+				    #"Replaced Value1" = Table.ReplaceValue(#"Replaced Value","","N/A",Replacer.ReplaceValue,{"NETWORK_NM"})
+				in
+				    #"Replaced Value1"
+				```
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

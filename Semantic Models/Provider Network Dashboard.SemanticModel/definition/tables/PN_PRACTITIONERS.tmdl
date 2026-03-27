@@ -1,0 +1,504 @@
+table PN_PRACTITIONERS
+	lineageTag: 8e33fa1d-627f-47a7-890c-7821310e450c
+
+	measure 'Provider Count' = DISTINCTCOUNT(PN_PRACTITIONERS[UNIQUE_PROVIDER_ID])
+		formatString: #,0
+		lineageTag: 92065a2f-369d-4195-afdd-06007f766e74
+
+	measure 'Labels Placeholder' = 0
+		formatString: 0
+		lineageTag: d9e20582-5d57-43f6-a7fd-5101b4b7c242
+
+	measure 'Top 10 Langauges' = DIVIDE([Provider Count], CALCULATE([Provider Count], ALL(PN_PRACTITIONERS_INFO[Language Name Cleaned])))
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 4dc8a0c0-5d1f-4532-a933-cf1ca222ea51
+
+	measure 'Count of Current Age average per UNIQUE_PROVIDER_ID' =
+			
+			AVERAGEX(
+				KEEPFILTERS(VALUES('PN_PRACTITIONERS'[UNIQUE_PROVIDER_ID])),
+				CALCULATE(COUNTA('PN_PRACTITIONERS'[Current Age]))
+			)
+		lineageTag: 45f7822c-7b4c-4b7d-b01f-f145a894f4c6
+
+		extendedProperty MeasureTemplate =
+				{
+				  "version": 0,
+				  "daxTemplateName": "AveragePerCategory"
+				}
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average Current Age' =
+			
+			AVERAGEX(
+			    FILTER(
+			        PN_PRACTITIONERS,
+			        VAR Age = ROUNDDOWN(DIVIDE(TODAY() - PN_PRACTITIONERS[BIRTHDATE], 365.25), 0)
+			        RETURN Age >= 18 && Age <= 100
+			    ),
+			    ROUNDDOWN(DIVIDE(TODAY() - PN_PRACTITIONERS[BIRTHDATE], 365.25), 0)
+			)
+		formatString: 0
+		lineageTag: b9cb61e2-116f-45a5-aba3-ecd31c3ac061
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Median Current Age' =
+			
+			MEDIANX(
+			    FILTER(
+			        PN_PRACTITIONERS,
+			        VAR Age = ROUNDDOWN(DIVIDE(TODAY() - PN_PRACTITIONERS[BIRTHDATE], 365.25), 0)
+			        RETURN Age >= 18 && Age <= 100
+			    ),
+			    ROUNDDOWN(DIVIDE(TODAY() - PN_PRACTITIONERS[BIRTHDATE], 365.25), 0)
+			)
+		formatString: 0
+		lineageTag: a8d4f92b-8a86-4d07-9dd2-6677c3eb042f
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure '% In Network' =
+			
+			DIVIDE(
+			    CALCULATE(
+			        DISTINCTCOUNT(PN_PRACTITIONERS[UNIQUE_PROVIDER_ID]),
+			        PN_PRACTITIONERS[SOURCE] = "EVIPS"
+			    ),
+			    DISTINCTCOUNT(PN_PRACTITIONERS[UNIQUE_PROVIDER_ID])
+			)
+		formatString: 0%;-0%;0%
+		lineageTag: 19263cf0-86b2-4679-8593-d1910dc10a77
+
+	column UNIQUE_PROVIDER_ID
+		dataType: string
+		lineageTag: 5651e87a-971c-4f73-a93a-4953da4f8de6
+		summarizeBy: none
+		sourceColumn: UNIQUE_PROVIDER_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column EVIPS_ID
+		dataType: double
+		lineageTag: 831f255f-a9b3-44c1-ba4d-9493eb75c331
+		summarizeBy: count
+		sourceColumn: EVIPS_ID
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column NATIONAL_PROVIDER_ID
+		dataType: string
+		lineageTag: 0284a68b-4ee4-4375-a379-3d44a22317e8
+		summarizeBy: none
+		sourceColumn: NATIONAL_PROVIDER_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column MASTER_PROVIDER_KEY
+		dataType: string
+		lineageTag: 0b583c5b-693b-4d67-9c14-1ef0edc8678d
+		summarizeBy: none
+		sourceColumn: MASTER_PROVIDER_KEY
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column PROVIDER_ID
+		dataType: string
+		lineageTag: f057f520-ab2b-4ae4-9890-a6e1ad46bf02
+		summarizeBy: none
+		sourceColumn: PROVIDER_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column PREFIX_NAME
+		dataType: string
+		lineageTag: 457a805d-2564-42fd-8593-432fa31fc776
+		summarizeBy: none
+		sourceColumn: PREFIX_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column PRACTITIONER_NAME
+		dataType: string
+		lineageTag: 73d2a5ef-e837-44e7-8fb5-be1134a5d313
+		summarizeBy: none
+		sourceColumn: PRACTITIONER_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column FORMAL_TITLE
+		dataType: string
+		lineageTag: 0077aae7-3e14-471a-aa72-ffa135957fd1
+		summarizeBy: none
+		sourceColumn: FORMAL_TITLE
+
+		annotation SummarizationSetBy = Automatic
+
+	column CLINICIAN_TITLE
+		dataType: string
+		lineageTag: 4df1f2b8-3cc8-4019-a88c-d30fd0425d41
+		summarizeBy: none
+		sourceColumn: CLINICIAN_TITLE
+
+		annotation SummarizationSetBy = Automatic
+
+	column GENDER
+		dataType: string
+		lineageTag: ba3df467-f102-4fd1-976d-b49174ec1369
+		summarizeBy: none
+		sourceColumn: GENDER
+
+		annotation SummarizationSetBy = Automatic
+
+	column BIRTHDATE
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 4b4f1f0a-1a61-4764-9d2b-5591fd54bdab
+		summarizeBy: none
+		sourceColumn: BIRTHDATE
+
+		variation Variation
+			isDefault
+			relationship: 897b0f66-ef7f-42bd-8f7e-e7e882e7e9a4
+			defaultHierarchy: LocalDateTable_e1e05500-f74b-45f8-ae80-47a193621d69.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column RACE
+		dataType: string
+		lineageTag: e421b07d-c04a-4f53-9f49-20bd34e019a3
+		summarizeBy: none
+		sourceColumn: RACE
+
+		annotation SummarizationSetBy = Automatic
+
+	column ETHNICITY
+		dataType: string
+		lineageTag: 5e2309ab-3ba8-4c3a-9dbb-51dfc7450374
+		summarizeBy: none
+		sourceColumn: ETHNICITY
+
+		annotation SummarizationSetBy = Automatic
+
+	column PROVIDER_TYPE
+		dataType: string
+		lineageTag: 84cb6c54-5f40-479c-a9ee-4ed8b8514c3f
+		summarizeBy: none
+		sourceColumn: PROVIDER_TYPE
+
+		annotation SummarizationSetBy = Automatic
+
+	column STAFF_RESOURCE
+		dataType: string
+		lineageTag: 11f6d1c2-8b2e-426f-86f2-8594771b0e93
+		summarizeBy: none
+		sourceColumn: STAFF_RESOURCE
+
+		annotation SummarizationSetBy = Automatic
+
+	column DOCTORS_DEGREE
+		dataType: string
+		lineageTag: 39849407-2c50-4232-ab09-6682adcb5751
+		summarizeBy: none
+		sourceColumn: DOCTORS_DEGREE
+
+		annotation SummarizationSetBy = Automatic
+
+	column REPORT_GRP_12
+		dataType: string
+		lineageTag: 9fa1cbe7-74cb-4d5a-b7ff-bc090452fe0c
+		summarizeBy: none
+		sourceColumn: REPORT_GRP_12
+
+		annotation SummarizationSetBy = Automatic
+
+	column REPORT_GRP_13
+		dataType: string
+		lineageTag: 0b00a4c7-ef8a-40b6-80bd-3b11a809ac67
+		summarizeBy: none
+		sourceColumn: REPORT_GRP_13
+
+		annotation SummarizationSetBy = Automatic
+
+	column AGE
+		dataType: double
+		lineageTag: 08bf572b-a8e5-4b14-b6e6-0a52ff26bc01
+		summarizeBy: sum
+		sourceColumn: AGE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SOURCE
+		dataType: string
+		lineageTag: 3a99f998-6400-41e4-bfbe-277979ec256f
+		summarizeBy: none
+		sourceColumn: SOURCE
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Current Age' =
+			VAR age = rounddown((TODAY()-PN_PRACTITIONERS[BIRTHDATE])/365.25,0)
+			var age2 = convert(if(and(age >= 20,age <= 100),age,999),STRING)
+			return if(age2 = "999","N/A",age2)
+		lineageTag: 1132ddd2-e113-454f-8c71-0eb496631ecd
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation __PBI_SemanticLinks = [{"LinkTarget":{"TableName":"PN_PRACTITIONERS","TableItemName":"Current Age (groups)","ObjectType":4},"LinkType":"UsedInGroup"}]
+
+	column 'Current Age (groups)' =
+			SWITCH(
+				TRUE,
+				ISBLANK('PN_PRACTITIONERS'[Current Age]),
+				"(Blank)",
+				'PN_PRACTITIONERS'[Current Age] IN {"20",
+					"22",
+					"23",
+					"24"},
+				"20-24",
+				'PN_PRACTITIONERS'[Current Age] IN {"25",
+					"26",
+					"27",
+					"28",
+					"29"},
+				"25-29",
+				'PN_PRACTITIONERS'[Current Age] IN {"30",
+					"31",
+					"32",
+					"33",
+					"34"},
+				"30-34",
+				'PN_PRACTITIONERS'[Current Age] IN {"35",
+					"36",
+					"37",
+					"38",
+					"39"},
+				"35-39",
+				'PN_PRACTITIONERS'[Current Age] IN {"40",
+					"41",
+					"42",
+					"43",
+					"44"},
+				"40-44",
+				'PN_PRACTITIONERS'[Current Age] IN {"45",
+					"46",
+					"47",
+					"48",
+					"49"},
+				"45-49",
+				'PN_PRACTITIONERS'[Current Age] IN {"50",
+					"51",
+					"52",
+					"53",
+					"54"},
+				"50-54",
+				'PN_PRACTITIONERS'[Current Age] IN {"56",
+					"57",
+					"58",
+					"59"},
+				"55-59",
+				'PN_PRACTITIONERS'[Current Age] IN {"60",
+					"61",
+					"62",
+					"63",
+					"64"},
+				"60-64",
+				'PN_PRACTITIONERS'[Current Age] IN {"65",
+					"66",
+					"67",
+					"68",
+					"69",
+					"70",
+					"71",
+					"72",
+					"73",
+					"74",
+					"75",
+					"76",
+					"77",
+					"78",
+					"79",
+					"80",
+					"81",
+					"82",
+					"83",
+					"84",
+					"85",
+					"86",
+					"87",
+					"88",
+					"91",
+					"93",
+					"96",
+					"99"},
+				"65+",
+				'PN_PRACTITIONERS'[Current Age] IN {"N/A"},
+				"Unknown",
+				'PN_PRACTITIONERS'[Current Age]
+			)
+		lineageTag: da13e846-30ae-4a87-ab09-a077d1acb189
+		summarizeBy: none
+
+		extendedProperty GroupingMetadata =
+				{
+				  "version": 0,
+				  "groupedColumns": [
+				    {
+				      "Column": {
+				        "Expression": {
+				          "SourceRef": {
+				            "Entity": "PN_PRACTITIONERS"
+				          }
+				        },
+				        "Property": "Current Age"
+				      }
+				    }
+				  ]
+				}
+
+		annotation GroupingDesignState = {"Version":0,"Sources":[{"Name":"p","Entity":"PN_PRACTITIONERS"}],"GroupedColumns":[{"Column":{"Expression":{"SourceRef":{"Source":"p"}},"Property":"Current Age"}}],"GroupItems":[{"DisplayName":"(Blank)","BlankDefaultPlaceholder":true},{"DisplayName":"20-24","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"p"}},"Property":"Current Age"}}],"Values":[[{"Literal":{"Value":"'20'"}}],[{"Literal":{"Value":"'22'"}}],[{"Literal":{"Value":"'23'"}}],[{"Literal":{"Value":"'24'"}}]]}}},{"DisplayName":"25-29","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"p"}},"Property":"Current Age"}}],"Values":[[{"Literal":{"Value":"'25'"}}],[{"Literal":{"Value":"'26'"}}],[{"Literal":{"Value":"'27'"}}],[{"Literal":{"Value":"'28'"}}],[{"Literal":{"Value":"'29'"}}]]}}},{"DisplayName":"30-34","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"p"}},"Property":"Current Age"}}],"Values":[[{"Literal":{"Value":"'30'"}}],[{"Literal":{"Value":"'31'"}}],[{"Literal":{"Value":"'32'"}}],[{"Literal":{"Value":"'33'"}}],[{"Literal":{"Value":"'34'"}}]]}}},{"DisplayName":"35-39","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"p"}},"Property":"Current Age"}}],"Values":[[{"Literal":{"Value":"'35'"}}],[{"Literal":{"Value":"'36'"}}],[{"Literal":{"Value":"'37'"}}],[{"Literal":{"Value":"'38'"}}],[{"Literal":{"Value":"'39'"}}]]}}},{"DisplayName":"40-44","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"p"}},"Property":"Current Age"}}],"Values":[[{"Literal":{"Value":"'40'"}}],[{"Literal":{"Value":"'41'"}}],[{"Literal":{"Value":"'42'"}}],[{"Literal":{"Value":"'43'"}}],[{"Literal":{"Value":"'44'"}}]]}}},{"DisplayName":"45-49","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"p"}},"Property":"Current Age"}}],"Values":[[{"Literal":{"Value":"'45'"}}],[{"Literal":{"Value":"'46'"}}],[{"Literal":{"Value":"'47'"}}],[{"Literal":{"Value":"'48'"}}],[{"Literal":{"Value":"'49'"}}]]}}},{"DisplayName":"50-54","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"p"}},"Property":"Current Age"}}],"Values":[[{"Literal":{"Value":"'50'"}}],[{"Literal":{"Value":"'51'"}}],[{"Literal":{"Value":"'52'"}}],[{"Literal":{"Value":"'53'"}}],[{"Literal":{"Value":"'54'"}}]]}}},{"DisplayName":"55-59","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"p"}},"Property":"Current Age"}}],"Values":[[{"Literal":{"Value":"'56'"}}],[{"Literal":{"Value":"'57'"}}],[{"Literal":{"Value":"'58'"}}],[{"Literal":{"Value":"'59'"}}]]}}},{"DisplayName":"60-64","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"p"}},"Property":"Current Age"}}],"Values":[[{"Literal":{"Value":"'60'"}}],[{"Literal":{"Value":"'61'"}}],[{"Literal":{"Value":"'62'"}}],[{"Literal":{"Value":"'63'"}}],[{"Literal":{"Value":"'64'"}}]]}}},{"DisplayName":"65+","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"p"}},"Property":"Current Age"}}],"Values":[[{"Literal":{"Value":"'65'"}}],[{"Literal":{"Value":"'66'"}}],[{"Literal":{"Value":"'67'"}}],[{"Literal":{"Value":"'68'"}}],[{"Literal":{"Value":"'69'"}}],[{"Literal":{"Value":"'70'"}}],[{"Literal":{"Value":"'71'"}}],[{"Literal":{"Value":"'72'"}}],[{"Literal":{"Value":"'73'"}}],[{"Literal":{"Value":"'74'"}}],[{"Literal":{"Value":"'75'"}}],[{"Literal":{"Value":"'76'"}}],[{"Literal":{"Value":"'77'"}}],[{"Literal":{"Value":"'78'"}}],[{"Literal":{"Value":"'79'"}}],[{"Literal":{"Value":"'80'"}}],[{"Literal":{"Value":"'81'"}}],[{"Literal":{"Value":"'82'"}}],[{"Literal":{"Value":"'83'"}}],[{"Literal":{"Value":"'84'"}}],[{"Literal":{"Value":"'85'"}}],[{"Literal":{"Value":"'86'"}}],[{"Literal":{"Value":"'87'"}}],[{"Literal":{"Value":"'88'"}}],[{"Literal":{"Value":"'91'"}}],[{"Literal":{"Value":"'93'"}}],[{"Literal":{"Value":"'96'"}}],[{"Literal":{"Value":"'99'"}}]]}}},{"DisplayName":"Unknown","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"p"}},"Property":"Current Age"}}],"Values":[[{"Literal":{"Value":"'N/A'"}}]]}}}]}
+
+		annotation SummarizationSetBy = Automatic
+
+	column EthnicityName_Cleaned =
+			
+			SWITCH(
+			    TRUE(),
+			    ISBLANK(PN_PRACTITIONERS[ETHNICITY]), "Unknown",PN_PRACTITIONERS[ETHNICITY] = "N/A", "Unknown",
+			    PN_PRACTITIONERS[ETHNICITY] = "Declines to Answer", "Unknown",
+			    PN_PRACTITIONERS[ETHNICITY] = "Unavailable", "Unknown",
+			   PN_PRACTITIONERS[ETHNICITY] = "", "Unknown",
+			    PN_PRACTITIONERS[ETHNICITY]  // Default case, returns the original value
+			)
+		lineageTag: adfff630-519d-429a-b7c6-31a921e83fa8
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Provider Race Cleaned' =
+			
+			SWITCH(
+			    TRUE(),
+			    ISBLANK(PN_PRACTITIONERS[RACE]), "Unknown",
+			    PN_PRACTITIONERS[RACE] IN {"N/A", "Unavailable", "Declines to Answer"}, "Unknown",
+			    PN_PRACTITIONERS[RACE]
+			)
+		lineageTag: 33977aba-1802-4f92-adb0-e18cb01f652d
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'In/Out Network' = SWITCH(PN_PRACTITIONERS[SOURCE], "EDW", "Out of Network", "EVIPS", "In Network")
+		lineageTag: 32d03ec1-2116-42eb-9866-e67324ed213c
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column PENT_STATUS_TYPE
+		dataType: string
+		lineageTag: fc68364a-1831-4aa0-86be-8869c1afb7c7
+		summarizeBy: none
+		sourceColumn: PENT_STATUS_TYPE
+
+		annotation SummarizationSetBy = Automatic
+
+	column PLA_PICKABLE_PCP
+		dataType: string
+		lineageTag: e897aae5-488a-4fad-bd71-188801ea9127
+		summarizeBy: none
+		sourceColumn: PLA_PICKABLE_PCP
+
+		annotation SummarizationSetBy = Automatic
+
+	column ACCEPTING_PATIENTS_FLAG
+		dataType: string
+		lineageTag: f93079a2-415f-4505-bca0-b51a455e67cb
+		summarizeBy: none
+		sourceColumn: ACCEPTING_PATIENTS_FLAG
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation __PBI_SemanticLinks = [{"LinkTarget":{"TableName":"PN_PRACTITIONERS","TableItemName":"ACCEPTING_PATIENTS_FLAG (groups)","ObjectType":4},"LinkType":"UsedInGroup"}]
+
+	column IN_OUT_NETWORK_FLAG
+		dataType: string
+		lineageTag: 326cfbec-c394-4f09-acd3-9428bc06915b
+		summarizeBy: none
+		sourceColumn: IN_OUT_NETWORK_FLAG
+
+		annotation SummarizationSetBy = Automatic
+
+	column RaceNameCleaned
+		dataType: string
+		lineageTag: 93f3267d-6f79-4386-8a45-92f28e6f1e5f
+		summarizeBy: none
+		sourceColumn: RaceNameCleaned
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ACCEPTING_PATIENTS_FLAG (groups)' =
+			SWITCH(
+				TRUE,
+				ISBLANK('PN_PRACTITIONERS'[ACCEPTING_PATIENTS_FLAG]),
+				"(Blank)",
+				'PN_PRACTITIONERS'[ACCEPTING_PATIENTS_FLAG] IN {"N"},
+				"No",
+				'PN_PRACTITIONERS'[ACCEPTING_PATIENTS_FLAG] IN {"Y"},
+				"Yes",
+				'PN_PRACTITIONERS'[ACCEPTING_PATIENTS_FLAG]
+			)
+		lineageTag: e1a07515-ae11-416e-8f5e-36a21c754aff
+		summarizeBy: none
+
+		extendedProperty GroupingMetadata =
+				{
+				  "version": 0,
+				  "groupedColumns": [
+				    {
+				      "Column": {
+				        "Expression": {
+				          "SourceRef": {
+				            "Entity": "PN_PRACTITIONERS"
+				          }
+				        },
+				        "Property": "ACCEPTING_PATIENTS_FLAG"
+				      }
+				    }
+				  ]
+				}
+
+		annotation GroupingDesignState = {"Version":0,"Sources":[{"Name":"p","Entity":"PN_PRACTITIONERS"}],"GroupedColumns":[{"Column":{"Expression":{"SourceRef":{"Source":"p"}},"Property":"ACCEPTING_PATIENTS_FLAG"}}],"GroupItems":[{"DisplayName":"(Blank)","BlankDefaultPlaceholder":true},{"DisplayName":"No","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"p"}},"Property":"ACCEPTING_PATIENTS_FLAG"}}],"Values":[[{"Literal":{"Value":"'N'"}}]]}}},{"DisplayName":"Yes","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"p"}},"Property":"ACCEPTING_PATIENTS_FLAG"}}],"Values":[[{"Literal":{"Value":"'Y'"}}]]}}}]}
+
+		annotation SummarizationSetBy = Automatic
+
+	partition PN_PRACTITIONERS = m
+		mode: import
+		source =
+				let
+				    Source = Snowflake.Databases(#"Snowflake Server",#"Snowflake Warehouse"),
+				    TST_Database = Source{[Name=#"Snowflake Database - PN",Kind="Database"]}[Data],
+				    ANALYTICS_Schema = TST_Database{[Name="ANALYTICS",Kind="Schema"]}[Data],
+				    PN_PRACTITIONERS_View = ANALYTICS_Schema{[Name="PN_PRACTITIONERS",Kind="View"]}[Data],
+				    #"Added Custom" = Table.AddColumn(PN_PRACTITIONERS_View, "RaceNameCleaned", each if [RACE] = null or List.Contains({"N/A", "Unavailable", "Declines to Answer"}, [RACE]) then
+				    "Unknown"
+				else
+				    [RACE])
+				in
+				    #"Added Custom"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

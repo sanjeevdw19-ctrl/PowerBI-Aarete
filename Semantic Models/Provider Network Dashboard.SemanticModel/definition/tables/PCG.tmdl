@@ -1,0 +1,57 @@
+table PCG
+	lineageTag: 7ab64d69-454c-41a9-b305-83f8fba6c0e7
+
+	column PROVIDER_CONTRACT_GROUP
+		dataType: string
+		lineageTag: 9374aa2e-e420-45fd-845c-fd876bf103ab
+		summarizeBy: none
+		sourceColumn: PROVIDER_CONTRACT_GROUP
+
+		annotation SummarizationSetBy = Automatic
+
+	column VENDOR_TAX_ID
+		dataType: string
+		lineageTag: 642ee1a5-9858-4389-9966-97d4be816e20
+		summarizeBy: none
+		sourceColumn: VENDOR_TAX_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column VENDOR_PAR_FLG
+		dataType: string
+		lineageTag: a5b1762f-070e-406d-bb52-b1cc98709697
+		summarizeBy: none
+		sourceColumn: VENDOR_PAR_FLG
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Attributed Provider Sponsor' = SWITCH(PCG[PROVIDER_CONTRACT_GROUP],"AURORA HEALTH CARE","AAH-WI","GHS","GHS","PRO HEALTH","PROHEALTH","SAHS","UW HEALTH IL","UWH","UWH","MERITER HOSPITAL INC","MERITER HOSPITAL INC","GHS AFFILIATES","GHS AFFILIATES","UNITYPOINT HEALTH","UNITYPOINT HEALTH","OTHER")
+		lineageTag: 3f7587eb-e5f6-460b-964a-05f4369f519a
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PCG Type' = If(PCG[Attributed Provider Sponsor]="Other","NON-SPONSOR","SPONSOR")
+		lineageTag: 17d633b4-5dac-4955-b4b9-76a6d32ee7a8
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition PCG = m
+		mode: import
+		source = ```
+				let
+				Source = Value.NativeQuery(Snowflake.Databases(#"Snowflake Server",#"Snowflake Warehouse",[Role=#"Snowflake Role"]){[Name=#"Snowflake Database - Claims"]}[Data], "
+				    
+				select *
+				from udd.xref_provider_contract_group
+				
+				    ", null, [EnableFolding=true])
+				in
+				    Source
+				```
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

@@ -1,0 +1,992 @@
+table 'Member - Assigned PCP'
+	lineageTag: 580e3a84-f984-49d2-98df-4d393c11c5c4
+
+	column LAST_REFRESH_DATE
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: cbcb978a-0b6a-43e2-96c9-cd02035d31a1
+		summarizeBy: none
+		sourceColumn: LAST_REFRESH_DATE
+
+		variation Variation
+			isDefault
+			relationship: 29f3e0f3-463a-4aa6-9bec-f6178f800887
+			defaultHierarchy: LocalDateTable_cdb9de5e-9623-4906-96f0-73a376779518.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column MM_DATE
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 136e6d8e-5921-4d1a-98dc-64079ae771de
+		summarizeBy: none
+		sourceColumn: MM_DATE
+
+		variation Variation
+			isDefault
+			relationship: ee936441-1cc4-44e8-92af-24eda9a47a90
+			defaultHierarchy: LocalDateTable_edba9fc0-29cf-4f93-9e2b-0c54c8ced255.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column MEMBER_RATING_AREA
+		dataType: string
+		lineageTag: ee5d6021-06d0-412d-8cfe-b3ede8f073c9
+		summarizeBy: none
+		sourceColumn: MEMBER_RATING_AREA
+
+		annotation SummarizationSetBy = Automatic
+
+	column PATIENT_AGE
+		dataType: double
+		lineageTag: 08d7f463-0e17-45ba-9929-716ecda9f504
+		summarizeBy: sum
+		sourceColumn: PATIENT_AGE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PATIENT_GENDER
+		dataType: string
+		lineageTag: 333db4c2-aebd-4f28-b80f-9bbd863a10b2
+		summarizeBy: none
+		sourceColumn: PATIENT_GENDER
+
+		annotation SummarizationSetBy = Automatic
+
+	column RELATION_TO_SUBSCRIBER
+		dataType: string
+		lineageTag: 7135ada8-323b-462c-b9f6-eb3cbee6ada6
+		summarizeBy: none
+		sourceColumn: RELATION_TO_SUBSCRIBER
+
+		annotation SummarizationSetBy = Automatic
+
+	column PATIENT_LANGUAGE
+		dataType: string
+		lineageTag: c95de68f-55f4-45b5-a1a0-bd2970eb7832
+		summarizeBy: none
+		sourceColumn: PATIENT_LANGUAGE
+
+		annotation SummarizationSetBy = Automatic
+
+	column RACE_1
+		dataType: string
+		lineageTag: 9ec80459-0223-44ce-a780-6ba0d333d7ef
+		summarizeBy: none
+		sourceColumn: RACE_1
+
+		annotation SummarizationSetBy = Automatic
+
+	column RACE_2
+		dataType: string
+		lineageTag: 6df0646a-9f3c-424f-8bde-b2b76af84191
+		summarizeBy: none
+		sourceColumn: RACE_2
+
+		annotation SummarizationSetBy = Automatic
+
+	column RACE_3
+		dataType: string
+		lineageTag: 4fef1c45-d2df-42f5-a40d-3da466a0472b
+		summarizeBy: none
+		sourceColumn: RACE_3
+
+		annotation SummarizationSetBy = Automatic
+
+	column RACE_4
+		dataType: string
+		lineageTag: 1cfd435c-d37c-4cfa-a3ee-2ce396b6f3d8
+		summarizeBy: none
+		sourceColumn: RACE_4
+
+		annotation SummarizationSetBy = Automatic
+
+	column RACE_5
+		dataType: string
+		lineageTag: d3c3f227-208b-400a-a663-75e301bde919
+		summarizeBy: none
+		sourceColumn: RACE_5
+
+		annotation SummarizationSetBy = Automatic
+
+	column PATIENT_ETHNIC_GROUP
+		dataType: string
+		lineageTag: 089fdea9-de95-4996-ad44-a68ed0a52317
+		summarizeBy: none
+		sourceColumn: PATIENT_ETHNIC_GROUP
+
+		annotation SummarizationSetBy = Automatic
+
+	column NETWORK_NAME
+		dataType: string
+		lineageTag: b5cbe872-aa5d-48cc-881b-9b186e3bdcd7
+		summarizeBy: none
+		sourceColumn: NETWORK_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column PATIENT_COUNTY_NAME
+		dataType: string
+		lineageTag: a0b39716-a43a-4314-931a-f4228e6e0617
+		summarizeBy: none
+		sourceColumn: PATIENT_COUNTY_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column PATIENT_STATE_NAME
+		dataType: string
+		lineageTag: 1bb934ec-cddd-4186-b3f6-8e73c6d1c5a2
+		summarizeBy: none
+		sourceColumn: PATIENT_STATE_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column PATIENT_STATE_ABBR
+		dataType: string
+		lineageTag: 58585a63-03b0-4db5-86c7-0f420a638dab
+		summarizeBy: none
+		sourceColumn: PATIENT_STATE_ABBR
+
+		annotation SummarizationSetBy = Automatic
+
+	column BUSINESS_GROUP_TYPE_NAME
+		dataType: string
+		lineageTag: 275f85a4-0c0e-4c53-b850-c0f86aa4df88
+		summarizeBy: none
+		sourceColumn: BUSINESS_GROUP_TYPE_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column BUSINESS_UNIT_CODE
+		dataType: string
+		lineageTag: 00ddbd3b-54bb-44ef-b146-d4bc3dbc70db
+		summarizeBy: none
+		sourceColumn: BUSINESS_UNIT_CODE
+
+		annotation SummarizationSetBy = Automatic
+
+	column BUSINESS_UNIT_NAME
+		dataType: string
+		lineageTag: 1136b435-1a89-4772-b807-6dafd266b972
+		summarizeBy: none
+		sourceColumn: BUSINESS_UNIT_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column SALES_REP_NAME
+		dataType: string
+		lineageTag: 33dbd8ca-6469-4d71-8276-8047ae09380e
+		summarizeBy: none
+		sourceColumn: SALES_REP_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column REPORT_GRP_19_NAME
+		dataType: string
+		lineageTag: d1fc490b-d683-422c-86ea-acfe97425849
+		summarizeBy: none
+		sourceColumn: REPORT_GRP_19_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column GROUP_COUNTY_NAME
+		dataType: string
+		lineageTag: c003942c-08cd-4a7b-9ea0-67e7b5f1ca4f
+		summarizeBy: none
+		sourceColumn: GROUP_COUNTY_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column GROUP_ACTIVATION_DATE
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 3fb06029-8df6-4107-b627-7e8a02ab2009
+		summarizeBy: none
+		sourceColumn: GROUP_ACTIVATION_DATE
+
+		variation Variation
+			isDefault
+			relationship: 38490a97-55c0-44d4-8bf5-a406e003d2ad
+			defaultHierarchy: LocalDateTable_d3c0f198-5567-4046-986b-273a342be475.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column GROUP_TERM_DATE
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 13e287f5-9578-46cf-a772-4dffc2c74f16
+		summarizeBy: none
+		sourceColumn: GROUP_TERM_DATE
+
+		variation Variation
+			isDefault
+			relationship: 068958e6-d5e2-4ec5-8fd7-399de5b4e13f
+			defaultHierarchy: LocalDateTable_4b2f7f58-7da9-4b9a-b661-fd67f12afc7d.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column VARIANT_ID
+		dataType: string
+		lineageTag: 40ce7a1a-92aa-4b33-91b8-edf2e80c2983
+		summarizeBy: none
+		sourceColumn: VARIANT_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column MM_STATE_MLR_CODE
+		dataType: double
+		lineageTag: 1b1d764e-56b6-44dd-82b7-1ea1a5f10e76
+		summarizeBy: sum
+		sourceColumn: MM_STATE_MLR_CODE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MM_STATE_MLR_NUMBER
+		dataType: string
+		lineageTag: fc309a2d-2795-471f-9035-fd101494b5e2
+		summarizeBy: none
+		sourceColumn: MM_STATE_MLR_NUMBER
+
+		annotation SummarizationSetBy = Automatic
+
+	column MEDICAL_LOB_CODE
+		dataType: double
+		lineageTag: 37a82ea7-6575-4ac7-bb7d-8473691c1919
+		summarizeBy: sum
+		sourceColumn: MEDICAL_LOB_CODE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MEDICAL_LOB_NAME
+		dataType: string
+		lineageTag: 4764f8b7-0435-4dfe-bc4b-1d8be21e0a50
+		summarizeBy: none
+		sourceColumn: MEDICAL_LOB_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column MEDICAL_LOB_GROUP_NAME
+		dataType: string
+		lineageTag: 3053ea2b-12bb-4ac8-8f40-b4692b5b6d6e
+		summarizeBy: none
+		sourceColumn: MEDICAL_LOB_GROUP_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column MEDICAL_METAL_TIER_CODE
+		dataType: string
+		lineageTag: 77676eaa-0bad-4664-9ea7-be19de11172d
+		summarizeBy: none
+		sourceColumn: MEDICAL_METAL_TIER_CODE
+
+		annotation SummarizationSetBy = Automatic
+
+	column MEDICAL_METAL_TIER_NAME
+		dataType: string
+		lineageTag: 35ee3162-9456-477f-8ffd-cfa061ae6cad
+		summarizeBy: none
+		sourceColumn: MEDICAL_METAL_TIER_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column MEDICAL_UNITY_PRODUCT_TYPE_NAME
+		dataType: string
+		lineageTag: 36861bce-366c-453f-b4fd-e91c5211ed62
+		summarizeBy: none
+		sourceColumn: MEDICAL_UNITY_PRODUCT_TYPE_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column CORPORATION_COUNTY_NAME
+		dataType: string
+		lineageTag: 2513ac72-3375-4e14-8a9b-72a54fb4b5de
+		summarizeBy: none
+		sourceColumn: CORPORATION_COUNTY_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column CORPORATION_STATE_ABBREVIATION
+		dataType: string
+		lineageTag: bfa05dbb-642f-48c5-a635-103223be2de3
+		summarizeBy: none
+		sourceColumn: CORPORATION_STATE_ABBREVIATION
+
+		annotation SummarizationSetBy = Automatic
+
+	column PROVIDER_RISK_OWNER_NAME
+		dataType: string
+		lineageTag: cf404acc-7aa6-46ca-9381-c77e4e853a15
+		summarizeBy: none
+		sourceColumn: PROVIDER_RISK_OWNER_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column ORIGINAL_CORPORATION_ID
+		dataType: string
+		lineageTag: 0238d566-9943-48de-a7af-6dd2a18e0da2
+		summarizeBy: none
+		sourceColumn: ORIGINAL_CORPORATION_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CORPORATION_ID
+		dataType: string
+		lineageTag: 523e2368-7c8c-46bf-9b99-be874d766c20
+		summarizeBy: none
+		sourceColumn: CORPORATION_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CORPORATION_NAME
+		dataType: string
+		lineageTag: 1b664bf6-62bc-4b05-9df6-d0a8823618a6
+		summarizeBy: none
+		sourceColumn: CORPORATION_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column PCP_LOC_ID
+		dataType: double
+		lineageTag: 9427f85a-376d-427b-a5d2-97a9b2247448
+		summarizeBy: count
+		sourceColumn: PCP_LOC_ID
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PCP_LOC_NM
+		dataType: string
+		lineageTag: 8a84920b-35bc-4612-96c0-c332f737f2b8
+		summarizeBy: none
+		sourceColumn: PCP_LOC_NM
+
+		annotation SummarizationSetBy = Automatic
+
+	column PCP_PROVIDER_ID
+		dataType: string
+		lineageTag: 0cd23cc6-b02f-4821-b46a-9bc4f0f6902c
+		summarizeBy: none
+		sourceColumn: PCP_PROVIDER_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column PCP_PROVIDER_NM
+		dataType: string
+		lineageTag: 676d0d0d-94c0-4a32-bfeb-c0665fcc99c4
+		summarizeBy: none
+		sourceColumn: PCP_PROVIDER_NM
+
+		annotation SummarizationSetBy = Automatic
+
+	column ATTR_PCG
+		dataType: string
+		lineageTag: 92129465-de0e-4dd4-b9c1-679e940080ad
+		summarizeBy: none
+		sourceColumn: ATTR_PCG
+
+		annotation SummarizationSetBy = Automatic
+
+	column ATTR_POS_ID
+		dataType: string
+		lineageTag: 9190ed88-7a35-4624-843c-73a5a1f28e50
+		summarizeBy: none
+		sourceColumn: ATTR_POS_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ATTR_POS_NM
+		dataType: string
+		lineageTag: ce8511d2-4e06-4df1-8582-a0912a62ec3f
+		summarizeBy: none
+		sourceColumn: ATTR_POS_NM
+
+		annotation SummarizationSetBy = Automatic
+
+	column ATTR_PROVIDER_ID
+		dataType: string
+		lineageTag: ce44bea5-e139-41e3-b9ae-2c4906ef091c
+		summarizeBy: none
+		sourceColumn: ATTR_PROVIDER_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ATTR_PROVIDER_NM
+		dataType: string
+		lineageTag: 067ab917-0f66-4a8d-845f-3d114f90669d
+		summarizeBy: none
+		sourceColumn: ATTR_PROVIDER_NM
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Assigned PCP LOC Concat' = CONCATENATE('Member - Assigned PCP'[PCP_LOC_ID],'Member - Assigned PCP'[PCP_PROVIDER_ID])
+		lineageTag: 20f88b27-d880-43fa-b198-28da7450884f
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column PATIENT_ID
+		dataType: string
+		lineageTag: f8bf6e08-840b-49ba-b66d-8b98f0d8030a
+		summarizeBy: none
+		sourceColumn: PATIENT_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column MBR_LATITUDE
+		dataType: double
+		lineageTag: da76ea0c-1731-4718-9705-75af44c88d5f
+		summarizeBy: sum
+		sourceColumn: MBR_LATITUDE
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MBR_LONGITUDE
+		dataType: double
+		lineageTag: 62dede7d-98dc-4d63-9bf8-fdb1bb955ce8
+		summarizeBy: sum
+		sourceColumn: MBR_LONGITUDE
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Mbr Latitude Rounded' = ROUND('Member - Assigned PCP'[MBR_LATITUDE],1)
+		lineageTag: a226a470-4fdf-4b87-be1e-f69330165d44
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Mbr Longitude Rounded' = ROUND('Member - Assigned PCP'[MBR_LONGITUDE],1)
+		lineageTag: 811d715e-4423-4a5e-bc76-32782135b723
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Member - Assigned PCP' = m
+		mode: import
+		source = ```
+				let
+				Source = Value.NativeQuery(Snowflake.Databases(#"Snowflake Server",#"Snowflake Warehouse",[Role=#"Snowflake Role"]){[Name=#"Snowflake Database - Claims"]}[Data], "
+				    
+				SELECT DISTINCT
+				GETDATE() as Last_Refresh_Date,
+				mm.patient_id,
+				MM.CALCULATED_INTERVAL_DT as MM_Date,
+				CUR_MEM_VAL_AREA.MEMBER_RATING_AREA as Member_Rating_Area,
+				DATEDIFF(year,DEMOG.PATIENT_BIRTH_DT , GETDATE()) -
+				        CASE WHEN (
+				                MONTH(DEMOG.PATIENT_BIRTH_DT ) > MONTH(GETDATE()) OR
+				               MONTH(DEMOG.PATIENT_BIRTH_DT ) = MONTH(GETDATE()) AND
+				                DAY(DEMOG.PATIENT_BIRTH_DT ) > DAY(GETDATE())
+				                ) THEN 1
+				            ELSE 0
+				        END as Patient_Age,
+				PAT.GENDER_NM as Patient_Gender,
+				MBR_CD.SUBSCRIBER_REL_NM as Relation_to_Subscriber,
+				PAT.LANGUAGE_NM as Patient_Language,
+				PAT.RACE_NM as Race_1,
+				RACE2.RACE_NM as Race_2,
+				RACE3.RACE_NM as Race_3,
+				RACE4.RACE_NM as Race_4,
+				RACE5.RACE_NM as Race_5,
+				PAT.ETHNIC_GRP_NM as Patient_Ethnic_Group,
+				NET.NETWORK_NM as Network_Name,
+				PADDR2.COUNTY_NM as Patient_County_Name,
+				PADDR2.STATE_NM as Patient_State_Name,
+				PADDR2.STATE_ABBR as Patient_State_Abbr,
+				case when ( PLN.LOB_CD ) In ('9000025') Then 'UWA - Self Funded' 
+				       when ( nvl(PAY.REPORT_GRP_6_CD,'*') ) In ('2') Then 'Self Funded'
+				       when ( PLN.LOB_CD ) In('9000000', '9000001') Then 'Medicaid' 
+				       when ( PLN.LOB_CD ) In('9000037') Then 'Medicare Advantage'
+				       when ( PLN.LOB_CD ) In('9000002', '9000003', '9000036') Then 'Medicare Supplement' 
+				       when ( PLN.LOB_CD ) In('9000007','9000030') Then 'State' 
+				       when ( PLN.LOB_CD ) In('9000008','9000031') Then 'Local'
+				       when ( PLN.LOB_CD ) In('9000040') Then 'Federal'
+				       when ( PLN.LOB_CD ) In('9000004', '9000005','9000006') and  PLN.METAL_TIER_CD IS NULL and ( case when GF_GATTR.COVERAGE_ATTR_CD Is Null then 'N'
+				       else 'Y' end ) = 'Y' Then 'Individual Non-PPACA GF'
+				       when ( PLN.LOB_CD ) In('9000004', '9000005','9000006') and ( PLN.METAL_TIER_CD ) is null and ( case when GF_GATTR.COVERAGE_ATTR_CD Is Null then 'N'
+				       else 'Y' end ) <> 'Y' Then 'Individual Non-PPACA KYP'
+				       when ( PLN.LOB_CD ) In('9000004', '9000005','9000006') and ( GRP.EXCHANGE_CD ) = '0' Then 'Individual Off Exchange'
+				       when ( PLN.LOB_CD ) In('9000004', '9000005','9000006') and ( GRP.EXCHANGE_CD ) = '1' Then 'Individual On Exchange'
+				       when ( PLN.LOB_GRP_NM ) In('COMMERCIAL') and ( PLN.METAL_TIER_CD ) is not null Then 'Small Group PPACA' 
+				       when ( PLN.LOB_GRP_NM ) In('COMMERCIAL') and ( PLN.GRP_SIZE_NM ) In('SMALL') Then 'Small Group Non-PPACA'
+				       when ( PLN.LOB_GRP_NM ) In('COMMERCIAL') and ( PLN.GRP_SIZE_NM ) In('LARGE') Then 'Large Group' 
+				       else 'Other' end as Business_Group_Type_Name,
+				nvl(PAY.REPORT_GRP_6_CD,'*') as Business_Unit_Code,
+				PAY.REPORT_GRP_6_NM as Business_Unit_Name,
+				EMP.USER_NM as Sales_Rep_Name,
+				NVL(PAY.REPORT_GRP_19_NM,'*UNASSIGNED VALUE') as Report_Grp_19_Name,
+				GADDR2.COUNTY_NM as Group_County_Name,
+				GRP.ACTIVATION_DT as Group_Activation_Date,
+				GRP.TERMINATION_DT as Group_Term_Date,
+				HIOS.HIOS_SCID_VARIANT_ID as Variant_ID,
+				CORPSIZE.STATE_MLR_CD as MM_State_MLR_Code,
+				CORPSIZE.STATE_MLR_NM as MM_State_MLR_Number,
+				PLN.LOB_CD as Medical_LOB_Code,
+				PLN.LOB_NM as Medical_LOB_Name,
+				PLN.LOB_GRP_NM as Medical_LOB_Group_Name,
+				PLN.METAL_TIER_CD as Medical_Metal_Tier_Code,
+				PLN.METAL_TIER_NM as Medical_Metal_Tier_Name,
+				PLN.UNTY_PRODUCT_TYPE_NM as Medical_Unity_Product_Type_Name,
+				CORPCUR_DIM_ADDR.COUNTY_NM as Corporation_County_Name,
+				CORPCUR_DIM_ADDR.STATE_ABBR as Corporation_State_Abbreviation,
+				RISK.RIDER_NM as Provider_Risk_Owner_Name,
+				CORP.ORIGINAL_CORPORATION_ID as Original_Corporation_ID,
+				CORP.CORPORATION_ID as Corporation_ID,
+				CORP.CORPORATION_NM as Corporation_Name,
+				MM.PCP_LOC_ID,
+				LOC.LOCATION_NM AS PCP_LOC_NM,
+				MM.PCP_PROVIDER_ID,
+				PCP.PROVIDER_NM AS PCP_PROVIDER_NM,
+				COALESCE(ATTR.PROVIDER_CONTRACT_GRP_NM,'UNATTRIBUTED') AS ATTR_PCG,
+				ATTR.POS_ID AS ATTR_POS_ID,
+				ATTR.POS_NM AS ATTR_POS_NM,
+				ATTR.PCP_PROVIDER_ID AS ATTR_PROVIDER_ID,
+				ATTR.PCP_PROVIDER_ID AS ATTR_PROVIDER_NM,
+				latlng.lat as mbr_latitude,
+				latlng.lng as mbr_longitude
+				
+				FROM PROD.EDWVIEW.DIM_PAYOR PAY
+				RIGHT JOIN PROD.EDWVIEW.DIM_MEDICAL_PLAN PLN
+				       ON PAY.PAYOR_ID = PLN.PAYOR_ID
+				       AND PAY.CURR_ROW_FLG = 'Y'
+				       AND PAY.SRC_SYSTM_IND = 'EPIC'
+				RIGHT JOIN PROD.EDWVIEW.FACT_MEMBER_MONTH_LVL1 MM
+				       ON PLN.SRC_SYSTM_IND = MM.SRC_SYSTM_IND
+				       AND PLN.BENEFIT_PLAN_ID = MM.MEDICAL_PLAN_ID
+				       AND PLN.CURR_ROW_FLG = 'Y'
+				LEFT JOIN PROD.EDWVIEW.DIM_GRP GRP
+				    ON GRP.GRP_ID = MM.GRP_ID
+				    AND GRP.SRC_SYSTM_IND = MM.SRC_SYSTM_IND
+				    AND GRP.CURR_ROW_FLG = 'Y'
+				LEFT JOIN PROD.EDWVIEW.XREF_GRP_ADDR GADDR
+				    ON GRP.MASTER_GRP_KEY = GADDR.MASTER_GRP_KEY
+				    AND GADDR.CURR_ROW_FLG = 'Y' 
+				LEFT JOIN PROD.EDWVIEW.DIM_ADDR GADDR2
+				    ON GADDR.ADDR_KEY = GADDR2.ADDR_KEY
+				LEFT JOIN ( select *
+				       from (select master_grp_key,
+				       sales_user_id,
+				       county_key,
+				       dual_choice_carrier,
+				       ROW_NUMBER() OVER( PARTITION BY master_grp_key ORDER BY expiration_dt desc, contact_dt desc) as rower1
+				      
+				       from prod.edwview.fact_grp_attr
+				       where delete_row_flg = 'N' and unty_active_flg = 'Y' 
+				       ) A where rower1 = 1
+				    ) GRPATT
+				    ON GRP.MASTER_GRP_KEY = GRPATT.MASTER_GRP_KEY
+				LEFT JOIN PROD.EDWVIEW.DIM_EMP EMP
+				    ON GRPATT.SALES_USER_ID = EMP.USER_ID
+				LEFT JOIN PROD.EDWVIEW.DIM_CORPORATION CORP
+				    ON CORP.CORPORATION_ID = MM.CORPORATION_ID
+				    AND CORP.SRC_SYSTM_IND = MM.SRC_SYSTM_IND
+				    AND CORP.CURR_ROW_FLG = 'Y'
+				LEFT JOIN PROD.EDWVIEW.XREF_CORPORATION_ADDR
+				    ON CORP.MASTER_CORPORATION_KEY = PROD.EDWVIEW.XREF_CORPORATION_ADDR.MASTER_CORPORATION_KEY
+				    AND PROD.EDWVIEW.XREF_CORPORATION_ADDR.CURR_ROW_FLG = 'Y'
+				LEFT JOIN PROD.EDWVIEW.DIM_ADDR CORPCUR_DIM_ADDR
+				    ON CORPCUR_DIM_ADDR.ADDR_KEY = PROD.EDWVIEW.XREF_CORPORATION_ADDR.ADDR_KEY
+				LEFT JOIN (select corporation_id,
+				    master_corporation_key,
+				    actual_dt,
+				    expiration_dt,
+				    corporation_size_key,
+				    population_count
+				from prod.edwview.fact_corporation_size where delete_row_flg = 'N' 
+				 ) FACT_CORPORATION_SIZE
+				ON FACT_CORPORATION_SIZE.MASTER_CORPORATION_KEY = CORP.MASTER_CORPORATION_KEY
+				AND CURRENT_DATE BETWEEN FACT_CORPORATION_SIZE.ACTUAL_DT AND FACT_CORPORATION_SIZE.EXPIRATION_DT
+				LEFT JOIN PROD.EDWVIEW.DIM_CORPORATION_SIZE CORPSIZE
+				    ON FACT_CORPORATION_SIZE.CORPORATION_SIZE_KEY = CORPSIZE.CORPORATION_SIZE_KEY
+				LEFT JOIN PROD.EDWVIEW.DIM_PATIENT PAT
+				    ON MM.PATIENT_ID = PAT.PATIENT_ID
+				    AND MM.SRC_SYSTM_IND = PAT.SRC_SYSTM_IND
+				    AND PAT.CURR_ROW_FLG = 'Y'
+				    AND PAT.CURR_ROW_FLG = 'Y'
+				LEFT JOIN PROD.EDWVIEW.XREF_PATIENT_ADDR PADDR
+				    ON PADDR.ADDR_TYPE_CD = 1
+				    AND PADDR.MASTER_PATIENT_KEY = PAT.MASTER_PATIENT_KEY
+				    AND PADDR.ADDR_TYPE_CD = '1'
+				    AND PADDR.CURR_ROW_FLG = 'Y'
+				    AND PAT.CURR_ROW_FLG = 'Y'
+				LEFT JOIN PROD.EDWVIEW.DIM_ADDR PADDR2
+				    ON PADDR.ADDR_TYPE_CD = 1
+				    AND PADDR2.ADDR_KEY = PADDR.ADDR_KEY
+				LEFT JOIN PROD.EDWVIEW.DIM_LOCATION LOC
+				    ON MM.SRC_SYSTM_IND = LOC.SRC_SYSTM_IND
+				    AND MM.PCP_LOC_ID = LOC.LOC_ID
+				    AND LOC.CURR_ROW_FLG = 'Y'
+				LEFT JOIN (select a.master_grp_key, 
+				    a.src_systm_ind,
+				    a.grp_id group_id,
+				    b.effective_dt eff_dt, 
+				    b.expiration_dt term_dt, 
+				    a.dependant_cutoff_age dependent_cutoff_age, 
+				    a.student_cutoff_age student_cutoff_age,
+				    a.waiting_period_day_count waiting_period_day_count, 
+				    a.total_employee_count total_employee_count, 
+				    a.cob_grp_size_count COB_group_size_count, 
+				    a.contact_nbr contract_number,
+				    case when open_enrollment_flag is null then 'N' else open_enrollment_flag end open_enrollment_flag,
+				    case when domestic_partner_flag is null then 'N' else domestic_partner_flag end domestic_partner_flag,
+				    case when twenty_four_hr_cvg_flag is null then 'N' else twenty_four_hr_cvg_flag end twenty_four_hr_cvg_flag,
+				    case when DBS_flag is null then 'N' else DBS_flag end DBS_flag,
+				    case when Deductible_CC_flag is null then 'N' else Deductible_CC_flag end Deductible_CC_flag,
+				    case when Tri_Star_flag is null then 'N' else Tri_Star_flag end Tri_Star_flag,
+				    case when EBC_flag is null then 'N' else EBC_flag end EBC_flag,
+				    case when TASC_Flag is null then 'N' else TASC_flag end Tasc_flag,
+				    Case when EFlexGroup_flag is null then 'N' else EFlexGroup_flag end EFlexGroup_flag,
+				    case when grandfathered_flag is null then 'N' else grandfathered_flag end grandfathered_flag,
+				    case when non_grandfathered_flag is null then 'N' else non_grandfathered_flag end non_grandfathered_flag,
+				    case when employee_hours is null then ' ' else employee_hours end employee_hours,
+				    case when Rating_Area is null then ' ' else Rating_Area end rating_area,
+				    case when discovery_benefits_flag is null then 'N' else discovery_benefits_flag end discovery_benefits_flag,  
+				    case when Averill_Anderson_Flag is null then 'N' else Averill_Anderson_Flag end Averill_Anderson_Flag
+				    from --Current Fact Group Attribute Records
+				       (select master_grp_key, grp_id, dependant_cutoff_age , student_cutoff_age , waiting_period_day_count,
+				        total_employee_count, cob_grp_size_count, contact_nbr, contact_dt_real, contact_dt, src_systm_ind
+				       from prod.edwview.fact_grp_attr fgatt where unty_active_flg = 'Y' and delete_row_flg = 'N'
+				       ) a
+				       join --Imputed Term Dates for Fact Group Attribute Records
+				       (select fga.master_grp_key, fga.contact_dt effective_dt, fga.expiration_dt, fga.contact_dt_real
+				              from prod.edwview.fact_grp_attr fga 
+				              where fga.unty_active_flg = 'Y'
+				              and fga.delete_row_flg = 'N'
+				              and fga.contact_dt<=fga.expiration_dt 
+				       ) b on a.master_grp_key = b.master_grp_key and a.contact_dt_real = b.contact_dt_real
+				       left join
+				       (-- Group Coverage Attributes
+				       select a.master_grp_key, a.grp_id, a.contact_dt, 
+				       max(case when c.coverage_attr_cd = '24' then 'Y' else 'N' end) open_enrollment_flag,
+				       max(case when c.coverage_attr_cd = '25' then 'Y' else 'N' end) domestic_partner_flag,
+				       max(case when c.coverage_attr_cd = '26' then 'Y' else 'N' end) twenty_four_hr_cvg_flag,
+				       max(case when c.coverage_attr_cd = '27' then 'Y' else 'N' end) DBS_flag,
+				       max(case when c.coverage_attr_cd = '28' then 'Y' else 'N' end) Deductible_CC_flag,
+				       max(case when c.coverage_attr_cd = '48' then 'Y' else 'N' end) Tri_Star_flag,
+				       max(case when c.coverage_attr_cd = '49' then 'Y' else 'N' end) EBC_flag,
+				       max(case when c.coverage_attr_cd = '52' then 'Y' else 'N' end) TASC_flag,
+				       max(case when c.coverage_attr_cd = '54' then 'Y' else 'N' end) EFlexGroup_flag,
+				       max(case when c.coverage_attr_cd = '56' then 'Y' else 'N' end) grandfathered_flag,
+				       max(case when c.coverage_attr_cd = '57' then 'Y' else 'N' end) non_grandfathered_flag,
+				       max(case when c.coverage_attr_nm like '___HRS' then substr(c.coverage_attr_nm,1,2) else '' end) Employee_Hours,
+				       max(case when c.coverage_attr_nm like 'RATING AREA%' then substr(c.coverage_attr_nm,13,2) else '' end) Rating_Area,
+				       max(case when c.coverage_attr_cd = '70' then 'Y' else 'N' end) discovery_benefits_flag,
+				       max(case when c.coverage_attr_cd = '51' then 'Y' else 'N' end) Averill_Anderson_Flag
+				       from (select *
+				           from prod.edwview.fact_grp_coverage_attr fgcatt
+				           where fgcatt.unty_active_flg  = 'Y'
+				           and fgcatt.delete_row_flg  = 'N'
+				           and src_systm_ind = 'EPIC') a
+				       join prod.edwview.dim_coverage_attr c
+				           on a.coverage_attr_key = c.coverage_attr_key
+				          and (c.coverage_attr_cd in ('24','25','26', '27', '28', '48', '49','52','54','56','57','51','70')
+				           or c.coverage_attr_nm like '___HRS'
+				           or c.coverage_attr_nm like 'RATING AREA%')
+				           group by a.master_grp_key, a.grp_id, a.contact_dt
+				       ) d on a.master_grp_key = d.master_grp_key and a.contact_dt = d.contact_dt
+				) ENR_INFO
+				    ON MM.GRP_ID = ENR_INFO.GROUP_ID
+				    AND MM.CALCULATED_INTERVAL_DT BETWEEN ENR_INFO.EFF_DT AND ENR_INFO.TERM_DT
+				    AND MM.SRC_SYSTM_IND = ENR_INFO.src_systm_ind
+				LEFT JOIN PROD.EDWVIEW.DIM_DATE DATE2
+				    ON DATE2.ACTUAL_DT = MM.CALCULATED_INTERVAL_DT
+				LEFT JOIN (select DISTINCT
+				       a.GRP_ID,
+				       A.CALCULATED_INTERVAL_DT,
+				       a.MEDICAL_PLAN_ID, 
+				       a.DENTAL_PLAN_ID, 
+				       a.RX_PLAN_ID, 
+				       c.network_id,
+				       case when a.src_systm_ind = 'EPIC' then 'UNITY' else a.src_systm_ind end as src_systm_ind,
+				       a.src_systm_ind as FACT_SRC_IND
+				       from PROD.EDWVIEW.FACT_MEMBER_MONTH_LVL1 a 
+				       left join PROD.EDWVIEW.dim_medical_plan b on a.medical_plan_id = b.BENEFIT_PLAN_ID
+				       left join PROD.EDWVIEW.fact_grp_network c on a.grp_id = c.GRP_ID and a.calculated_interval_dt 
+				                       between c.grp_network_effective_dt and c.grp_network_termination_dt and
+				                                   c.unty_active_flg = 'Y' and c.delete_row_flg = 'N'
+				       where a.medical_plan_id = b.benefit_plan_id and a.src_systm_ind = b.src_systm_ind
+				       and b.curr_row_flg = 'Y'
+				) HIOS_BRIDGE_MM
+				ON MM.GRP_ID = HIOS_BRIDGE_MM.GRP_ID
+				AND MM.SRC_SYSTM_IND = HIOS_BRIDGE_MM.FACT_SRC_IND
+				AND MM.CALCULATED_INTERVAL_DT = HIOS_BRIDGE_MM.CALCULATED_INTERVAL_DT
+				LEFT JOIN PROD.EDWVIEW.XREF_HIOS_SCID HIOS
+				    ON HIOS.MEDICAL_PLAN_ID = HIOS_BRIDGE_MM.MEDICAL_PLAN_ID
+				    AND HIOS.DENTAL_PLAN_ID = HIOS_BRIDGE_MM.DENTAL_PLAN_ID
+				    AND HIOS.RX_PLAN_ID = HIOS_BRIDGE_MM.RX_PLAN_ID
+				    AND HIOS_BRIDGE_MM.NETWORK_ID = HIOS.NETWORK_ID
+				    AND HIOS.DELETE_ROW_FLG =  'N'
+				    AND HIOS_BRIDGE_MM.SRC_SYSTM_IND = HIOS.SRC_SYSTM_IND
+				LEFT JOIN PROD.EDWVIEW.DIM_RIDER RISK
+				    ON RISK.RIDER_TYPE_CD = '5'
+				    AND RISK.RIDER_KEY = MM.RISK_RIDER_KEY
+				LEFT JOIN ( select gf.master_grp_key,
+				       gf.coverage_attr_cd,
+				       gf.contact_dt as effective_dt, 
+				       gf.expiration_dt
+				       from (select master_grp_key, coverage_attr_cd, contact_dt, expiration_dt 
+				       from PROD.EDWVIEW.DIM_COVERAGE_ATTR ab
+				       inner join PROD.EDWVIEW.FACT_GRP_COVERAGE_ATTR aa
+				       on aa.coverage_attr_key =  ab.coverage_attr_key
+				       where aa.unty_active_flg = 'Y'
+				       and aa.delete_row_flg = 'N'
+				       and aa.src_systm_ind = 'EPIC'
+				       and ab.coverage_attr_cd = '56')gf
+				) GF_GATTR
+				ON MM.MASTER_GRP_KEY = GF_GATTR.MASTER_GRP_KEY
+				AND MM.CALCULATED_INTERVAL_DT between GF_GATTR.EFFECTIVE_DT and GF_GATTR.EXPIRATION_DT
+				LEFT JOIN (SELECT A.* FROM QA.SUBMITTED.XREF_PAT_ATTR_PROV A
+				        JOIN (SELECT EXTERNAL_ID,MEMBER_MONTH,MAX(POST_TM) AS POST_TM
+				            FROM QA.SUBMITTED.XREF_PAT_ATTR_PROV
+				            GROUP BY 1,2 )B
+				                ON A.EXTERNAL_ID = B.EXTERNAL_ID
+				                AND A.MEMBER_MONTH = B.MEMBER_MONTH
+				                AND A.POST_TM = B.POST_TM
+				                ) ATTR
+				    ON DATE2.FIRST_MONTH_DT = ATTR.MEMBER_MONTH
+				    AND PAT.PATIENT_ID = ATTR.PAT_ID     
+				LEFT JOIN ( select a.master_patient_key, a.master_coverage_key, a.src_systm_ind, a.patient_id, a.coverage_id, a.effective_dt, a.termination_dt, 
+				 initcap(c.coverage_attr_nm) as member_rating_area
+				       from prod.edwview.fact_member_value a,
+				       (select a.master_patient_key, a.master_coverage_key, max(a.effective_dt) effective_dt 
+				              from prod.edwview.fact_member_value a,prod.edwview.dim_coverage_attr b
+				              where a.unty_active_flg = 'Y' and a.delete_row_flg = 'N' and 
+				              a.coverage_attr_key = b.coverage_attr_key and b.coverage_attr_nm like 'RATING AREA%'
+				              group by a.master_patient_key, a.master_coverage_key
+				       ) b,prod.edwview.dim_coverage_attr c
+				       where a.master_patient_key = b.master_patient_key
+				       and a.master_coverage_key = b.master_coverage_key
+				       and a.effective_dt = b.effective_dt
+				       and a.delete_row_flg = 'N'
+				       and a.unty_active_flg = 'Y'
+				       and a.coverage_attr_key = c.coverage_attr_key
+				       and c.coverage_attr_nm like 'RATING AREA%'     
+				       ) CUR_MEM_VAL_AREA
+				       ON MM.PATIENT_ID = CUR_MEM_VAL_AREA.PATIENT_ID
+				       and MM.COVERAGE_ID = CUR_MEM_VAL_AREA.COVERAGE_ID
+				       and MM.SRC_SYSTM_IND = CUR_MEM_VAL_AREA.SRC_SYSTM_IND
+				LEFT JOIN ( Select a.*
+				       From prod.edwview.fact_grp_network a
+				       Where  a.unty_active_flg = 'Y' and a.delete_row_flg = 'N'
+				       ) GRP_NET
+				       ON MM.GRP_ID = GRP_NET.GRP_ID
+				       AND MM.SRC_SYSTM_IND = GRP_NET.SRC_SYSTM_IND
+				       AND MM.CALCULATED_INTERVAL_DT BETWEEN GRP_NET.GRP_NETWORK_EFFECTIVE_DT AND GRP_NET.GRP_NETWORK_TERMINATION_DT
+				LEFT JOIN PROD.EDWVIEW.DIM_PATIENT_DEMOG DEMOG
+				ON PAT.MASTER_PATIENT_KEY = DEMOG.MASTER_PATIENT_KEY
+				       AND DEMOG.CURR_ROW_FLG = 'Y'
+				       AND PAT.CURR_ROW_FLG='Y'
+				LEFT JOIN PROD.EDWVIEW.DIM_NETWORK NET
+				       ON GRP_NET.MASTER_NETWORK_KEY = NET.MASTER_NETWORK_KEY
+				       AND NET.CURR_ROW_FLG = 'Y'
+				LEFT JOIN PROD.EDWVIEW.DIM_MEMBER_LIST_CD MBR_CD
+				       ON MM.MEMBER_LIST_CD_KEY = MBR_CD.MEMBER_LIST_CD_KEY
+				LEFT JOIN (select master_patient_key,
+				       patient_id, 
+				       race_cd, 
+				       race_nm,
+				       prod.edwview.xref_patient_race.delete_row_flg,
+				       prod.edwview.xref_patient_race.src_systm_ind
+				       from prod.edwview.xref_patient_race,
+				       prod.edwview.dim_race
+				       where prod.edwview.xref_patient_race.RACE_KEY = prod.edwview.dim_race.RACE_KEY
+				       and prod.edwview.dim_race.DELETE_ROW_FLG = 'N'
+				       and prod.edwview.dim_race.SRC_SYSTM_IND = 'EPIC'
+				       and prod.edwview.xref_patient_race.line = 2
+				       ) RACE2
+				       ON PAT.CURR_ROW_FLG = 'Y' 
+				       AND PAT.MASTER_PATIENT_KEY = RACE2.MASTER_PATIENT_KEY
+				       and RACE2.DELETE_ROW_FLG = 'N'
+				       and RACE2.SRC_SYSTM_IND = 'EPIC'
+				LEFT JOIN (select master_patient_key,
+				       patient_id, 
+				       race_cd, 
+				       race_nm,
+				       prod.edwview.xref_patient_race.delete_row_flg,
+				       prod.edwview.xref_patient_race.src_systm_ind
+				       from prod.edwview.xref_patient_race,
+				       prod.edwview.dim_race
+				       where prod.edwview.xref_patient_race.RACE_KEY = prod.edwview.dim_race.RACE_KEY
+				       and prod.edwview.dim_race.DELETE_ROW_FLG = 'N'
+				       and prod.edwview.dim_race.SRC_SYSTM_IND = 'EPIC'
+				       and prod.edwview.xref_patient_race.line = 3
+				  ) RACE3
+				       ON PAT.CURR_ROW_FLG = 'Y'
+				       AND PAT.MASTER_PATIENT_KEY = RACE3.MASTER_PATIENT_KEY
+				       and RACE3.DELETE_ROW_FLG = 'N'
+				       and RACE3.SRC_SYSTM_IND = 'EPIC'
+				LEFT JOIN (select master_patient_key,
+				       patient_id, 
+				       race_cd, 
+				       race_nm,
+				       prod.edwview.xref_patient_race.delete_row_flg,
+				       prod.edwview.xref_patient_race.src_systm_ind
+				       from prod.edwview.xref_patient_race,
+				       prod.edwview.dim_race
+				       where prod.edwview.xref_patient_race.RACE_KEY = prod.edwview.dim_race.RACE_KEY
+				       and prod.edwview.dim_race.DELETE_ROW_FLG = 'N'
+				       and prod.edwview.dim_race.SRC_SYSTM_IND = 'EPIC'
+				       and prod.edwview.xref_patient_race.line = 4
+				       ) RACE4
+				       ON PAT.CURR_ROW_FLG = 'Y'
+				       AND PAT.MASTER_PATIENT_KEY = RACE4.MASTER_PATIENT_KEY
+				       and RACE4.DELETE_ROW_FLG = 'N'
+				       and RACE4.SRC_SYSTM_IND = 'EPIC'
+				LEFT JOIN (select master_patient_key,
+				       patient_id, 
+				       race_cd, 
+				       race_nm,
+				       prod.edwview.xref_patient_race.delete_row_flg,
+				       prod.edwview.xref_patient_race.src_systm_ind
+				       from prod.edwview.xref_patient_race,
+				       prod.edwview.dim_race
+				       where prod.edwview.xref_patient_race.RACE_KEY = prod.edwview.dim_race.RACE_KEY
+				       and prod.edwview.dim_race.DELETE_ROW_FLG = 'N'
+				       and prod.edwview.dim_race.SRC_SYSTM_IND = 'EPIC'
+				       and prod.edwview.xref_patient_race.line = 5
+				       ) RACE5
+				       ON PAT.CURR_ROW_FLG = 'Y'
+				       AND PAT.MASTER_PATIENT_KEY = RACE5.MASTER_PATIENT_KEY
+				       and RACE5.DELETE_ROW_FLG = 'N'
+				       and RACE5.SRC_SYSTM_IND = 'EPIC'
+				LEFT JOIN PROD.EDWVIEW.DIM_PROVIDER_ALL_CUR PCP
+				    ON MM.PCP_PROVIDER_ID = PCP.PROVIDER_ID
+				    AND PCP.SRC_SYSTM_IND = 'EPIC'
+				LEFT JOIN (
+				    select distinct
+				    mbr.pat_id,
+				    lat.address_details_val as lat,
+				    lng.address_details_val as lng
+				
+				    from CLUNITY.COVERAGE_MEMBER_LIST mbr
+				    left join CLUNITY.PAT_ADDL_ADDR_DETAILS lat
+				        on mbr.pat_id = lat.pat_id
+				        and lat.address_details_c = 1
+				        and current_date between lat.stg_eff_start and lat.stg_eff_end
+				    left join CLUNITY.PAT_ADDL_ADDR_DETAILS lng
+				        on mbr.pat_id = lng.pat_id
+				        and lng.address_details_c = 2
+				        and current_date between lng.stg_eff_start and lng.stg_eff_end
+				
+				    where current_date between mbr.mem_eff_from_date and nvl(mbr.mem_eff_to_date,'2999-12-31')
+				    and mbr.mem_covered_yn = 'Y'
+				    ) LATLNG
+				    on mm.patient_id = latlng.pat_id
+				       
+				WHERE PAY.CURR_ROW_FLG = 'Y'
+				AND PAT.CURR_ROW_FLG = 'Y'
+				AND MM.CALCULATED_INTERVAL_NBR = 1
+				AND DATE2.FIRST_MONTH_DT = date_trunc(month,current_date)
+				    
+				GROUP BY DATE2.FIRST_MONTH_DT,
+				MM.CALCULATED_INTERVAL_DT,
+				mm.patient_id,
+				CUR_MEM_VAL_AREA.MEMBER_RATING_AREA,
+				DATEDIFF(year,DEMOG.PATIENT_BIRTH_DT , GETDATE()) -
+				        CASE WHEN (
+				                MONTH(DEMOG.PATIENT_BIRTH_DT ) > MONTH(GETDATE()) OR
+				               MONTH(DEMOG.PATIENT_BIRTH_DT ) = MONTH(GETDATE()) AND
+				                DAY(DEMOG.PATIENT_BIRTH_DT ) > DAY(GETDATE())
+				                ) THEN 1
+				            ELSE 0
+				        END,
+				PAT.GENDER_NM,
+				MBR_CD.SUBSCRIBER_REL_NM,
+				PAT.LANGUAGE_NM,
+				PAT.RACE_NM,
+				RACE2.RACE_NM,
+				RACE3.RACE_NM,
+				RACE4.RACE_NM,
+				RACE5.RACE_NM,
+				PAT.ETHNIC_GRP_NM,
+				NET.NETWORK_NM,
+				PADDR2.COUNTY_NM, 
+				PADDR2.STATE_NM, 
+				PADDR2.STATE_ABBR,
+				case when ( PLN.LOB_CD ) In ('9000025') Then 'UWA - Self Funded' 
+				       when ( nvl(PAY.REPORT_GRP_6_CD,'*') ) In ('2') Then 'Self Funded'
+				       when ( PLN.LOB_CD ) In('9000000', '9000001') Then 'Medicaid' 
+				       when ( PLN.LOB_CD ) In('9000037') Then 'Medicare Advantage'
+				       when ( PLN.LOB_CD ) In('9000002', '9000003', '9000036') Then 'Medicare Supplement' 
+				       when ( PLN.LOB_CD ) In('9000007','9000030') Then 'State' 
+				       when ( PLN.LOB_CD ) In('9000008','9000031') Then 'Local'
+				       when ( PLN.LOB_CD ) In('9000040') Then 'Federal'
+				       when ( PLN.LOB_CD ) In('9000004', '9000005','9000006') and ( PLN.METAL_TIER_CD ) is null and ( case when GF_GATTR.COVERAGE_ATTR_CD Is NULL then 'N'
+				       else 'Y' end ) = 'Y' Then 'Individual Non-PPACA GF'
+				       when ( PLN.LOB_CD ) In('9000004', '9000005','9000006') and ( PLN.METAL_TIER_CD ) is null and ( case when GF_GATTR.COVERAGE_ATTR_CD Is NULL then 'N'
+				       else 'Y' end ) <> 'Y' Then 'Individual Non-PPACA KYP'
+				       when ( PLN.LOB_CD ) In('9000004', '9000005','9000006') and ( GRP.EXCHANGE_CD ) = '0' Then 'Individual Off Exchange'
+				       when ( PLN.LOB_CD ) In('9000004', '9000005','9000006') and ( GRP.EXCHANGE_CD ) = '1' Then 'Individual On Exchange'
+				       when ( PLN.LOB_GRP_NM ) In('COMMERCIAL') and ( PLN.METAL_TIER_CD ) is not null Then 'Small Group PPACA' 
+				       when ( PLN.LOB_GRP_NM ) In('COMMERCIAL') and ( PLN.GRP_SIZE_NM ) In('SMALL') Then 'Small Group Non-PPACA'
+				       when ( PLN.LOB_GRP_NM ) In('COMMERCIAL') and ( PLN.GRP_SIZE_NM ) In('LARGE') Then 'Large Group' 
+				       else 'Other' end, 
+				nvl(PAY.REPORT_GRP_6_CD,'*'),
+				EMP.USER_NM, 
+				NVL(PAY.REPORT_GRP_19_NM,'*UNASSIGNED VALUE'), 
+				GADDR2.COUNTY_NM, 
+				GRP.ACTIVATION_DT,
+				GRP.TERMINATION_DT, 
+				HIOS.HIOS_SCID_VARIANT_ID, 
+				CORPSIZE.STATE_MLR_CD, 
+				CORPSIZE.STATE_MLR_NM, 
+				PLN.LOB_CD, 
+				PLN.LOB_NM, 
+				PLN.LOB_GRP_NM, 
+				PLN.METAL_TIER_CD, 
+				PLN.METAL_TIER_NM, 
+				PLN.UNTY_PRODUCT_TYPE_NM, 
+				CORPCUR_DIM_ADDR.COUNTY_NM, 
+				CORPCUR_DIM_ADDR.STATE_ABBR, 
+				RISK.RIDER_NM, 
+				PAY.REPORT_GRP_6_NM, 
+				MM.SRC_SYSTM_IND, 
+				CORP.ORIGINAL_CORPORATION_ID, 
+				CORP.CORPORATION_ID,
+				CORP.CORPORATION_NM,
+				MM.PCP_LOC_ID,
+				LOC.LOCATION_NM,
+				MM.PCP_PROVIDER_ID,
+				PCP.PROVIDER_NM,
+				COALESCE(ATTR.PROVIDER_CONTRACT_GRP_NM,'UNATTRIBUTED'),
+				ATTR.POS_ID,
+				ATTR.POS_NM,
+				ATTR.PCP_PROVIDER_ID,
+				ATTR.PCP_PROVIDER_ID,
+				latlng.lat,
+				latlng.lng
+				
+				
+				    ", null, [EnableFolding=true])
+				 in
+				    #"Source"
+				```
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

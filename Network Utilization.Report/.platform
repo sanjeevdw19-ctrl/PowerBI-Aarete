@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Network Utilization"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "c68e22b5-b8a8-80d7-498f-d8b090cf513b"
+  }
+}

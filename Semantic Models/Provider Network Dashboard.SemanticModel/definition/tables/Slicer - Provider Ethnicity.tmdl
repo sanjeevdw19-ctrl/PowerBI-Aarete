@@ -1,0 +1,546 @@
+table 'Slicer - Provider Ethnicity'
+	lineageTag: 01a8050d-8de7-4b1f-9c54-ce0da1ec2faf
+
+	column 'Provider Ethnicity'
+		dataType: string
+		lineageTag: 8881bbfb-3bd7-4d83-993a-c138d3049b5c
+		summarizeBy: none
+		sourceColumn: Provider Ethnicity
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Slicer - Provider Ethnicity' = m
+		mode: import
+		source = ```
+				let
+				Source = Value.NativeQuery(Snowflake.Databases(#"Snowflake Server",#"Snowflake Warehouse",[Role=#"Snowflake Role"]){[Name=#"Snowflake Database - PN"]}[Data], "
+				WITH MEM AS (
+					SELECT DISTINCT
+					mm.patient_id,
+					DATEDIFF(year,DEMOG.PATIENT_BIRTH_DT , GETDATE()) -
+					        CASE WHEN (
+					                MONTH(DEMOG.PATIENT_BIRTH_DT ) > MONTH(GETDATE()) OR
+					               MONTH(DEMOG.PATIENT_BIRTH_DT ) = MONTH(GETDATE()) AND
+					                DAY(DEMOG.PATIENT_BIRTH_DT ) > DAY(GETDATE())
+					                ) THEN 1
+					            ELSE 0
+					        END as member_age,
+					PAT.GENDER_NM as member_gender,
+					PAT.LANGUAGE_NM as member_language,
+					CASE WHEN 
+						(CASE WHEN pat.race_nm IS NOT NULL THEN 1 ELSE 0 END + 
+						CASE WHEN race2.race_nm IS NOT NULL THEN 1 ELSE 0 END +
+						CASE WHEN race3.race_nm IS NOT NULL THEN 1 ELSE 0 END +
+						CASE WHEN race4.race_nm IS NOT NULL THEN 1 ELSE 0 END +
+						CASE WHEN race5.race_nm IS NOT NULL THEN 1 ELSE 0 END) >= 2 THEN 'Two or more'
+						ELSE coalesce(pat.race_nm, race2.race_nm, race3.race_nm, race4.race_nm, race5.race_nm)
+						END AS member_race,
+					PAT.ETHNIC_GRP_NM as member_Ethnic_Group,
+					NET.NETWORK_NM as Network_Name,
+					PADDR2.COUNTY_NM as County_Name,
+					PADDR2.STATE_ABBR as State_Abbr,
+					case WHEN PLN.LOB_NM = 'MEDICARE (SELECT)' THEN 'Medicare Select'
+						   WHEN PLN.LOB_NM = 'BADGERCARE (ALL OTHER)' THEN 'Badgercare'
+						   when ( PLN.LOB_CD ) In ('9000025') Then 'UWA - Self Funded' 
+					       when ( nvl(PAY.REPORT_GRP_6_CD,'*') ) In ('2') Then 'Self Funded'
+					       when ( PLN.LOB_CD ) In('9000000', '9000001') Then 'Medicaid' 
+					       when ( PLN.LOB_CD ) In('9000037') Then 'Medicare Advantage'
+					       when ( PLN.LOB_CD ) In('9000002', '9000003', '9000036') Then 'Medicare Supplement' 
+					       when ( PLN.LOB_CD ) In('9000007','9000030') Then 'State' 
+					       when ( PLN.LOB_CD ) In('9000008','9000031') Then 'Local'
+					       when ( PLN.LOB_CD ) In('9000040') Then 'Federal'
+					       when ( PLN.LOB_CD ) In('9000004', '9000005','9000006') and  PLN.METAL_TIER_CD IS NULL and ( case when GF_GATTR.COVERAGE_ATTR_CD Is Null then 'N'
+					       else 'Y' end ) = 'Y' Then 'Individual Non-PPACA GF'
+					       when ( PLN.LOB_CD ) In('9000004', '9000005','9000006') and ( PLN.METAL_TIER_CD ) is null and ( case when GF_GATTR.COVERAGE_ATTR_CD Is Null then 'N'
+					       else 'Y' end ) <> 'Y' Then 'Individual Non-PPACA KYP'
+					       when ( PLN.LOB_CD ) In('9000004', '9000005','9000006') and ( GRP.EXCHANGE_CD ) = '0' Then 'Individual Off Exchange'
+					       when ( PLN.LOB_CD ) In('9000004', '9000005','9000006') and ( GRP.EXCHANGE_CD ) = '1' Then 'Individual On Exchange'
+					       when ( PLN.LOB_GRP_NM ) In('COMMERCIAL') and ( PLN.METAL_TIER_CD ) is not null Then 'Small Group PPACA' 
+					       when ( PLN.LOB_GRP_NM ) In('COMMERCIAL') and ( PLN.GRP_SIZE_NM ) In('SMALL') Then 'Small Group Non-PPACA'
+					       when ( PLN.LOB_GRP_NM ) In('COMMERCIAL') and ( PLN.GRP_SIZE_NM ) In('LARGE') Then 'Large Group' 
+					       WHEN PLN.LOB_NM = 'DUAL SPECIAL NEEDS PLAN (DSNP)' THEN 'Medicare DSNP'
+					       WHEN PLN.LOB_NM = 'MEDICAID SSI' THEN 'Medicaid SSI'
+					       else PLN.LOB_NM end as Member_Business_Group_Type,
+					case WHEN PLN.LOB_NM = 'MEDICARE (SELECT)' THEN 'Medicare Supplement'
+						   WHEN PLN.LOB_NM = 'BADGERCARE (ALL OTHER)' THEN 'Medicaid'
+						   when ( PLN.LOB_CD ) In ('9000025') Then 'Other' 
+					       when ( nvl(PAY.REPORT_GRP_6_CD,'*') ) In ('2') Then 'Other'
+					       when ( PLN.LOB_CD ) In('9000000', '9000001') Then 'Medicaid' 
+					       when ( PLN.LOB_CD ) In('9000037') Then 'Medicare Advantage'
+					       when ( PLN.LOB_CD ) In('9000002', '9000003', '9000036') Then 'Medicare Supplement' 
+					       when ( PLN.LOB_CD ) In('9000007','9000030','9000008','9000031') Then 'ETF' 
+					       when ( PLN.LOB_CD ) In('9000040') Then 'Other'
+					       when ( PLN.LOB_CD ) In('9000004', '9000005','9000006') Then 'Individual'
+					       when ( PLN.LOB_GRP_NM ) In('COMMERCIAL') and ( PLN.METAL_TIER_CD ) is not null Then 'Small Group' 
+					       when ( PLN.LOB_GRP_NM ) In('COMMERCIAL') and ( PLN.GRP_SIZE_NM ) In('SMALL') Then 'Small Group'
+					       when ( PLN.LOB_GRP_NM ) In('COMMERCIAL') and ( PLN.GRP_SIZE_NM ) In('LARGE') Then 'Large Group' 
+					       WHEN PLN.LOB_NM = 'DUAL SPECIAL NEEDS PLAN (DSNP)' THEN 'Medicare Advantage'
+					       WHEN PLN.LOB_NM = 'MEDICAID SSI' THEN 'Medicaid'
+					       else 'Other' end as Member_Line_of_business,
+					case WHEN PLN.LOB_NM = 'MEDICARE (SELECT)' THEN 'Medicare'
+						   WHEN PLN.LOB_NM = 'BADGERCARE (ALL OTHER)' THEN 'Medicaid'
+						   when ( PLN.LOB_CD ) In ('9000025') Then 'Other' 
+					       when ( nvl(PAY.REPORT_GRP_6_CD,'*') ) In ('2') Then 'Other'
+					       when ( PLN.LOB_CD ) In('9000000', '9000001') Then 'Medicaid' 
+					       when ( PLN.LOB_CD ) In('9000002', '9000003', '9000036','9000037') Then 'Medicare' 
+					       when ( PLN.LOB_CD ) In('9000007','9000030','9000008','9000031') Then 'Commercial' 
+					       when ( PLN.LOB_CD ) In('9000040') Then 'Other'
+					       when ( PLN.LOB_CD ) In('9000004', '9000005','9000006') Then 'Commercial'
+					       when ( PLN.LOB_GRP_NM ) In('COMMERCIAL') and ( PLN.METAL_TIER_CD ) is not null Then 'Commercial' 
+					       when ( PLN.LOB_GRP_NM ) In('COMMERCIAL') and ( PLN.GRP_SIZE_NM ) In('SMALL','LARGE') Then 'Commercial'
+					       WHEN PLN.LOB_NM = 'DUAL SPECIAL NEEDS PLAN (DSNP)' THEN 'Medicare'
+					       WHEN PLN.LOB_NM = 'MEDICAID SSI' THEN 'Medicaid'
+					       else 'Other' end as Member_market_segment,
+					RISK.RIDER_NM as risk_pool,
+					latlng.lat as latitude,
+					latlng.lng as longitude
+					
+					FROM PROD.EDWVIEW.DIM_PAYOR PAY
+					RIGHT JOIN PROD.EDWVIEW.DIM_MEDICAL_PLAN PLN
+					       ON PAY.PAYOR_ID = PLN.PAYOR_ID
+					       AND PAY.CURR_ROW_FLG = 'Y'
+					       AND PAY.SRC_SYSTM_IND = 'EPIC'
+					RIGHT JOIN PROD.EDWVIEW.FACT_MEMBER_MONTH_LVL1 MM
+					       ON PLN.SRC_SYSTM_IND = MM.SRC_SYSTM_IND
+					       AND PLN.BENEFIT_PLAN_ID = MM.MEDICAL_PLAN_ID
+					       AND PLN.CURR_ROW_FLG = 'Y'
+					LEFT JOIN PROD.EDWVIEW.DIM_GRP GRP
+					    ON GRP.GRP_ID = MM.GRP_ID
+					    AND GRP.SRC_SYSTM_IND = MM.SRC_SYSTM_IND
+					    AND GRP.CURR_ROW_FLG = 'Y'
+					LEFT JOIN PROD.EDWVIEW.DIM_PATIENT PAT
+					    ON MM.PATIENT_ID = PAT.PATIENT_ID
+					    AND MM.SRC_SYSTM_IND = PAT.SRC_SYSTM_IND
+					    AND PAT.CURR_ROW_FLG = 'Y'
+					    AND PAT.CURR_ROW_FLG = 'Y'
+					LEFT JOIN PROD.EDWVIEW.XREF_PATIENT_ADDR PADDR
+					    ON PADDR.ADDR_TYPE_CD = 1
+					    AND PADDR.MASTER_PATIENT_KEY = PAT.MASTER_PATIENT_KEY
+					    AND PADDR.ADDR_TYPE_CD = '1'
+					    AND PADDR.CURR_ROW_FLG = 'Y'
+					    AND PAT.CURR_ROW_FLG = 'Y'
+					LEFT JOIN PROD.EDWVIEW.DIM_ADDR PADDR2
+					    ON PADDR.ADDR_TYPE_CD = 1
+					    AND PADDR2.ADDR_KEY = PADDR.ADDR_KEY
+					LEFT JOIN PROD.EDWVIEW.DIM_DATE DATE2
+					    ON DATE2.ACTUAL_DT = MM.CALCULATED_INTERVAL_DT
+					LEFT JOIN PROD.EDWVIEW.DIM_RIDER RISK
+					    ON RISK.RIDER_TYPE_CD = '5'
+					    AND RISK.RIDER_KEY = MM.RISK_RIDER_KEY
+					LEFT JOIN ( select gf.master_grp_key,
+					       gf.coverage_attr_cd,
+					       gf.contact_dt as effective_dt, 
+					       gf.expiration_dt
+					       from (select master_grp_key, coverage_attr_cd, contact_dt, expiration_dt 
+					       from PROD.EDWVIEW.DIM_COVERAGE_ATTR ab
+					       inner join PROD.EDWVIEW.FACT_GRP_COVERAGE_ATTR aa
+					       on aa.coverage_attr_key =  ab.coverage_attr_key
+					       where aa.unty_active_flg = 'Y'
+					       and aa.delete_row_flg = 'N'
+					       and aa.src_systm_ind = 'EPIC'
+					       and ab.coverage_attr_cd = '56')gf
+					) GF_GATTR
+					ON MM.MASTER_GRP_KEY = GF_GATTR.MASTER_GRP_KEY
+					AND MM.CALCULATED_INTERVAL_DT between GF_GATTR.EFFECTIVE_DT and GF_GATTR.EXPIRATION_DT
+					LEFT JOIN ( Select a.*
+					       From prod.edwview.fact_grp_network a
+					       Where  a.unty_active_flg = 'Y' and a.delete_row_flg = 'N'
+					       ) GRP_NET
+					       ON MM.GRP_ID = GRP_NET.GRP_ID
+					       AND MM.SRC_SYSTM_IND = GRP_NET.SRC_SYSTM_IND
+					       AND MM.CALCULATED_INTERVAL_DT BETWEEN GRP_NET.GRP_NETWORK_EFFECTIVE_DT AND GRP_NET.GRP_NETWORK_TERMINATION_DT
+					LEFT JOIN PROD.EDWVIEW.DIM_PATIENT_DEMOG DEMOG
+					ON PAT.MASTER_PATIENT_KEY = DEMOG.MASTER_PATIENT_KEY
+					       AND DEMOG.CURR_ROW_FLG = 'Y'
+					       AND PAT.CURR_ROW_FLG='Y'
+					LEFT JOIN PROD.EDWVIEW.DIM_NETWORK NET
+					       ON GRP_NET.MASTER_NETWORK_KEY = NET.MASTER_NETWORK_KEY
+					       AND NET.CURR_ROW_FLG = 'Y'
+					LEFT JOIN (select master_patient_key,
+					       patient_id, 
+					       race_cd, 
+					       race_nm,
+					       prod.edwview.xref_patient_race.delete_row_flg,
+					       prod.edwview.xref_patient_race.src_systm_ind
+					       from prod.edwview.xref_patient_race,
+					       prod.edwview.dim_race
+					       where prod.edwview.xref_patient_race.RACE_KEY = prod.edwview.dim_race.RACE_KEY
+					       and prod.edwview.dim_race.DELETE_ROW_FLG = 'N'
+					       and prod.edwview.dim_race.SRC_SYSTM_IND = 'EPIC'
+					       and prod.edwview.xref_patient_race.line = 2
+					       ) RACE2
+					       ON PAT.CURR_ROW_FLG = 'Y' 
+					       AND PAT.MASTER_PATIENT_KEY = RACE2.MASTER_PATIENT_KEY
+					       and RACE2.DELETE_ROW_FLG = 'N'
+					       and RACE2.SRC_SYSTM_IND = 'EPIC'
+					LEFT JOIN (select master_patient_key,
+					       patient_id, 
+					       race_cd, 
+					       race_nm,
+					       prod.edwview.xref_patient_race.delete_row_flg,
+					       prod.edwview.xref_patient_race.src_systm_ind
+					       from prod.edwview.xref_patient_race,
+					       prod.edwview.dim_race
+					       where prod.edwview.xref_patient_race.RACE_KEY = prod.edwview.dim_race.RACE_KEY
+					       and prod.edwview.dim_race.DELETE_ROW_FLG = 'N'
+					       and prod.edwview.dim_race.SRC_SYSTM_IND = 'EPIC'
+					       and prod.edwview.xref_patient_race.line = 3
+					  ) RACE3
+					       ON PAT.CURR_ROW_FLG = 'Y'
+					       AND PAT.MASTER_PATIENT_KEY = RACE3.MASTER_PATIENT_KEY
+					       and RACE3.DELETE_ROW_FLG = 'N'
+					       and RACE3.SRC_SYSTM_IND = 'EPIC'
+					LEFT JOIN (select master_patient_key,
+					       patient_id, 
+					       race_cd, 
+					       race_nm,
+					       prod.edwview.xref_patient_race.delete_row_flg,
+					       prod.edwview.xref_patient_race.src_systm_ind
+					       from prod.edwview.xref_patient_race,
+					       prod.edwview.dim_race
+					       where prod.edwview.xref_patient_race.RACE_KEY = prod.edwview.dim_race.RACE_KEY
+					       and prod.edwview.dim_race.DELETE_ROW_FLG = 'N'
+					       and prod.edwview.dim_race.SRC_SYSTM_IND = 'EPIC'
+					       and prod.edwview.xref_patient_race.line = 4
+					       ) RACE4
+					       ON PAT.CURR_ROW_FLG = 'Y'
+					       AND PAT.MASTER_PATIENT_KEY = RACE4.MASTER_PATIENT_KEY
+					       and RACE4.DELETE_ROW_FLG = 'N'
+					       and RACE4.SRC_SYSTM_IND = 'EPIC'
+					LEFT JOIN (select master_patient_key,
+					       patient_id, 
+					       race_cd, 
+					       race_nm,
+					       prod.edwview.xref_patient_race.delete_row_flg,
+					       prod.edwview.xref_patient_race.src_systm_ind
+					       from prod.edwview.xref_patient_race,
+					       prod.edwview.dim_race
+					       where prod.edwview.xref_patient_race.RACE_KEY = prod.edwview.dim_race.RACE_KEY
+					       and prod.edwview.dim_race.DELETE_ROW_FLG = 'N'
+					       and prod.edwview.dim_race.SRC_SYSTM_IND = 'EPIC'
+					       and prod.edwview.xref_patient_race.line = 5
+					       ) RACE5
+					       ON PAT.CURR_ROW_FLG = 'Y'
+					       AND PAT.MASTER_PATIENT_KEY = RACE5.MASTER_PATIENT_KEY
+					       and RACE5.DELETE_ROW_FLG = 'N'
+					       and RACE5.SRC_SYSTM_IND = 'EPIC'
+					LEFT JOIN (
+					    select distinct
+					    mbr.pat_id,
+					    lat.address_details_val as lat,
+					    lng.address_details_val as lng
+					
+					    from prod.CLUNITY.COVERAGE_MEMBER_LIST mbr
+					    left join prod.CLUNITY.PAT_ADDL_ADDR_DETAILS lat
+					        on mbr.pat_id = lat.pat_id
+					        and lat.address_details_c = 1
+					        and current_date between lat.stg_eff_start and lat.stg_eff_end
+					    left join prod.CLUNITY.PAT_ADDL_ADDR_DETAILS lng
+					        on mbr.pat_id = lng.pat_id
+					        and lng.address_details_c = 2
+					        and current_date between lng.stg_eff_start and lng.stg_eff_end
+					
+					    where current_date between mbr.mem_eff_from_date and nvl(mbr.mem_eff_to_date,'2999-12-31')
+					    and mbr.mem_covered_yn = 'Y'
+					    ) LATLNG
+					    on mm.patient_id = latlng.pat_id
+					       
+					WHERE PAY.CURR_ROW_FLG = 'Y'
+					AND PAT.CURR_ROW_FLG = 'Y'
+					AND MM.CALCULATED_INTERVAL_NBR = 1
+					AND DATE2.FIRST_MONTH_DT = date_trunc(month,current_date)
+					    
+					GROUP BY ALL
+				),
+				
+				PROVID AS (
+					with prov as (
+					select distinct
+					prov.provider_key,
+					prov.master_provider_key,
+					prov.provider_id,
+					prov.national_provider_id,
+					pnet.network_id,
+					rank() over(partition by prov.provider_id,pnet.network_id,pos.pos_id order by pnet.line_nbr) as rnk,
+					pcd.network_affiliation_status_nm,
+					pos.pos_id,
+					pos.pos_nm,
+					loc.pos_id as loc_id,
+					loc.report_grp_9_cd as loc_vendor_id,
+					
+					from prod.edwview.fact_provider_network pnet
+					join prod.edwview.dim_provider_network_cd pcd
+					    on pnet.provider_network_cd_key = pcd.provider_network_cd_key
+					    and pcd.src_systm_ind = 'EPIC'
+					join prod.edwview.dim_network_cur net
+					    on pnet.network_id = net.network_id
+					    and net.src_systm_ind = 'EPIC'
+					join prod.edwview.fact_provider_pos ppos
+					    on pnet.provider_id = ppos.provider_id
+					    and (pnet.pos_id = ppos.pos_id or pnet.pos_id = '-2')
+					    and ppos.src_systm_ind = 'EPIC'
+					    and nvl(ppos.delete_row_flg,'N') <> 'Y'
+					    and current_date between ppos.start_dt and nvl(termination_dt,'2999-12-31')
+					join (select provider_id,pos_id,max(post_tm) as post_tm
+					    from prod.edwview.fact_provider_pos
+					    where src_systm_ind = 'EPIC'
+					    and nvl(delete_row_flg,'N') <> 'Y'
+					    group by provider_id,pos_id
+					    ) ppos2 on ppos.provider_id = ppos2.provider_id
+					    and ppos.pos_id = ppos2.pos_id
+					    and ppos.post_tm = ppos2.post_tm
+					join prod.edwview.dim_pos_cur pos
+					    on ppos.pos_id = pos.pos_id
+					    and pos.src_systm_ind = 'EPIC'
+					    and pos.loc_type_nm = 'PLACE OF SERVICE'
+					left join (select ppos.*,pos.pos_nm,loc.report_grp_10_cd,loc.report_grp_9_cd,loc.report_grp_9_nm
+					    from prod.edwview.fact_provider_pos ppos
+					    join (select provider_id,pos_id,max(post_tm) as post_tm
+					        from prod.edwview.fact_provider_pos
+					        where src_systm_ind = 'EPIC'
+					        and nvl(delete_row_flg,'N') <> 'Y'
+					        group by provider_id,pos_id
+					        order by 1,2,3
+					        ) ppos2 on ppos.provider_id = ppos2.provider_id
+					        and ppos.pos_id = ppos2.pos_id and ppos.post_tm = ppos2.post_tm
+					    join prod.edwview.dim_pos_cur pos
+					    on ppos.pos_id = pos.pos_id
+					    and pos.src_systm_ind = 'EPIC'
+					    and pos.loc_type_nm = 'LOCATION'
+					    join prod.edwview.dim_location_cur loc
+					        on pos.pos_id = loc.loc_id
+					        and loc.src_systm_ind = 'EPIC'
+					    )loc
+					    on pnet.provider_id = loc.provider_id
+					    and pos.pos_id = loc.report_grp_10_cd
+					join prod.edwview.dim_provider_all_cur prov
+					    on pnet.provider_id = prov.provider_id
+					    and prov.src_systm_ind = 'EPIC'
+					    and prov.active_status = 'ACTIVE'  
+					    
+					where pnet.src_systm_ind = 'EPIC'
+					and nvl(pnet.delete_row_flg,'N') <> 'Y'
+					and current_date between pnet.network_effective_dt and pnet.network_end_dt
+					
+					order by prov.provider_id,pos.pos_id
+					
+					)
+				
+				select distinct
+					pp.unique_provider_id,
+					subnet.subnet_nm AS network_nm,
+					prov.pos_nm,
+					nvl(pcg.provider_contract_group,ven.vendor_nm) as loc_pcg,
+					CASE WHEN nvl(pcg.provider_contract_group,ven.vendor_nm) IN ('AURORA HEALTH CARE','GHS','PRO HEALTH','SAHS','UWH','MERITER HOSPITAL INC','GHS AFFILIATES','UNITYPOINT HEALTH') THEN 'SPONSOR'
+						ELSE 'NON-SPONSOR'
+						END AS PCG_TYPE,
+					concat(addr2.addr_line_1, addr2.addr_line_2) AS Pos_addr,
+					addr2.state_abbr as pos_state,
+					addr2.county_nm as pos_county_nm,
+					coord.lat as latitude,
+					coord.lng as longitude,
+					risk.risk_owner_nm as loc_risk_owner,
+					pp.ethnicity AS provider_ethnicity,
+					pp.in_out_network_flag AS provider_in_out_network,
+					pp.gender AS provider_gender,
+					pp.Age AS provider_age,
+					pp.clinician_title,
+					pp.race AS provider_race,
+					ppi.specialtyname,
+					ppi.specialtytype,
+					ppi.specialtygrouping,
+					ppi.languagename
+					
+					
+					from prov
+					left join prod.edwview.xref_pos_addr_cur addr
+					    on prov.pos_id = addr.pos_id
+					    and addr.src_systm_ind = 'EPIC'
+					left join prod.edwview.dim_addr addr2
+					    on addr.addr_key = addr2.addr_key
+					    and addr2.src_systm_ind = 'EPIC'
+					    and nvl(addr2.delete_row_flg,'N') <> 'Y'
+					left join prod.edwview.xref_provider_specialty spec1
+					    on prov.provider_id = spec1.provider_id
+					    and nvl(spec1.delete_row_flg,'N') <> 'Y'
+					left join prod.edwview.dim_provider_specialty spec2
+					    on spec1.provider_specialty_key = spec2.provider_specialty_key
+					    and nvl(spec2.delete_row_flg,'N') <> 'Y' 
+					left join (select npay.network_id,
+					    net.network_nm,
+					    cast(npay.payors_id as varchar) as subnet_id,
+					    pay.payor_nm as subnet_nm
+					    from prod.clunity.clarity_net_payor npay
+					    left join prod.edwview.dim_payor_cur pay
+					        on npay.payors_id = pay.payor_id
+					        and pay.src_systm_ind = 'EPIC'
+					    left join prod.edwview.dim_network_cur net
+					        on npay.network_id = net.network_id
+					        and net.src_systm_ind = 'EPIC'
+					    where current_date between payor_from_date and nvl(payor_thru_date,'2999-12-31')
+					    and npay.active_flg = 'Y'
+					    UNION
+					    select npay.network_id,
+					    net.network_nm,
+					    cast(npay.network_id as varchar) as subnet_id,
+					    net.network_nm as subnet_nm
+					    from prod.clunity.clarity_net_payor npay
+					    left join prod.edwview.dim_network_cur net
+					        on npay.network_id = net.network_id
+					        and net.src_systm_ind = 'EPIC'
+					    where current_date between payor_from_date and nvl(payor_thru_date,'2999-12-31')
+					    and npay.active_flg = 'Y'
+					    order by 2,4
+					) subnet
+					    on prov.network_id = subnet.network_id
+					left join (select distinct
+					    lat.facility_id as pos_id,
+					    lat.address_details_val as lat,
+					    lng.address_details_val as lng
+					    from prod.clunity.eaf_addl_addr_details lat
+					    join prod.clunity.eaf_addl_addr_details lng
+					    on lat.facility_id = lng.facility_id
+					    and lng.address_details_c = 2
+					    and lng.active_flg = 'Y'
+					    where lat.address_details_c = 1
+					    and lat.active_flg = 'Y'
+					    order by 1
+					    )coord
+					    on prov.pos_id = coord.pos_id
+					left join (select distinct
+					hx.facility_id,
+					hx.related_org_id as risk_owner_id,
+					risk.pos_name as risk_owner_nm
+					
+					from prod.clunity.ext_org_relation_hx hx
+					join prod.clunity.clarity_pos risk
+					    on hx.related_org_id = risk.pos_id
+					    and risk.active_flg = 'Y'
+					    and current_date between hx.operational_start_dt and nvl(hx.operational_end_dt,'2999-12-31')
+					order by 1,2
+					    )risk
+					    on prov.loc_id = risk.facility_id
+					left join prod.edwview.dim_vendor_cur ven
+					    on prov.loc_vendor_id = ven.vendor_id
+					    and ven.src_systm_ind = 'EPIC'
+					left join prod.udd.xref_provider_contract_group pcg
+					    on ven.tax_id = pcg.vendor_tax_id
+					left join analytics.pn_practitioners as pp
+					    on prov.master_provider_key = pp.master_provider_key
+					LEFT JOIN analytics.pn_practitioners_info AS ppi
+						ON pp.unique_provider_id = ppi.UNIQUE_provider_id
+					    
+					where prov.rnk = 1
+					and prov.network_affiliation_status_nm <> 'NOT ELIGIBLE'
+					
+				)
+				
+				
+				
+				SELECT 
+					risk_pool AS ""Risk Pool"",
+					latitude AS ""Latitude"",
+					longitude AS ""Longitude"",
+					'Member' AS ""Type"",
+					patient_id AS ""Member ID"",
+					NULL AS ""Provider ID"",
+					member_race AS ""Member Race"",
+					patient_id AS ""Combined ID"",
+					member_Ethnic_Group AS ""Member Ethnicity"",
+					NULL AS ""Provider Ethnicity"",
+					NULL AS ""Provider In/Out Network"",
+					NULL AS ""Provider Gender"",
+					MEMBER_gender AS ""Member Gender"",
+					NULL AS ""Provider Age"",
+					County_Name AS ""Combined County"",
+					NULL AS ""POS Name"",
+					State_Abbr AS ""Combined State"",
+					NULL AS ""POS Address"",
+					NULL AS ""Provider Contract Group"",
+					CASE WHEN member_age <= 19 THEN '<20'
+						WHEN member_age<=24 THEN '20-24'
+						WHEN member_age<=29 THEN '25-29'
+						WHEN member_age<=34 THEN '30-34'
+						WHEN member_age<=39 THEN '35-39' 
+						WHEN member_age<=44 THEN '40-44'
+						WHEN member_age<=49 THEN '45-49'
+						WHEN member_age<=54 THEN '50-54'
+						WHEN member_age<=59 THEN '55-59'
+						WHEN member_age<=64 THEN '60-64'
+						ELSE '65+'
+						END AS ""Member Age"",
+					NULL AS ""Provider Contract Group Type"",
+				    NULL AS ""Provider Specialty Name"",
+				    NULL AS ""Provider Specialty Type"",
+				    NULL AS ""Provider Speialty Grouping"",
+				    member_line_of_business AS ""Member Line of Business"",
+				    Member_market_segment AS ""Member Market Segment"",
+				    Member_Business_Group_Type AS ""Member Business Group Type"",
+				    MEMBER_language AS ""Member Language"",
+				    NULL AS ""Provider Language"",
+				    NULL AS ""Provider Network"",
+				    Network_Name AS ""Member Network"",
+				    NULL AS ""Provider License"",
+				    NULL AS ""Provider Race""
+				FROM mem
+				
+				UNION ALL BY NAME
+				
+				SELECT 
+					loc_risk_owner AS ""Risk Pool"",
+					latitude AS ""Latitude"",
+					longitude AS ""Longitude"",
+					'Provider' AS ""Type"",
+					NULL AS ""Member ID"",
+					unique_provider_id AS ""Provider ID"",
+					NULL AS ""Member Race"",
+					unique_provider_id AS ""Combined ID"",
+					NULL AS ""Member Ethnicity"",
+					provider_ethnicity AS ""Provider Ethnicity"",
+					provider_in_out_network AS ""Provider In/Out Network"",
+					provider_gender AS ""Provider Gender"",
+					NULL AS ""Member Gender"",
+					CASE WHEN provider_age <= 19 THEN '<20'
+						WHEN provider_age<=24 THEN '20-24'
+						WHEN provider_age<=29 THEN '25-29'
+						WHEN provider_age<=34 THEN '30-34'
+						WHEN provider_age<=39 THEN '35-39' 
+						WHEN provider_age<=44 THEN '40-44'
+						WHEN provider_age<=49 THEN '45-49'
+						WHEN provider_age<=54 THEN '50-54'
+						WHEN provider_age<=59 THEN '55-59'
+						WHEN provider_age<=64 THEN '60-64'
+						ELSE '65+'
+						END AS ""Provider Age"",
+					pos_county_nm AS ""Combined County"",
+					pos_nm AS ""POS Name"",
+					pos_state AS ""Combined State"",
+					Pos_addr AS ""POS Address"",
+					loc_pcg AS ""Provider Contract Group"",
+					NULL AS ""Member Age"",
+					pcg_type AS ""Provider Contract Group Type"",
+				    specialtyname AS ""Provider Specialty Name"",
+				    specialtytype AS ""Provider Specialty Type"",
+				    specialtygrouping AS ""Provider Speialty Grouping"",
+				    NULL AS ""Member Line of Business"",
+				    NULL AS ""Member Market Segment"",
+				    NULL AS ""Member Business Group Type"",
+				    NULL AS ""Member Language"",
+				    languagename AS ""Provider Language"",
+				    network_nm AS ""Provider Network"",
+				    NULL AS ""Member Network"",
+				    clinician_title AS ""Provider License"",
+				    provider_race AS ""Provider Race""
+				FROM provid
+				
+				    ", null, [EnableFolding=true]),
+				    #"Removed Columns" = Table.RemoveColumns(Source,{"Risk Pool", "Latitude", "Longitude", "Type", "Member ID", "Provider ID", "Member Race", "Combined ID", "Member Ethnicity", "Provider In/Out Network", "Provider Gender", "Member Gender", "Provider Age", "Combined County", "POS Name", "Combined State", "POS Address", "Provider Contract Group", "Member Age", "Provider Contract Group Type", "Provider Specialty Name", "Provider Specialty Type", "Provider Speialty Grouping", "Member Line of Business", "Member Market Segment", "Member Business Group Type", "Member Language", "Provider Language", "Provider Network", "Member Network", "Provider License", "Provider Race"}),
+				    #"Removed Duplicates" = Table.Distinct(#"Removed Columns")
+				in
+				    #"Removed Duplicates"
+				```
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

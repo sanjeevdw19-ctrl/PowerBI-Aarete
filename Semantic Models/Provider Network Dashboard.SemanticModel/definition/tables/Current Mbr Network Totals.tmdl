@@ -1,0 +1,30 @@
+table 'Current Mbr Network Totals'
+	lineageTag: b1569b97-05aa-410a-984a-34e02e9cc863
+
+	column NETWORK_NAME
+		lineageTag: 8bd4225a-d0ec-4792-ba05-ab7810552ad2
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Member - Assigned PCP[NETWORK_NAME]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Patient Count'
+		formatString: 0
+		lineageTag: bf87a988-4503-468d-ab31-ac743638859a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Patient Count]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Current Mbr Network Totals' = calculated
+		mode: import
+		source =
+				ADDCOLUMNS(
+				    SUMMARIZE('Member - Assigned PCP',
+				        'Member - Assigned PCP'[NETWORK_NAME]),
+				        "Patient Count",CALCULATE(DISTINCTCOUNT('Member - Assigned PCP'[PATIENT_ID]),ALLEXCEPT('Member - Assigned PCP','Member - Assigned PCP'[NETWORK_NAME] )))
+
+	annotation PBI_Id = 7c31993ed64e4d0d86252ae1b6b94c05
+

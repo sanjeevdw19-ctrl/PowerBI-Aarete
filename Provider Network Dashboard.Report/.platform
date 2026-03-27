@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Provider Network Dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "aee971f7-832c-9976-4f9f-d00c8f250d0b"
+  }
+}

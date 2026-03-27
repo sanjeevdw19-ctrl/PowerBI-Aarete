@@ -1,0 +1,9 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definitionProperties/2.0.0/schema.json",
+  "version": "4.0",
+  "datasetReference": {
+    "byConnection": {
+      "connectionString": "Data Source=powerbi://api.powerbi.com/v1.0/myorg/Quartz;initial catalog=\"Network Utilization\";integrated security=ClaimsToken;semanticmodelid=5a71dfcb-a447-4bbc-86e1-1c52ae412631"
+    }
+  }
+}

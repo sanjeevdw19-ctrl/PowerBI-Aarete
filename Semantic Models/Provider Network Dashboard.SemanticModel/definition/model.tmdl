@@ -1,0 +1,75 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+queryGroup Parameters
+
+	annotation PBI_QueryGroupOrder = 0
+
+annotation PBIDesktopVersion = 2.146.705.0 (25.08)+b71502aff0a01340c88f384884ef42771068f115
+
+annotation PBI_QueryOrder = ["PCG","Provider/POS","Member - Assigned PCP","Member - Attributed PCP","Claims","Claims/Procedures","PN_PRACTITIONERS","PN_PRACTITIONERS_INFO","Snowflake Server","Snowflake Warehouse","Snowflake Database - PN","Snowflake Database - Claims","Snowflake Role","Snowflake Row Count","Snowflake Schema","Member Info","Mapping Table","Slicer - Member Gender","Slicer - Member Race","Slicer - Member Ethnicity","Slicer - Member Age","Slicer - Member Line of Business","Slicer - Market Segment","Slicer - Member Language","Slicer - Member Network","Slicer - Provider Ethnicity","Slicer - Provider In/Out of Network","Slicer - Provider Gender","Slicer - Provider Age","Slicer - Provider Contract Group","Slicer - Provider Contract Group Type","Slicer - Provider Language","Slicer - Provider Specialty Name","Slicer - Provider Specialty Group Type","Slicer - Provider Network","Slicer - Provider Race","Slicer - Provider Specialty Type","Slicer - Member Business Group Type","Slicer - Combined County","Slicer - Combined State","Slicer - Combined Risk Pool"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+ref table DateTableTemplate_fcc986eb-e642-4c31-8519-039b55d47786
+ref table PCG
+ref table Provider/POS
+ref table LocalDateTable_c915003f-29f7-4e1e-8f53-24ab9d4c6b7c
+ref table LocalDateTable_4d770a4a-1e38-409d-809f-7f333fc7305c
+ref table LocalDateTable_3c7d1253-ef9c-4aac-bd4d-ce1ba074bb48
+ref table LocalDateTable_4931daac-39bb-47ae-85da-816a94c6ad09
+ref table 'Member - Assigned PCP'
+ref table LocalDateTable_cdb9de5e-9623-4906-96f0-73a376779518
+ref table LocalDateTable_edba9fc0-29cf-4f93-9e2b-0c54c8ced255
+ref table LocalDateTable_d3c0f198-5567-4046-986b-273a342be475
+ref table LocalDateTable_4b2f7f58-7da9-4b9a-b661-fd67f12afc7d
+ref table 'Member - Attributed PCP'
+ref table LocalDateTable_ed9e5d97-54d7-45a6-9e23-15e897394964
+ref table LocalDateTable_b6b95929-f4cc-4e2d-8629-fd9611394906
+ref table LocalDateTable_4b984a87-3082-4dfd-b320-f030d7f77c82
+ref table LocalDateTable_5b88c68b-58db-4694-a3d2-94d6fd7a7943
+ref table 'Current Mbr Network Totals'
+ref table Claims
+ref table LocalDateTable_523c8121-4299-4cae-a0af-d02f938ff5cd
+ref table Claims/Procedures
+ref table PN_PRACTITIONERS
+ref table LocalDateTable_e1e05500-f74b-45f8-ae80-47a193621d69
+ref table PN_PRACTITIONERS_INFO
+ref table 'Member Info'
+ref table LocalDateTable_9aba0bd9-b400-4600-8362-4e95a81c6a81
+ref table LocalDateTable_3f32b8c8-a92f-42aa-abf8-ed3a4f854a75
+ref table LocalDateTable_01fbbc49-e06f-4085-8134-cdf41faaf5ad
+ref table LocalDateTable_dcf669bd-8dc9-4f8d-afa4-94e857f4dd45
+ref table 'Mapping Table'
+ref table 'Slicer - Member Gender'
+ref table 'Slicer - Member Race'
+ref table 'Slicer - Member Ethnicity'
+ref table 'Slicer - Member Age'
+ref table 'Slicer - Member Line of Business'
+ref table 'Slicer - Market Segment'
+ref table 'Slicer - Member Language'
+ref table 'Slicer - Member Network'
+ref table 'Slicer - Provider Ethnicity'
+ref table 'Slicer - Provider In/Out of Network'
+ref table 'Slicer - Provider Gender'
+ref table 'Slicer - Provider Age'
+ref table 'Slicer - Provider Contract Group'
+ref table 'Slicer - Provider Contract Group Type'
+ref table 'Slicer - Provider Language'
+ref table 'Slicer - Provider Specialty Name'
+ref table 'Slicer - Provider Specialty Group Type'
+ref table 'Slicer - Provider Network'
+ref table 'Slicer - Provider Race'
+ref table 'Slicer - Provider Specialty Type'
+ref table 'Slicer - Member Business Group Type'
+ref table 'Slicer - Combined County'
+ref table 'Slicer - Combined State'
+ref table 'Slicer - Combined Risk Pool'
+
+ref cultureInfo en-US
+

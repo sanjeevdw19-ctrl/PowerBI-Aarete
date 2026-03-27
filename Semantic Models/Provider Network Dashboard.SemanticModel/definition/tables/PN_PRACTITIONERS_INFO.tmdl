@@ -1,0 +1,133 @@
+table PN_PRACTITIONERS_INFO
+	lineageTag: a431a8ab-820c-452f-a991-0779f5f8202b
+
+	measure 'Selected Value' = ```
+			
+			IF(
+			    ISBLANK(SELECTEDVALUE(PN_PRACTITIONERS_INFO[SPECIALTYTYPE])), 
+			    "Primary Care vs. Specialist Providers",  // If Level1 is blank, return "Default label"
+			    IF(
+			        ISBLANK(SELECTEDVALUE(PN_PRACTITIONERS_INFO[SPECIALTYGROUPING])), 
+			        SELECTEDVALUE(PN_PRACTITIONERS_INFO[SPECIALTYTYPE]) & " Provider Groupings",  // If Level2 is blank, return the value from Level1
+			        IF(
+			            ISBLANK(SELECTEDVALUE(PN_PRACTITIONERS_INFO[SPECIALTYNAME])) || 
+			            COUNTROWS(VALUES(PN_PRACTITIONERS_INFO[SPECIALTYNAME])) > 1, 
+			            SELECTEDVALUE(PN_PRACTITIONERS_INFO[SPECIALTYGROUPING]) & 
+			            IF(SELECTEDVALUE(PN_PRACTITIONERS_INFO[SPECIALTYTYPE]) = "Primary Care", "", " Specialist") & 
+			            " Provider Distribution",  // Specialty_Grouping selected but multiple values for SpecialtyName2
+			            SELECTEDVALUE(PN_PRACTITIONERS_INFO[SPECIALTYNAME]) & 
+			            IF(SELECTEDVALUE(PN_PRACTITIONERS_INFO[SPECIALTYTYPE]) = "Primary Care", "", " Specialist") & 
+			            " Providers"  // All levels selected with a single SpecialtyName2
+			        )
+			    )
+			)
+			```
+		lineageTag: d92abff4-352e-46f2-ac6e-8af906b93cb5
+
+	column UNIQUE_PROVIDER_ID
+		dataType: string
+		lineageTag: 57b28b37-bf83-4f2d-b4b3-85ea6b4b8ea3
+		summarizeBy: none
+		sourceColumn: UNIQUE_PROVIDER_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column SPECIALTYTYPE
+		dataType: string
+		lineageTag: 4db34d2a-4601-488e-a890-3a8303a4941c
+		summarizeBy: none
+		sourceColumn: SPECIALTYTYPE
+
+		annotation SummarizationSetBy = Automatic
+
+	column SPECIALTYGROUPING
+		dataType: string
+		lineageTag: 0ccbcc34-8ace-4f2c-8dd1-901bf62234c4
+		summarizeBy: none
+		sourceColumn: SPECIALTYGROUPING
+
+		annotation SummarizationSetBy = Automatic
+
+	column SPECIALTYNAME
+		dataType: string
+		lineageTag: ac2f81fa-c96d-4665-8e17-336dd5df6fb7
+		summarizeBy: none
+		sourceColumn: SPECIALTYNAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column SPECIALTYCODE
+		dataType: string
+		lineageTag: b06d28b2-c019-4496-9cff-58fa0986e894
+		summarizeBy: none
+		sourceColumn: SPECIALTYCODE
+
+		annotation SummarizationSetBy = Automatic
+
+	column PRIMARYSPECIALTY
+		dataType: string
+		lineageTag: 2593b095-5ad3-4307-8057-4c883a5450f3
+		summarizeBy: none
+		sourceColumn: PRIMARYSPECIALTY
+
+		annotation SummarizationSetBy = Automatic
+
+	column LANGUAGENAME
+		dataType: string
+		lineageTag: 1bfe86c9-c44f-4032-a146-5699947a7931
+		summarizeBy: none
+		sourceColumn: LANGUAGENAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Language Name Cleaned' = SWITCH(TRUE(), ISBLANK(PN_PRACTITIONERS_INFO[LANGUAGENAME]), "Unknown", PN_PRACTITIONERS_INFO[LANGUAGENAME] = "N/A", "Unknown", PN_PRACTITIONERS_INFO[LANGUAGENAME] = "Declines to Answer", "Unknown", PN_PRACTITIONERS_INFO[LANGUAGENAME] = "", "Unknown", PN_PRACTITIONERS_INFO[LANGUAGENAME] = "Unavailable", "Unknown", PN_PRACTITIONERS_INFO[LANGUAGENAME])
+		lineageTag: 5fd01b7b-0888-4e4b-8160-e807bf62aeb7
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column LanguageNameCleaned
+		dataType: string
+		lineageTag: 48d14805-dbc1-40a1-a0de-edcb1f04e135
+		summarizeBy: none
+		sourceColumn: LanguageNameCleaned
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy 'SPECIALTYGROUPING Hierarchy'
+		lineageTag: cf434244-556f-450b-b8d5-43c4c811d284
+
+		level SPECIALTYTYPE
+			lineageTag: fb2a62cf-4bea-41c7-a89f-032ab8d91c66
+			column: SPECIALTYTYPE
+
+		level SPECIALTYGROUPING
+			lineageTag: 1d1444dc-14f4-4b8e-b95b-200650dde91d
+			column: SPECIALTYGROUPING
+
+		level SPECIALTYNAME
+			lineageTag: e58bbc21-9f79-4673-bffe-29318e25beff
+			column: SPECIALTYNAME
+
+	partition PN_PRACTITIONERS_INFO = m
+		mode: import
+		source = ```
+				let
+				    Source = Snowflake.Databases(#"Snowflake Server",#"Snowflake Warehouse"),
+				    TST_Database = Source{[Name=#"Snowflake Database - PN",Kind="Database"]}[Data],
+				    ANALYTICS_Schema = TST_Database{[Name="ANALYTICS",Kind="Schema"]}[Data],
+				    PN_PRACTITIONERS_INFO_View = ANALYTICS_Schema{[Name="PN_PRACTITIONERS_INFO",Kind="View"]}[Data],
+				    #"Added Custom" = Table.AddColumn(PN_PRACTITIONERS_INFO_View, "LanguageNameCleaned", each if [LANGUAGENAME] = null or 
+				   [LANGUAGENAME] = "N/A" or 
+				   [LANGUAGENAME] = "Declines to Answer" or 
+				   [LANGUAGENAME] = "" or 
+				   [LANGUAGENAME] = "Unavailable" then "Unknown" 
+				else [LANGUAGENAME])
+				in
+				    #"Added Custom"
+				```
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

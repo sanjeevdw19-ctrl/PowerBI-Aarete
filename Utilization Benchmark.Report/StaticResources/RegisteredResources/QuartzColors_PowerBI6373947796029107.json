@@ -1,0 +1,16 @@
+{
+  "name": "QuartzColors_PowerBI",
+  "dataColors": [
+    "#C8102E",
+    "#041343",
+    "#F1F2F2",
+    "#00A298",
+    "#45BFB0",
+    "#9ADCD2",
+    "#B2E5DE",
+    "#F8EDE1"
+  ],
+  "bad": "#D41B3A",
+  "neutral": "#EC9230",
+  "good": "#24D4C9"
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Utilization Benchmark"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "7a0c2cf5-5b40-be11-4e2d-d51a8ba85f63"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definitionProperties/2.0.0/schema.json",
+  "version": "4.0",
+  "datasetReference": {
+    "byConnection": {
+      "connectionString": "Data Source=powerbi://api.powerbi.com/v1.0/myorg/Quartz;initial catalog=\"High Cost Member Dashboard\";integrated security=ClaimsToken;semanticmodelid=ed7eb561-e7c1-471b-bfd9-eedd4601b929"
+    }
+  }
+}

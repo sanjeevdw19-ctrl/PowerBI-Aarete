@@ -1,0 +1,1539 @@
+table 'Mapping Table'
+	lineageTag: f798d8ff-4095-4294-aee7-520f50a9a55c
+
+	measure ShowRow = ```
+			
+			VAR CurrentType = MAX('Mapping Table'[Type])
+			
+			-- Member Slicer selections
+			VAR SelectedGender = VALUES('Slicer - Member Gender'[Member Gender])
+			VAR SelectedAge = VALUES('Slicer - Member Age'[Member Age])
+			VAR SelectedRace = VALUES('Slicer - Member Race'[Member Race])
+			VAR SelectedEthnicity = VALUES('Slicer - Member Ethnicity'[Member Ethnicity])
+			VAR SelectedLOB = VALUES('Slicer - Member Line of Business'[Member Line of Business])
+			VAR SelectedLanguage = VALUES('Slicer - Member Language'[Member Language])
+			VAR SelectedMarketSegment = VALUES('Slicer - Market Segment'[Member Market Segment])
+			VAR SelectedBGT = VALUES('Slicer - Member Business Group Type'[Member Business Group Type])
+			VAR SelectedMemberNetwork = VALUES('Slicer - Member Network'[Member Network])
+			VAR SelectedCounty = VALUES('Slicer - Combined County'[Combined County])
+			VAR SelectedState = VALUES('Slicer - Combined State'[Combined State])
+			VAR SelectedRisk = VALUES('Slicer - Combined Risk Pool'[Risk Pool])
+			
+			-- Provider Slicer selections
+			VAR SelectedProvAge = VALUES('Slicer - Provider Age'[Provider Age])
+			VAR SelectedProvGender = VALUES('Slicer - Provider Gender'[Provider Gender])
+			VAR SelectedProvEthnicity = VALUES('Slicer - Provider Ethnicity'[Provider Ethnicity])
+			VAR SelectedProvINON = VALUES('Slicer - Provider In/Out of Network'[Provider In/Out Network])
+			VAR SelectedProvLanguage = VALUES('Slicer - Provider Language'[Provider Language])
+			VAR SelectedProvSpecialty = VALUES('Slicer - Provider Specialty Name'[Provider Specialty Name])
+			VAR SelectedProvSpecialtyGroup = VALUES('Slicer - Provider Specialty Group Type'[Provider Specialty Grouping])
+			VAR SelectedProvSpecialtyType = VALUES('Slicer - Provider Specialty Type'[Provider Specialty Type])
+			VAR SelectedProvNetwork = VALUES('Slicer - Provider Network'[Provider Network])
+			VAR SelectedProvRace = VALUES('Slicer - Provider Race'[Provider Race])
+			VAR SelectedProvPCG = VALUES('Slicer - Provider Contract Group'[Provider Contract Group])
+			VAR SelectedProvPCGT = VALUES('Slicer - Provider Contract Group Type'[Provider Contract Group Type])
+			
+			-- Current row values (Member)
+			VAR CurrentGender = SELECTEDVALUE('Mapping Table'[Member Gender])
+			VAR CurrentAge = SELECTEDVALUE('Mapping Table'[Member Age])
+			VAR CurrentRace = SELECTEDVALUE('Mapping Table'[Member Race])
+			VAR CurrentEthnicity = SELECTEDVALUE('Mapping Table'[Member Ethnicity])
+			VAR CurrentLOB = SELECTEDVALUE('Mapping Table'[Member Line of Business])
+			VAR CurrentLanguage = SELECTEDVALUE('Mapping Table'[Member Language])
+			VAR CurrentMarketSegment = SELECTEDVALUE('Mapping Table'[Member Market Segment])
+			VAR CurrentBGT = SELECTEDVALUE('Mapping Table'[Member Business Group Type])
+			VAR CurrentMemberNetwork = SELECTEDVALUE('Mapping Table'[Member Network])
+			
+			-- Current row values (Provider)
+			VAR CurrentProvAge = SELECTEDVALUE('Mapping Table'[Provider Age])
+			VAR CurrentProvGender = SELECTEDVALUE('Mapping Table'[Provider Gender])
+			VAR CurrentProvEthnicity = SELECTEDVALUE('Mapping Table'[Provider Ethnicity])
+			VAR CurrentProvINON = SELECTEDVALUE('Mapping Table'[Provider In/Out Network])
+			VAR CurrentProvLanguage = SELECTEDVALUE('Mapping Table'[Provider Language])
+			VAR CurrentProvSpecialty = SELECTEDVALUE('Mapping Table'[Provider Specialty Name])
+			VAR CurrentProvSpecialtyType = SELECTEDVALUE('Mapping Table'[Provider Specialty Type])
+			VAR CurrentProvSpecialtyGroup = SELECTEDVALUE('Mapping Table'[Provider Specialty Grouping])
+			VAR CurrentProvNetwork = SELECTEDVALUE('Mapping Table'[Provider Network])
+			VAR CurrentProvRace = SELECTEDVALUE('Mapping Table'[Provider Race])
+			VAR CurrentProvPCG = SELECTEDVALUE('Mapping Table'[Provider Contract Group])
+			VAR CurrentProvPCGT = SELECTEDVALUE('Mapping Table'[Provider Contract Group Type])
+			
+			-- Current row location and risk
+			VAR CurrentCounty = SELECTEDVALUE('Mapping Table'[Combined County])
+			VAR CurrentState = SELECTEDVALUE('Mapping Table'[Combined State])
+			VAR CurrentRisk = SELECTEDVALUE('Mapping Table'[Risk Pool])
+			
+			-- Member match logic
+			VAR GenderMatch = ISBLANK(CurrentGender) || CurrentGender IN SelectedGender
+			VAR AgeMatch = ISBLANK(CurrentAge) || CurrentAge IN SelectedAge
+			VAR RaceMatch = ISBLANK(CurrentRace) || CurrentRace IN SelectedRace
+			VAR EthnicityMatch = ISBLANK(CurrentEthnicity) || CurrentEthnicity IN SelectedEthnicity
+			VAR LOBMatch = ISBLANK(CurrentLOB) || CurrentLOB IN SelectedLOB
+			VAR LanguageMatch = ISBLANK(CurrentLanguage) || CurrentLanguage IN SelectedLanguage
+			VAR MarketSegmentMatch = ISBLANK(CurrentMarketSegment) || CurrentMarketSegment IN SelectedMarketSegment
+			VAR BGTMatch = ISBLANK(CurrentBGT) || CurrentBGT IN SelectedBGT
+			VAR MNetworkMatch = ISBLANK(CurrentMemberNetwork) || CurrentMemberNetwork IN SelectedMemberNetwork
+			VAR MemberCountyMatch = ISBLANK(CurrentCounty) || CurrentCounty IN SelectedCounty
+			VAR MemberStateMatch = ISBLANK(CurrentState) || CurrentState IN SelectedState
+			VAR MemberRiskMatch = ISBLANK(CurrentRisk) || CurrentRisk IN SelectedRisk
+			
+			-- Provider match logic
+			VAR ProvAgeMatch = ISBLANK(CurrentProvAge) || CurrentProvAge IN SelectedProvAge
+			VAR ProvGenderMatch = ISBLANK(CurrentProvGender) || CurrentProvGender IN SelectedProvGender
+			VAR ProvEthnicityMatch = ISBLANK(CurrentProvEthnicity) || CurrentProvEthnicity IN SelectedProvEthnicity
+			VAR ProvINONMatch = ISBLANK(CurrentProvINON) || CurrentProvINON IN SelectedProvINON
+			
+			-- NEW: Multi-select provider language match
+			VAR ProvLanguageMatch =
+			    VAR HasLanguageFilter = COUNTROWS(SelectedProvLanguage) > 0
+			    RETURN
+			        IF(
+			            NOT HasLanguageFilter,
+			            TRUE(),  -- No filter → don't restrict
+			            NOT ISBLANK(CurrentProvLanguage) &&
+			            COUNTROWS(
+			                FILTER(
+			                    SelectedProvLanguage,
+			                    CONTAINSSTRING(CurrentProvLanguage, [Provider Language])
+			                )
+			            ) > 0
+			        )
+			
+			VAR ProvSpecialtyMatch = ISBLANK(CurrentProvSpecialty) || CurrentProvSpecialty IN SelectedProvSpecialty
+			VAR ProvSpecialtyGroupMatch = ISBLANK(CurrentProvSpecialtyGroup) || CurrentProvSpecialtyGroup IN SelectedProvSpecialtyGroup
+			VAR ProvSpecialtyTypeMatch = ISBLANK(CurrentProvSpecialtyType) || CurrentProvSpecialtyType IN SelectedProvSpecialtyType
+			VAR ProvNetworkMatch = ISBLANK(CurrentProvNetwork) || CurrentProvNetwork IN SelectedProvNetwork
+			VAR ProvRaceMatch = ISBLANK(CurrentProvRace) || CurrentProvRace IN SelectedProvRace
+			VAR ProvPCGMatch = ISBLANK(CurrentProvPCG) || CurrentProvPCG IN SelectedProvPCG
+			VAR ProvPCGTMatch = ISBLANK(CurrentProvPCGT) || CurrentProvPCGT IN SelectedProvPCGT
+			VAR ProvCountyMatch = ISBLANK(CurrentCounty) || CurrentCounty IN SelectedCounty
+			VAR ProvStateMatch = ISBLANK(CurrentState) || CurrentState IN SelectedState
+			VAR ProvRiskMatch = ISBLANK(CurrentRisk) || CurrentRisk IN SelectedRisk
+			
+			-- Final Output
+			RETURN
+			SWITCH(
+			    TRUE(),
+			
+			    // Show Provider
+			    CurrentType = "Provider" &&
+			        ProvAgeMatch &&
+			        ProvGenderMatch &&
+			        ProvEthnicityMatch &&
+			        ProvINONMatch &&
+			        ProvLanguageMatch &&  -- uses new multi-select containsstring logic
+			        ProvSpecialtyMatch &&
+			        ProvSpecialtyGroupMatch &&
+			        ProvSpecialtyTypeMatch &&
+			        ProvNetworkMatch &&
+			        ProvRaceMatch &&
+			        
+			        ProvPCGTMatch &&
+			        ProvCountyMatch &&
+			        ProvStateMatch, 1,
+			        
+			
+			    // Show Member
+			    CurrentType = "Member" &&
+			        GenderMatch &&
+			        AgeMatch &&
+			        RaceMatch &&
+			        EthnicityMatch &&
+			        LOBMatch &&
+			        LanguageMatch &&
+			        BGTMatch &&
+			        MNetworkMatch &&
+			        MarketSegmentMatch &&
+			        MemberCountyMatch &&
+			        MemberStateMatch &&
+			        MemberRiskMatch, 1,
+			
+			    // Else hide
+			    0
+			)
+			```
+		formatString: 0
+		lineageTag: 61e6011a-2121-44f3-9e7d-f5053ef9826a
+
+	measure CountDistinctMemberFilteredResults = ```
+			
+			VAR TypeSelected =
+			    CALCULATETABLE(
+			        VALUES('Mapping Table'[Type])
+			    )
+			
+			VAR MemberSelected =
+			    CONTAINS(TypeSelected, 'Mapping Table'[Type], "Member")
+			
+			RETURN
+			IF (
+			    MemberSelected,
+			    CALCULATE (
+			        DISTINCTCOUNT ( 'Mapping Table'[Member ID] ),
+			        FILTER (
+			            ALL ( 'Mapping Table' ),
+			            'Mapping Table'[Type] = "Member"
+			                &&
+			                'Mapping Table'[Member Race] IN ALLSELECTED('Slicer - Member Race'[Member Race])
+			                &&
+			                'Mapping Table'[Member Language] IN ALLSELECTED('Slicer - Member Language'[Member Language])
+			                &&
+			                'Mapping Table'[Member Ethnicity] IN ALLSELECTED('Slicer - Member Ethnicity'[Member Ethnicity])
+			                &&
+			                'Mapping Table'[Member Gender] IN ALLSELECTED('Slicer - Member Gender'[Member Gender])
+			                &&
+			                'Mapping Table'[Combined County] IN ALLSELECTED('Mapping Table'[Combined County])
+			                &&
+			                'Mapping Table'[Risk Pool] IN ALLSELECTED('Mapping Table'[Risk Pool])
+			                &&
+			                'Mapping Table'[Combined State] IN ALLSELECTED('Mapping Table'[Combined State])
+			                &&
+			                'Mapping Table'[Member Age] IN ALLSELECTED('Slicer - Member Age'[Member Age])
+			                &&
+			                'Mapping Table'[Member Line of Business] IN ALLSELECTED('Slicer - Member Line of Business'[Member Line of Business])
+			                &&
+			                'Mapping Table'[Member Market Segment] IN ALLSELECTED('Slicer - Market Segment'[Member Market Segment])
+			                &&
+			                'Mapping Table'[Member Business Group Type] IN ALLSELECTED('Slicer - Member Business Group Type'[Member Business Group Type])
+			                &&
+			                'Mapping Table'[Member Network] IN ALLSELECTED('Slicer - Member Network'[Member Network])
+			                &&
+			                'Mapping Table'[Combined County] IN ALLSELECTED('Slicer - Combined County'[Combined County])
+			                &&
+			                'Mapping Table'[Combined State] IN ALLSELECTED('Slicer - Combined State'[Combined State])
+			                &&
+			                'Mapping Table'[Risk Pool] IN ALLSELECTED('Slicer - Combined Risk Pool'[Risk Pool])
+			        )
+			        ), 0
+			    )
+			
+			```
+		formatString: #,0
+		lineageTag: df414b9b-677e-41d5-bf84-caa0516cecbb
+
+	measure CountDistinctProviderFilteredResults = ```
+			
+			VAR TypeSelected =
+			    CALCULATETABLE(
+			        VALUES('Mapping Table'[Type])
+			    )
+			
+			VAR ProviderSelected =
+			    CONTAINS(TypeSelected, 'Mapping Table'[Type], "Provider")
+			
+			RETURN
+			IF (
+			    ProviderSelected,
+			    CALCULATE (
+			        DISTINCTCOUNT ( 'Mapping Table'[Provider ID] ),
+			        FILTER (
+			            ALL ( 'Mapping Table' ),
+			            'Mapping Table'[Type] = "Provider"
+			                &&
+			                (
+			                    ISFILTERED('Slicer - Provider Race'[Provider Race]) = FALSE()
+			                    || 'Mapping Table'[Provider Race] IN VALUES('Slicer - Provider Race'[Provider Race])
+			                )
+			                &&
+			                (
+			                    ISFILTERED('Slicer - Provider Language'[Provider Language]) = FALSE()
+			                    || 'Mapping Table'[Provider Language] IN VALUES('Slicer - Provider Language'[Provider Language])
+			                )
+			                &&
+			                (
+			                    ISFILTERED('Slicer - Provider Ethnicity'[Provider Ethnicity]) = FALSE()
+			                    || 'Mapping Table'[Provider Ethnicity] IN VALUES('Slicer - Provider Ethnicity'[Provider Ethnicity])
+			                )
+			                &&
+			                (
+			                    ISFILTERED('Slicer - Provider Gender'[Provider Gender]) = FALSE()
+			                    || 'Mapping Table'[Provider Gender] IN VALUES('Slicer - Provider Gender'[Provider Gender])
+			                )
+			                &&
+			                (
+			                    ISFILTERED('Slicer - Provider Age'[Provider Age]) = FALSE()
+			                    || 'Mapping Table'[Provider Age] IN VALUES('Slicer - Provider Age'[Provider Age])
+			                )
+			                &&
+			                (
+			                    ISFILTERED('Slicer - Provider Network'[Provider Network]) = FALSE()
+			                    || 'Mapping Table'[Provider Network] IN VALUES('Slicer - Provider Network'[Provider Network])
+			                )
+			                &&
+			                (
+			                    ISFILTERED('Slicer - Provider In/Out of Network'[Provider In/Out Network]) = FALSE()
+			                    || 'Mapping Table'[Provider In/Out Network] IN VALUES('Slicer - Provider In/Out of Network'[Provider In/Out Network])
+			                )
+			                &&
+			                (
+			                    ISFILTERED('Slicer - Provider Specialty Name'[Provider Specialty Name]) = FALSE()
+			                    || 'Mapping Table'[Provider Specialty Name] IN VALUES('Slicer - Provider Specialty Name'[Provider Specialty Name])
+			                )
+			                &&
+			                (
+			                    ISFILTERED('Slicer - Provider Specialty Type'[Provider Specialty Type]) = FALSE()
+			                    || 'Mapping Table'[Provider Specialty Type] IN VALUES('Slicer - Provider Specialty Type'[Provider Specialty Type])
+			                )
+			                &&
+			                (
+			                    ISFILTERED('Slicer - Provider Specialty Group Type'[Provider Specialty Grouping]) = FALSE()
+			                    || 'Mapping Table'[Provider Specialty Grouping] IN VALUES('Slicer - Provider Specialty Group Type'[Provider Specialty Grouping])
+			                )
+			                &&
+			                (
+			                    ISFILTERED('Slicer - Provider Contract Group'[Provider Contract Group]) = FALSE()
+			                    || 'Mapping Table'[Provider Contract Group] IN VALUES('Slicer - Provider Contract Group'[Provider Contract Group])
+			                )
+			                &&
+			                (
+			                    ISFILTERED('Slicer - Provider Contract Group Type'[Provider Contract Group Type]) = FALSE()
+			                    || 'Mapping Table'[Provider Contract Group Type] IN VALUES('Slicer - Provider Contract Group Type'[Provider Contract Group Type])
+			                )
+			                &&
+			                (
+			                    ISFILTERED('Slicer - Combined County'[Combined County]) = FALSE()
+			                    || 'Mapping Table'[Combined County] IN VALUES('Slicer - Combined County'[Combined County])
+			                )
+			                 &&
+			                (
+			                    ISFILTERED('Slicer - Combined State'[Combined State]) = FALSE()
+			                    || 'Mapping Table'[Combined State] IN VALUES('Slicer - Combined State'[Combined State])
+			                )
+			                 &&
+			                (
+			                    ISFILTERED('Slicer - Combined Risk Pool'[Risk Pool]) = FALSE()
+			                    || 'Mapping Table'[Risk Pool] IN VALUES('Slicer - Combined Risk Pool'[Risk Pool])
+			                )
+			                
+			        )
+			    ),
+			    0
+			)
+			```
+		formatString: #,0
+		lineageTag: 83232791-6200-415d-aca4-f3c1d1660e04
+
+	measure 'Bubble Count' =
+			
+			VAR CurrentType = MAX('Mapping Table'[Type])
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    CurrentType = "Member",
+			        DISTINCTCOUNT('Mapping Table'[Member ID]),
+			    CurrentType = "Provider",
+			        DISTINCTCOUNT('Mapping Table'[Provider ID]),
+			    BLANK()
+			)
+		formatString: 0
+		lineageTag: 6331ec3e-f920-4048-938a-650ebf8d6b2a
+
+	measure 'Hide Member Table' = ```
+			
+			IF(
+			    SELECTEDVALUE('Mapping Table'[Type]) = "Member",
+			    
+			    "#FFFFFF00", // Transparent (or page background color)
+			    "#E6E6E6"  // or normal header color
+			)
+			
+			```
+		lineageTag: 76f82add-3a03-4442-93f2-e7f4087dffbf
+
+	measure 'Hide Provider Table' = ```
+			
+			IF(
+			    SELECTEDVALUE('Mapping Table'[Type]) = "Provider",
+			    
+			    "#FFFFFF00", // Transparent (or page background color)
+			    "#E6E6E6"  // or normal header color
+			)
+			
+			```
+		lineageTag: f70a4321-22d4-4679-998e-7575bc1547fa
+
+	measure Selectedprovlanguage =
+			
+			VAR SelectedProvLanguage = VALUES('Slicer - Provider Language'[Provider Language])
+			return CONCATENATEX('Slicer - Provider Language',SELECTEDVALUE('Slicer - Provider Language'[Provider Language]))
+		lineageTag: a25c9a4a-5906-46c9-b4b1-6d6594c76311
+
+	measure selectedmappinglang = selectedvalue('Mapping Table'[Provider Language])
+		lineageTag: 9ee0922b-50a5-4268-87bb-2686f6fbd4e2
+
+	measure SelectedmapProvAge = SELECTEDVALUE('Mapping Table'[Provider Age])
+		lineageTag: 96b89848-1276-4e21-8593-f40bba674498
+
+	measure Selectedprovage = CONCATENATEX('Slicer - Provider Language',SELECTEDVALUE('Slicer - Provider Age'[Provider Age]))
+		lineageTag: 86d872ef-16f1-4a5a-aa14-7189b3adeee7
+
+	measure 'Member Count' = DISTINCTCOUNT('Mapping Table'[Member ID])
+		formatString: #,0
+		lineageTag: 46def96e-885d-4457-810d-20f8c7f17bb1
+
+	measure 'Provider Count 2' = DISTINCTCOUNT('Mapping Table'[Provider ID])
+		formatString: #,0
+		lineageTag: db1fd9ee-48d7-4dca-ab85-900fc518d3aa
+
+	measure 'Total Members in County' =
+			
+			VAR HoveredCounty = MAX('Mapping Table'[Combined County])
+			RETURN
+			CALCULATE(
+			    DISTINCTCOUNT('Mapping Table'[Combined ID]),    -- or COUNTROWS depending on your data
+			    REMOVEFILTERS('Mapping Table'),                -- removes the row-level context
+			    'Mapping Table'[Combined County] = HoveredCounty,
+			    'Mapping Table'[Type] = "Member"
+			)
+		formatString: #,0
+		lineageTag: 05d48ceb-7980-4538-a613-ecaae6895be5
+
+	measure 'Member Count by County' = ```
+			
+			CALCULATE(
+			    DISTINCTCOUNT('Mapping Table'[Member ID]),
+			    ALLEXCEPT('Mapping Table', 'Mapping Table'[Combined County])
+			)
+			
+			```
+		formatString: #,0
+		lineageTag: 6a8a22a0-c196-4af1-8b8a-f4861250bdfc
+
+	measure 'Total Providers in County' =
+			
+			VAR HoveredCounty = MAX('Mapping Table'[Combined County])
+			RETURN
+			CALCULATE(
+			    DISTINCTCOUNT('Mapping Table'[Combined ID]),
+			    'Mapping Table'[Type] = "Provider",
+			    'Mapping Table'[Combined County] = HoveredCounty,
+			    KEEPFILTERS('Mapping Table')  -- keeps slicer filters
+			)
+		formatString: 0
+		lineageTag: 81147a91-5880-49e0-89aa-2bce4d483ace
+
+	measure 'Member Provider %' = [Provider Count 2] / [Member Count]
+		lineageTag: 9af2ee48-0c8a-42f5-84f4-fb6ff8518ec1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure ShowRowDebug =
+			
+			VAR CurrentType = MAX('Mapping Table'[Type])
+			
+			-- Provider Slicer selections
+			VAR SelectedProvAge = VALUES('Slicer - Provider Age'[Provider Age])
+			VAR SelectedProvGender = VALUES('Slicer - Provider Gender'[Provider Gender])
+			VAR SelectedProvEthnicity = VALUES('Slicer - Provider Ethnicity'[Provider Ethnicity])
+			VAR SelectedProvINON = VALUES('Slicer - Provider In/Out of Network'[Provider In/Out Network])
+			VAR SelectedProvLanguage = VALUES('Slicer - Provider Language'[Provider Language])
+			VAR SelectedProvSpecialty = VALUES('Slicer - Provider Specialty Name'[Provider Specialty Name])
+			VAR SelectedProvSpecialtyGroup = VALUES('Slicer - Provider Specialty Group Type'[Provider Specialty Grouping])
+			VAR SelectedProvSpecialtyType = VALUES('Slicer - Provider Specialty Type'[Provider Specialty Type])
+			VAR SelectedProvNetwork = VALUES('Slicer - Provider Network'[Provider Network])
+			VAR SelectedProvRace = VALUES('Slicer - Provider Race'[Provider Race])
+			VAR SelectedProvPCG = VALUES('Slicer - Provider Contract Group'[Provider Contract Group])
+			VAR SelectedProvPCGT = VALUES('Slicer - Provider Contract Group Type'[Provider Contract Group Type])
+			
+			-- Current row values
+			VAR CurrentProvAge = SELECTEDVALUE('Mapping Table'[Provider Age])
+			VAR CurrentProvGender = SELECTEDVALUE('Mapping Table'[Provider Gender])
+			VAR CurrentProvEthnicity = SELECTEDVALUE('Mapping Table'[Provider Ethnicity])
+			VAR CurrentProvINON = SELECTEDVALUE('Mapping Table'[Provider In/Out Network])
+			VAR CurrentProvLanguage = SELECTEDVALUE('Mapping Table'[Provider Language])
+			VAR CurrentProvSpecialty = SELECTEDVALUE('Mapping Table'[Provider Specialty Name])
+			VAR CurrentProvSpecialtyGroup = SELECTEDVALUE('Mapping Table'[Provider Specialty Grouping])
+			VAR CurrentProvSpecialtyType = SELECTEDVALUE('Mapping Table'[Provider Specialty Type])
+			VAR CurrentProvNetwork = SELECTEDVALUE('Mapping Table'[Provider Network])
+			VAR CurrentProvRace = SELECTEDVALUE('Mapping Table'[Provider Race])
+			VAR CurrentProvPCG = SELECTEDVALUE('Mapping Table'[Provider Contract Group])
+			VAR CurrentProvPCGT = SELECTEDVALUE('Mapping Table'[Provider Contract Group Type])
+			VAR CurrentCounty = SELECTEDVALUE('Mapping Table'[Combined County])
+			VAR CurrentState = SELECTEDVALUE('Mapping Table'[Combined State])
+			VAR CurrentRisk = SELECTEDVALUE('Mapping Table'[Risk Pool])
+			
+			-- Match checks (simplified for debug)
+			VAR ProvAgeMatch = ISBLANK(CurrentProvAge) || CurrentProvAge IN SelectedProvAge
+			VAR ProvGenderMatch = ISBLANK(CurrentProvGender) || CurrentProvGender IN SelectedProvGender
+			VAR ProvEthnicityMatch = ISBLANK(CurrentProvEthnicity) || CurrentProvEthnicity IN SelectedProvEthnicity
+			VAR ProvINONMatch = ISBLANK(CurrentProvINON) || CurrentProvINON IN SelectedProvINON
+			
+			-- Use your existing language match logic here:
+			VAR HasLanguageFilter = COUNTROWS(SelectedProvLanguage) > 0
+			VAR ProvLanguageMatch =
+			    IF(
+			        NOT HasLanguageFilter,
+			        TRUE(),
+			        NOT ISBLANK(CurrentProvLanguage) &&
+			        COUNTROWS(
+			            FILTER(
+			                SelectedProvLanguage,
+			                CONTAINSSTRING(
+			                    LOWER(TRIM(CurrentProvLanguage)),
+			                    LOWER(TRIM([Provider Language]))
+			                )
+			            )
+			        ) > 0
+			    )
+			
+			VAR ProvSpecialtyMatch = ISBLANK(CurrentProvSpecialty) || CurrentProvSpecialty IN SelectedProvSpecialty
+			VAR ProvSpecialtyGroupMatch = ISBLANK(CurrentProvSpecialtyGroup) || CurrentProvSpecialtyGroup IN SelectedProvSpecialtyGroup
+			VAR ProvSpecialtyTypeMatch = ISBLANK(CurrentProvSpecialtyType) || CurrentProvSpecialtyType IN SelectedProvSpecialtyType
+			VAR ProvNetworkMatch = ISBLANK(CurrentProvNetwork) || CurrentProvNetwork IN SelectedProvNetwork
+			VAR ProvRaceMatch = ISBLANK(CurrentProvRace) || CurrentProvRace IN SelectedProvRace
+			VAR ProvPCGMatch = ISBLANK(CurrentProvPCG) || CurrentProvPCG IN SelectedProvPCG
+			VAR ProvPCGTMatch = ISBLANK(CurrentProvPCGT) || CurrentProvPCGT IN SelectedProvPCGT
+			VAR ProvCountyMatch = ISBLANK(CurrentCounty) || CurrentCounty IN VALUES('Slicer - Combined County'[Combined County])
+			VAR ProvStateMatch = ISBLANK(CurrentState) || CurrentState IN VALUES('Slicer - Combined State'[Combined State])
+			VAR ProvRiskMatch = ISBLANK(CurrentRisk) || CurrentRisk IN VALUES('Slicer - Combined Risk Pool'[Risk Pool])
+			
+			-- Collect which ones fail
+			VAR Fails =
+			    CONCATENATEX(
+			        {
+			            IF(NOT ProvAgeMatch, "ProvAgeMatch"),
+			            IF(NOT ProvGenderMatch, "ProvGenderMatch"),
+			            IF(NOT ProvEthnicityMatch, "ProvEthnicityMatch"),
+			            IF(NOT ProvINONMatch, "ProvINONMatch"),
+			            IF(NOT ProvLanguageMatch, "ProvLanguageMatch"),
+			            IF(NOT ProvSpecialtyMatch, "ProvSpecialtyMatch"),
+			            IF(NOT ProvSpecialtyGroupMatch, "ProvSpecialtyGroupMatch"),
+			            IF(NOT ProvSpecialtyTypeMatch, "ProvSpecialtyTypeMatch"),
+			            IF(NOT ProvNetworkMatch, "ProvNetworkMatch"),
+			            IF(NOT ProvRaceMatch, "ProvRaceMatch"),
+			            IF(NOT ProvPCGMatch, "ProvPCGMatch"),
+			            IF(NOT ProvPCGTMatch, "ProvPCGTMatch"),
+			            IF(NOT ProvCountyMatch, "ProvCountyMatch"),
+			            IF(NOT ProvStateMatch, "ProvStateMatch"),
+			            IF(NOT ProvRiskMatch, "ProvRiskMatch")
+			        },
+			        [Value],
+			        ", "
+			    )
+			
+			RETURN
+			IF(
+			    CurrentType = "Provider",
+			    IF(Fails = "", "ALL MATCH", Fails),
+			    BLANK()
+			)
+		lineageTag: 6359ebdd-227f-45b2-b322-8cea8e3fecbd
+
+	measure ActiveSlicers =
+			
+			VAR GenderActive =
+			    IF( ISFILTERED( 'Mapping Table'[Provider Gender] ), 1, 0 )
+			
+			VAR AgeActive =
+			    IF( ISFILTERED( 'Mapping Table'[Provider Age]), 1, 0 )
+			
+			VAR RaceActive =
+			    IF( ISFILTERED('Mapping Table'[Provider Race] ), 1, 0 )
+			
+			VAR EthnicityActive =
+			    IF( ISFILTERED('Mapping Table'[Provider Ethnicity] ), 1, 0 )
+			
+			VAR LanguageActive =
+			    IF( ISFILTERED('Mapping Table'[Provider Language] ), 1, 0 )
+			
+			VAR StateActive =
+			IF( ISFILTERED('Mapping Table'[Combined State] ), 1, 0 )
+			
+			VAR PrimaryCountyActive =
+			    IF( ISFILTERED('Mapping Table'[Primary POS County] ), 1, 0 )
+			
+			VAR CountyActive =
+			    IF( ISFILTERED('Mapping Table'[Combined County] ), 1, 0 )
+			
+			VAR PCGActive =
+			IF( ISFILTERED('Mapping Table'[Provider Contract Group] ), 1, 0 )
+			
+			VAR PCGTActive =
+			    IF( ISFILTERED('Mapping Table'[Provider Contract Group Type] ), 1, 0 )
+			
+			VAR NetworkActive =
+			    IF( ISFILTERED('Mapping Table'[Provider Network] ), 1, 0 )
+			
+			VAR SpecialtyTActive =
+			    IF( ISFILTERED('Mapping Table'[Provider Specialty Type] ), 1, 0 )
+			
+			VAR SpecialtyGActive =
+			    IF( ISFILTERED('Mapping Table'[Provider Specialty Grouping] ), 1, 0 )
+			
+			VAR SpecialtNNActive =
+			    IF( ISFILTERED('Mapping Table'[Provider Specialty Name] ), 1, 0 )
+			
+			VAR AcceptingPActive =
+			    IF( ISFILTERED('Mapping Table'[Provider Accepting Patients Flag (groups)] ), 1, 0 )
+			
+			VAR InOutActive =
+			    IF( ISFILTERED('Mapping Table'[Provider In/Out Network] ), 1, 0 )
+			
+			VAR primaryPOSActive =
+			    IF( ISFILTERED('Mapping Table'[Provider Primary POS (groups)] ), 1, 0 )
+			
+			VAR PCPActive =
+			    IF( ISFILTERED('Mapping Table'[Provider Pickable PCP] ), 1, 0 )
+			
+			VAR AttributedProviderSActive =
+			    IF( ISFILTERED('Mapping Table'[Attributed Provider Sponsor] ), 1, 0 )
+			
+			VAR LicenseActive =
+			    IF( ISFILTERED('Mapping Table'[Provider License] ), 1, 0 )
+			
+			RETURN
+			GenderActive
+			+ AgeActive
+			+ RaceActive
+			+ EthnicityActive
+			+ LanguageActive
+			+ StateActive
+			+ PrimaryCountyActive
+			+ CountyActive
+			+ PCGActive
+			+ PCGTActive
+			+ NetworkActive
+			+ SpecialtNNActive
+			+ SpecialtyGActive
+			+ SpecialtyTActive
+			+ AcceptingPActive
+			+ InOutActive
+			+ primaryPOSActive
+			+ PCPActive
+			+ AttributedProviderSActive
+			+ LicenseActive
+		formatString: 0
+		lineageTag: fa142497-55a2-4281-b407-a33351045794
+
+	column 'Risk Pool'
+		dataType: string
+		lineageTag: 44f02d05-55a4-4d6d-a2b4-3db5e51ea88e
+		summarizeBy: none
+		sourceColumn: Risk Pool
+
+		annotation SummarizationSetBy = Automatic
+
+	column Latitude
+		dataType: string
+		lineageTag: 041b73cd-73db-4e52-8421-0c518cb64f55
+		dataCategory: Latitude
+		summarizeBy: none
+		sourceColumn: Latitude
+
+		annotation SummarizationSetBy = Automatic
+
+	column Longitude
+		dataType: string
+		lineageTag: 086f6063-a03b-45e4-b7cc-c087c8445117
+		dataCategory: Longitude
+		summarizeBy: none
+		sourceColumn: Longitude
+
+		annotation SummarizationSetBy = Automatic
+
+	column Type
+		dataType: string
+		lineageTag: 58ad24bc-e20d-4036-97ef-05bfc76f10b8
+		summarizeBy: none
+		sourceColumn: Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Member ID'
+		dataType: string
+		lineageTag: b8028b7f-e90d-4f96-bce0-854a3d75640c
+		summarizeBy: none
+		sourceColumn: Member ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Provider ID'
+		dataType: string
+		lineageTag: d550bf4b-8673-4b58-abda-204d8bbc5d2c
+		summarizeBy: none
+		sourceColumn: Provider ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Member Race'
+		dataType: string
+		lineageTag: 93fd5a8c-79c3-4243-ae98-34aff49a391d
+		summarizeBy: none
+		sourceColumn: Member Race
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Combined ID'
+		dataType: string
+		lineageTag: 33535661-81ef-4340-965f-dff44dea0acd
+		summarizeBy: none
+		sourceColumn: Combined ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Member Ethnicity'
+		dataType: string
+		lineageTag: 512b5285-2add-4a48-ab16-6be4d2e4161e
+		summarizeBy: none
+		sourceColumn: Member Ethnicity
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Provider Ethnicity'
+		dataType: string
+		lineageTag: cd6f5eca-ea2e-45f3-aa3d-af763dc822d9
+		summarizeBy: none
+		sourceColumn: Provider Ethnicity
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Provider In/Out Network'
+		dataType: string
+		lineageTag: 4697d39f-008b-40a7-8fe1-61a39e23a6f0
+		summarizeBy: none
+		sourceColumn: Provider In/Out Network
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Provider Gender'
+		dataType: string
+		lineageTag: 56fa881d-e25f-4e44-8c7b-3ae1a11a8ce1
+		summarizeBy: none
+		sourceColumn: Provider Gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Member Gender'
+		dataType: string
+		lineageTag: 92f8d46a-7b44-40a7-8b8b-b0b6e523a767
+		summarizeBy: none
+		sourceColumn: Member Gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Provider Age'
+		dataType: string
+		lineageTag: a7be139a-557c-4e3d-be9f-4ce82904f71b
+		summarizeBy: none
+		sourceColumn: Provider Age
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Combined County'
+		dataType: string
+		lineageTag: ac7bb8c7-8b90-4ee6-8729-4627c1406cd5
+		summarizeBy: none
+		sourceColumn: Combined County
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'POS Name'
+		dataType: string
+		lineageTag: 8f926ffc-2e12-492a-b97e-d1e3053ada6b
+		summarizeBy: none
+		sourceColumn: POS Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Combined State'
+		dataType: string
+		lineageTag: 1f512af8-0783-4ee7-a489-0da132375559
+		summarizeBy: none
+		sourceColumn: Combined State
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Provider Contract Group'
+		dataType: string
+		lineageTag: 6275202f-ed9d-4c2e-a215-2d398c76a404
+		summarizeBy: none
+		sourceColumn: Provider Contract Group
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Member Age'
+		dataType: string
+		lineageTag: daf86dcb-01c0-42ae-9805-fbc7a6c01c71
+		summarizeBy: none
+		sourceColumn: Member Age
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Provider Contract Group Type'
+		dataType: string
+		lineageTag: f804ca81-d586-4ffd-bb29-ec1e38670082
+		summarizeBy: none
+		sourceColumn: Provider Contract Group Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Provider Specialty Name'
+		dataType: string
+		lineageTag: 6c1f07d2-ef8e-46c1-96b1-cbae6f06bdd4
+		summarizeBy: none
+		sourceColumn: Provider Specialty Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Provider Specialty Type'
+		dataType: string
+		lineageTag: 8a491368-d250-4a38-82fd-d51805c39202
+		summarizeBy: none
+		sourceColumn: Provider Specialty Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Provider Specialty Grouping'
+		dataType: string
+		lineageTag: 8967b943-de97-47e1-8303-37a3d36bdb7f
+		summarizeBy: none
+		sourceColumn: Provider Specialty Grouping
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Member Line of Business'
+		dataType: string
+		lineageTag: 70868965-bb20-48e7-a121-eba4296e1f71
+		summarizeBy: none
+		sourceColumn: Member Line of Business
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Member Market Segment'
+		dataType: string
+		lineageTag: 3f364459-a8aa-4f5f-8351-5210ebf727e7
+		summarizeBy: none
+		sourceColumn: Member Market Segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Member Business Group Type'
+		dataType: string
+		lineageTag: 5d4c4222-6707-4e71-8536-71244cbd3cfb
+		summarizeBy: none
+		sourceColumn: Member Business Group Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Member Language'
+		dataType: string
+		lineageTag: 1ff26c4d-fdd2-4c1c-ad49-537d9c620a1d
+		summarizeBy: none
+		sourceColumn: Member Language
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Provider Language'
+		dataType: string
+		lineageTag: 6f394994-1a28-478e-ab13-04a36522f9ea
+		summarizeBy: none
+		sourceColumn: Provider Language
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Provider Network'
+		dataType: string
+		lineageTag: b6cff836-9174-48b0-9a82-4f6e0771cccf
+		summarizeBy: none
+		sourceColumn: Provider Network
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Member Network'
+		dataType: string
+		lineageTag: 821ea909-3353-4950-9b4d-36ca8cd5c8ad
+		summarizeBy: none
+		sourceColumn: Member Network
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Provider License'
+		dataType: string
+		lineageTag: 60095674-e1a2-41dd-bf81-52ccda829b86
+		summarizeBy: none
+		sourceColumn: Provider License
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Provider Race'
+		dataType: string
+		lineageTag: 6026b484-a753-4c00-8d11-afdccaf4e6cb
+		summarizeBy: none
+		sourceColumn: Provider Race
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'County State' = 'Mapping Table'[Combined County] & ", " &  'Mapping Table'[Combined State]
+		lineageTag: 937261f6-ec32-49d6-a1e6-614e6501dded
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Provider Pickable PCP'
+		dataType: string
+		lineageTag: 8417993d-cea1-4de0-8463-15665b7e8ca1
+		summarizeBy: none
+		sourceColumn: Provider Pickable PCP
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Provider Accepting Patients Flag'
+		dataType: string
+		lineageTag: c432e33f-9594-4a19-8413-3350e33209dc
+		summarizeBy: none
+		sourceColumn: Provider Accepting Patients Flag
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation __PBI_SemanticLinks = [{"LinkTarget":{"TableName":"Mapping Table","TableItemName":"Provider Accepting Patients Flag (groups)","ObjectType":4},"LinkType":"UsedInGroup"}]
+
+	column 'Provider Primary POS'
+		dataType: string
+		lineageTag: d8ec73b1-e4ae-487f-96b6-d46882f13a7e
+		summarizeBy: none
+		sourceColumn: Provider Primary POS
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation __PBI_SemanticLinks = [{"LinkTarget":{"TableName":"Mapping Table","TableItemName":"Provider Primary POS (groups)","ObjectType":4},"LinkType":"UsedInGroup"}]
+
+	column 'Primary POS County' = IF('Mapping Table'[Provider Primary POS] = "Y", 'Mapping Table'[Combined County], BLANK())
+		lineageTag: f320094d-cb44-4320-9488-fc548d5ae43d
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Full Address'
+		dataType: string
+		lineageTag: 5e9fce55-3b81-49a2-88c1-6c783f374011
+		summarizeBy: none
+		sourceColumn: Full Address
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Provider Primary POS (groups)' =
+			SWITCH(
+				TRUE,
+				ISBLANK('Mapping Table'[Provider Primary POS]),
+				"(Blank)",
+				'Mapping Table'[Provider Primary POS] IN {"N"},
+				"No",
+				'Mapping Table'[Provider Primary POS] IN {"Y"},
+				"Yes",
+				'Mapping Table'[Provider Primary POS]
+			)
+		lineageTag: 3836ba3c-5c4a-44dc-bbde-cf41f8b4a734
+		summarizeBy: none
+
+		extendedProperty GroupingMetadata =
+				{
+				  "version": 0,
+				  "groupedColumns": [
+				    {
+				      "Column": {
+				        "Expression": {
+				          "SourceRef": {
+				            "Entity": "Mapping Table"
+				          }
+				        },
+				        "Property": "Provider Primary POS"
+				      }
+				    }
+				  ]
+				}
+
+		annotation GroupingDesignState = {"Version":0,"Sources":[{"Name":"m","Entity":"Mapping Table"}],"GroupedColumns":[{"Column":{"Expression":{"SourceRef":{"Source":"m"}},"Property":"Provider Primary POS"}}],"GroupItems":[{"DisplayName":"(Blank)","BlankDefaultPlaceholder":true},{"DisplayName":"No","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"m"}},"Property":"Provider Primary POS"}}],"Values":[[{"Literal":{"Value":"'N'"}}]]}}},{"DisplayName":"Yes","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"m"}},"Property":"Provider Primary POS"}}],"Values":[[{"Literal":{"Value":"'Y'"}}]]}}}]}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Provider Accepting Patients Flag (groups)' =
+			SWITCH(
+				TRUE,
+				ISBLANK('Mapping Table'[Provider Accepting Patients Flag]),
+				"(Blank)",
+				'Mapping Table'[Provider Accepting Patients Flag] IN {"N"},
+				"No",
+				'Mapping Table'[Provider Accepting Patients Flag] IN {"Unknown"},
+				"Unknown",
+				'Mapping Table'[Provider Accepting Patients Flag] IN {"Y"},
+				"Yes",
+				'Mapping Table'[Provider Accepting Patients Flag]
+			)
+		lineageTag: eee47a4c-af90-4c2e-9f67-56655a38a79f
+		summarizeBy: none
+
+		extendedProperty GroupingMetadata =
+				{
+				  "version": 0,
+				  "groupedColumns": [
+				    {
+				      "Column": {
+				        "Expression": {
+				          "SourceRef": {
+				            "Entity": "Mapping Table"
+				          }
+				        },
+				        "Property": "Provider Accepting Patients Flag"
+				      }
+				    }
+				  ]
+				}
+
+		annotation GroupingDesignState = {"Version":0,"Sources":[{"Name":"m","Entity":"Mapping Table"}],"GroupedColumns":[{"Column":{"Expression":{"SourceRef":{"Source":"m"}},"Property":"Provider Accepting Patients Flag"}}],"GroupItems":[{"DisplayName":"(Blank)","BlankDefaultPlaceholder":true},{"DisplayName":"No","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"m"}},"Property":"Provider Accepting Patients Flag"}}],"Values":[[{"Literal":{"Value":"'N'"}}]]}}},{"DisplayName":"Unknown","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"m"}},"Property":"Provider Accepting Patients Flag"}}],"Values":[[{"Literal":{"Value":"'Unknown'"}}]]}}},{"DisplayName":"Yes","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"m"}},"Property":"Provider Accepting Patients Flag"}}],"Values":[[{"Literal":{"Value":"'Y'"}}]]}}}]}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Attributed Provider Sponsor' = SWITCH('Mapping Table'[Provider Contract Group],"AURORA HEALTH CARE","AAH-WI","GHS","GHS","PRO HEALTH","PROHEALTH","SAHS","UW HEALTH IL","UWH","UWH","MERITER HOSPITAL INC","MERITER HOSPITAL INC","GHS AFFILIATES","GHS AFFILIATES","UNITYPOINT HEALTH","UNITYPOINT HEALTH","OTHER")
+		lineageTag: e407e433-31be-4386-bc95-7f6807beed52
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Mapping Table' = m
+		mode: import
+		source = ```
+				let
+				Source = Value.NativeQuery(Snowflake.Databases(#"Snowflake Server",#"Snowflake Warehouse",[Role=#"Snowflake Role"]){[Name=#"Snowflake Database - PN"]}[Data], "
+				WITH MEM AS (
+					SELECT DISTINCT
+					mm.patient_id,
+					DATEDIFF(year,DEMOG.PATIENT_BIRTH_DT , GETDATE()) -
+					        CASE WHEN (
+					                MONTH(DEMOG.PATIENT_BIRTH_DT ) > MONTH(GETDATE()) OR
+					               MONTH(DEMOG.PATIENT_BIRTH_DT ) = MONTH(GETDATE()) AND
+					                DAY(DEMOG.PATIENT_BIRTH_DT ) > DAY(GETDATE())
+					                ) THEN 1
+					            ELSE 0
+					        END as member_age,
+					PAT.GENDER_NM as member_gender,
+					PAT.LANGUAGE_NM as member_language,
+					CASE WHEN 
+						(CASE WHEN pat.race_nm IS NOT NULL THEN 1 ELSE 0 END + 
+						CASE WHEN race2.race_nm IS NOT NULL THEN 1 ELSE 0 END +
+						CASE WHEN race3.race_nm IS NOT NULL THEN 1 ELSE 0 END +
+						CASE WHEN race4.race_nm IS NOT NULL THEN 1 ELSE 0 END +
+						CASE WHEN race5.race_nm IS NOT NULL THEN 1 ELSE 0 END) >= 2 THEN 'Two or more'
+						ELSE coalesce(pat.race_nm, race2.race_nm, race3.race_nm, race4.race_nm, race5.race_nm)
+						END AS member_race,
+					PAT.ETHNIC_GRP_NM as member_Ethnic_Group,
+					NET.NETWORK_NM as Network_Name,
+					PADDR2.COUNTY_NM as County_Name,
+					PADDR2.STATE_ABBR as State_Abbr,
+					case WHEN PLN.LOB_NM = 'MEDICARE (SELECT)' THEN 'Medicare Select'
+						   WHEN PLN.LOB_NM = 'BADGERCARE (ALL OTHER)' THEN 'Badgercare'
+						   when ( PLN.LOB_CD ) In ('9000025') Then 'UWA - Self Funded' 
+					       when ( nvl(PAY.REPORT_GRP_6_CD,'*') ) In ('2') Then 'Self Funded'
+					       when ( PLN.LOB_CD ) In('9000000', '9000001') Then 'Medicaid' 
+					       when ( PLN.LOB_CD ) In('9000037') Then 'Medicare Advantage'
+					       when ( PLN.LOB_CD ) In('9000002', '9000003', '9000036') Then 'Medicare Supplement' 
+					       when ( PLN.LOB_CD ) In('9000007','9000030') Then 'State' 
+					       when ( PLN.LOB_CD ) In('9000008','9000031') Then 'Local'
+					       when ( PLN.LOB_CD ) In('9000040') Then 'Federal'
+					       when ( PLN.LOB_CD ) In('9000004', '9000005','9000006') and  PLN.METAL_TIER_CD IS NULL and ( case when GF_GATTR.COVERAGE_ATTR_CD Is Null then 'N'
+					       else 'Y' end ) = 'Y' Then 'Individual Non-PPACA GF'
+					       when ( PLN.LOB_CD ) In('9000004', '9000005','9000006') and ( PLN.METAL_TIER_CD ) is null and ( case when GF_GATTR.COVERAGE_ATTR_CD Is Null then 'N'
+					       else 'Y' end ) <> 'Y' Then 'Individual Non-PPACA KYP'
+					       when ( PLN.LOB_CD ) In('9000004', '9000005','9000006') and ( GRP.EXCHANGE_CD ) = '0' Then 'Individual Off Exchange'
+					       when ( PLN.LOB_CD ) In('9000004', '9000005','9000006') and ( GRP.EXCHANGE_CD ) = '1' Then 'Individual On Exchange'
+					       when ( PLN.LOB_GRP_NM ) In('COMMERCIAL') and ( PLN.METAL_TIER_CD ) is not null Then 'Small Group PPACA' 
+					       when ( PLN.LOB_GRP_NM ) In('COMMERCIAL') and ( PLN.GRP_SIZE_NM ) In('SMALL') Then 'Small Group Non-PPACA'
+					       when ( PLN.LOB_GRP_NM ) In('COMMERCIAL') and ( PLN.GRP_SIZE_NM ) In('LARGE') Then 'Large Group' 
+					       WHEN PLN.LOB_NM = 'DUAL SPECIAL NEEDS PLAN (DSNP)' THEN 'Medicare DSNP'
+					       WHEN PLN.LOB_NM = 'MEDICAID SSI' THEN 'Medicaid SSI'
+					       else PLN.LOB_NM end as Member_Business_Group_Type,
+					case WHEN PLN.LOB_NM = 'MEDICARE (SELECT)' THEN 'Medicare Supplement'
+						   WHEN PLN.LOB_NM = 'BADGERCARE (ALL OTHER)' THEN 'Medicaid'
+						   when ( PLN.LOB_CD ) In ('9000025') Then 'Other' 
+					       when ( nvl(PAY.REPORT_GRP_6_CD,'*') ) In ('2') Then 'Other'
+					       when ( PLN.LOB_CD ) In('9000000', '9000001') Then 'Medicaid' 
+					       when ( PLN.LOB_CD ) In('9000037') Then 'Medicare Advantage'
+					       when ( PLN.LOB_CD ) In('9000002', '9000003', '9000036') Then 'Medicare Supplement' 
+					       when ( PLN.LOB_CD ) In('9000007','9000030','9000008','9000031') Then 'ETF' 
+					       when ( PLN.LOB_CD ) In('9000040') Then 'Other'
+					       when ( PLN.LOB_CD ) In('9000004', '9000005','9000006') Then 'Individual'
+					       when ( PLN.LOB_GRP_NM ) In('COMMERCIAL') and ( PLN.METAL_TIER_CD ) is not null Then 'Small Group' 
+					       when ( PLN.LOB_GRP_NM ) In('COMMERCIAL') and ( PLN.GRP_SIZE_NM ) In('SMALL') Then 'Small Group'
+					       when ( PLN.LOB_GRP_NM ) In('COMMERCIAL') and ( PLN.GRP_SIZE_NM ) In('LARGE') Then 'Large Group' 
+					       WHEN PLN.LOB_NM = 'DUAL SPECIAL NEEDS PLAN (DSNP)' THEN 'Medicare Advantage'
+					       WHEN PLN.LOB_NM = 'MEDICAID SSI' THEN 'Medicaid'
+					       else 'Other' end as Member_Line_of_business,
+					case WHEN PLN.LOB_NM = 'MEDICARE (SELECT)' THEN 'Medicare'
+						   WHEN PLN.LOB_NM = 'BADGERCARE (ALL OTHER)' THEN 'Medicaid'
+						   when ( PLN.LOB_CD ) In ('9000025') Then 'Other' 
+					       when ( nvl(PAY.REPORT_GRP_6_CD,'*') ) In ('2') Then 'Other'
+					       when ( PLN.LOB_CD ) In('9000000', '9000001') Then 'Medicaid' 
+					       when ( PLN.LOB_CD ) In('9000002', '9000003', '9000036','9000037') Then 'Medicare' 
+					       when ( PLN.LOB_CD ) In('9000007','9000030','9000008','9000031') Then 'Commercial' 
+					       when ( PLN.LOB_CD ) In('9000040') Then 'Other'
+					       when ( PLN.LOB_CD ) In('9000004', '9000005','9000006') Then 'Commercial'
+					       when ( PLN.LOB_GRP_NM ) In('COMMERCIAL') and ( PLN.METAL_TIER_CD ) is not null Then 'Commercial' 
+					       when ( PLN.LOB_GRP_NM ) In('COMMERCIAL') and ( PLN.GRP_SIZE_NM ) In('SMALL','LARGE') Then 'Commercial'
+					       WHEN PLN.LOB_NM = 'DUAL SPECIAL NEEDS PLAN (DSNP)' THEN 'Medicare'
+					       WHEN PLN.LOB_NM = 'MEDICAID SSI' THEN 'Medicaid'
+					       else 'Other' end as Member_market_segment,
+					RISK.RIDER_NM as risk_pool,
+					latlng.lat as latitude,
+					latlng.lng as longitude
+					
+					FROM PROD.EDWVIEW.DIM_PAYOR PAY
+					RIGHT JOIN PROD.EDWVIEW.DIM_MEDICAL_PLAN PLN
+					       ON PAY.PAYOR_ID = PLN.PAYOR_ID
+					       AND PAY.CURR_ROW_FLG = 'Y'
+					       AND PAY.SRC_SYSTM_IND = 'EPIC'
+					RIGHT JOIN PROD.EDWVIEW.FACT_MEMBER_MONTH_LVL1 MM
+					       ON PLN.SRC_SYSTM_IND = MM.SRC_SYSTM_IND
+					       AND PLN.BENEFIT_PLAN_ID = MM.MEDICAL_PLAN_ID
+					       AND PLN.CURR_ROW_FLG = 'Y'
+					LEFT JOIN PROD.EDWVIEW.DIM_GRP GRP
+					    ON GRP.GRP_ID = MM.GRP_ID
+					    AND GRP.SRC_SYSTM_IND = MM.SRC_SYSTM_IND
+					    AND GRP.CURR_ROW_FLG = 'Y'
+					LEFT JOIN PROD.EDWVIEW.DIM_PATIENT PAT
+					    ON MM.PATIENT_ID = PAT.PATIENT_ID
+					    AND MM.SRC_SYSTM_IND = PAT.SRC_SYSTM_IND
+					    AND PAT.CURR_ROW_FLG = 'Y'
+					    AND PAT.CURR_ROW_FLG = 'Y'
+					LEFT JOIN PROD.EDWVIEW.XREF_PATIENT_ADDR PADDR
+					    ON PADDR.ADDR_TYPE_CD = 1
+					    AND PADDR.MASTER_PATIENT_KEY = PAT.MASTER_PATIENT_KEY
+					    AND PADDR.ADDR_TYPE_CD = '1'
+					    AND PADDR.CURR_ROW_FLG = 'Y'
+					    AND PAT.CURR_ROW_FLG = 'Y'
+					LEFT JOIN PROD.EDWVIEW.DIM_ADDR PADDR2
+					    ON PADDR.ADDR_TYPE_CD = 1
+					    AND PADDR2.ADDR_KEY = PADDR.ADDR_KEY
+					LEFT JOIN PROD.EDWVIEW.DIM_DATE DATE2
+					    ON DATE2.ACTUAL_DT = MM.CALCULATED_INTERVAL_DT
+					LEFT JOIN PROD.EDWVIEW.DIM_RIDER RISK
+					    ON RISK.RIDER_TYPE_CD = '5'
+					    AND RISK.RIDER_KEY = MM.RISK_RIDER_KEY
+					LEFT JOIN ( select gf.master_grp_key,
+					       gf.coverage_attr_cd,
+					       gf.contact_dt as effective_dt, 
+					       gf.expiration_dt
+					       from (select master_grp_key, coverage_attr_cd, contact_dt, expiration_dt 
+					       from PROD.EDWVIEW.DIM_COVERAGE_ATTR ab
+					       inner join PROD.EDWVIEW.FACT_GRP_COVERAGE_ATTR aa
+					       on aa.coverage_attr_key =  ab.coverage_attr_key
+					       where aa.unty_active_flg = 'Y'
+					       and aa.delete_row_flg = 'N'
+					       and aa.src_systm_ind = 'EPIC'
+					       and ab.coverage_attr_cd = '56')gf
+					) GF_GATTR
+					ON MM.MASTER_GRP_KEY = GF_GATTR.MASTER_GRP_KEY
+					AND MM.CALCULATED_INTERVAL_DT between GF_GATTR.EFFECTIVE_DT and GF_GATTR.EXPIRATION_DT
+					LEFT JOIN ( Select a.*
+					       From prod.edwview.fact_grp_network a
+					       Where  a.unty_active_flg = 'Y' and a.delete_row_flg = 'N'
+					       ) GRP_NET
+					       ON MM.GRP_ID = GRP_NET.GRP_ID
+					       AND MM.SRC_SYSTM_IND = GRP_NET.SRC_SYSTM_IND
+					       AND MM.CALCULATED_INTERVAL_DT BETWEEN GRP_NET.GRP_NETWORK_EFFECTIVE_DT AND GRP_NET.GRP_NETWORK_TERMINATION_DT
+					LEFT JOIN PROD.EDWVIEW.DIM_PATIENT_DEMOG DEMOG
+					ON PAT.MASTER_PATIENT_KEY = DEMOG.MASTER_PATIENT_KEY
+					       AND DEMOG.CURR_ROW_FLG = 'Y'
+					       AND PAT.CURR_ROW_FLG='Y'
+					LEFT JOIN PROD.EDWVIEW.DIM_NETWORK NET
+					       ON GRP_NET.MASTER_NETWORK_KEY = NET.MASTER_NETWORK_KEY
+					       AND NET.CURR_ROW_FLG = 'Y'
+					LEFT JOIN (select master_patient_key,
+					       patient_id, 
+					       race_cd, 
+					       race_nm,
+					       prod.edwview.xref_patient_race.delete_row_flg,
+					       prod.edwview.xref_patient_race.src_systm_ind
+					       from prod.edwview.xref_patient_race,
+					       prod.edwview.dim_race
+					       where prod.edwview.xref_patient_race.RACE_KEY = prod.edwview.dim_race.RACE_KEY
+					       and prod.edwview.dim_race.DELETE_ROW_FLG = 'N'
+					       and prod.edwview.dim_race.SRC_SYSTM_IND = 'EPIC'
+					       and prod.edwview.xref_patient_race.line = 2
+					       ) RACE2
+					       ON PAT.CURR_ROW_FLG = 'Y' 
+					       AND PAT.MASTER_PATIENT_KEY = RACE2.MASTER_PATIENT_KEY
+					       and RACE2.DELETE_ROW_FLG = 'N'
+					       and RACE2.SRC_SYSTM_IND = 'EPIC'
+					LEFT JOIN (select master_patient_key,
+					       patient_id, 
+					       race_cd, 
+					       race_nm,
+					       prod.edwview.xref_patient_race.delete_row_flg,
+					       prod.edwview.xref_patient_race.src_systm_ind
+					       from prod.edwview.xref_patient_race,
+					       prod.edwview.dim_race
+					       where prod.edwview.xref_patient_race.RACE_KEY = prod.edwview.dim_race.RACE_KEY
+					       and prod.edwview.dim_race.DELETE_ROW_FLG = 'N'
+					       and prod.edwview.dim_race.SRC_SYSTM_IND = 'EPIC'
+					       and prod.edwview.xref_patient_race.line = 3
+					  ) RACE3
+					       ON PAT.CURR_ROW_FLG = 'Y'
+					       AND PAT.MASTER_PATIENT_KEY = RACE3.MASTER_PATIENT_KEY
+					       and RACE3.DELETE_ROW_FLG = 'N'
+					       and RACE3.SRC_SYSTM_IND = 'EPIC'
+					LEFT JOIN (select master_patient_key,
+					       patient_id, 
+					       race_cd, 
+					       race_nm,
+					       prod.edwview.xref_patient_race.delete_row_flg,
+					       prod.edwview.xref_patient_race.src_systm_ind
+					       from prod.edwview.xref_patient_race,
+					       prod.edwview.dim_race
+					       where prod.edwview.xref_patient_race.RACE_KEY = prod.edwview.dim_race.RACE_KEY
+					       and prod.edwview.dim_race.DELETE_ROW_FLG = 'N'
+					       and prod.edwview.dim_race.SRC_SYSTM_IND = 'EPIC'
+					       and prod.edwview.xref_patient_race.line = 4
+					       ) RACE4
+					       ON PAT.CURR_ROW_FLG = 'Y'
+					       AND PAT.MASTER_PATIENT_KEY = RACE4.MASTER_PATIENT_KEY
+					       and RACE4.DELETE_ROW_FLG = 'N'
+					       and RACE4.SRC_SYSTM_IND = 'EPIC'
+					LEFT JOIN (select master_patient_key,
+					       patient_id, 
+					       race_cd, 
+					       race_nm,
+					       prod.edwview.xref_patient_race.delete_row_flg,
+					       prod.edwview.xref_patient_race.src_systm_ind
+					       from prod.edwview.xref_patient_race,
+					       prod.edwview.dim_race
+					       where prod.edwview.xref_patient_race.RACE_KEY = prod.edwview.dim_race.RACE_KEY
+					       and prod.edwview.dim_race.DELETE_ROW_FLG = 'N'
+					       and prod.edwview.dim_race.SRC_SYSTM_IND = 'EPIC'
+					       and prod.edwview.xref_patient_race.line = 5
+					       ) RACE5
+					       ON PAT.CURR_ROW_FLG = 'Y'
+					       AND PAT.MASTER_PATIENT_KEY = RACE5.MASTER_PATIENT_KEY
+					       and RACE5.DELETE_ROW_FLG = 'N'
+					       and RACE5.SRC_SYSTM_IND = 'EPIC'
+					LEFT JOIN (
+					    select distinct
+					    mbr.pat_id,
+					    lat.address_details_val as lat,
+					    lng.address_details_val as lng
+					
+					    from prod.CLUNITY.COVERAGE_MEMBER_LIST mbr
+					    left join prod.CLUNITY.PAT_ADDL_ADDR_DETAILS lat
+					        on mbr.pat_id = lat.pat_id
+					        and lat.address_details_c = 1
+					        and current_date between lat.stg_eff_start and lat.stg_eff_end
+					    left join prod.CLUNITY.PAT_ADDL_ADDR_DETAILS lng
+					        on mbr.pat_id = lng.pat_id
+					        and lng.address_details_c = 2
+					        and current_date between lng.stg_eff_start and lng.stg_eff_end
+					
+					    where current_date between mbr.mem_eff_from_date and nvl(mbr.mem_eff_to_date,'2999-12-31')
+					    and mbr.mem_covered_yn = 'Y'
+					    ) LATLNG
+					    on mm.patient_id = latlng.pat_id
+					       
+					WHERE PAY.CURR_ROW_FLG = 'Y'
+					AND PAT.CURR_ROW_FLG = 'Y'
+					AND MM.CALCULATED_INTERVAL_NBR = 1
+					AND DATE2.FIRST_MONTH_DT = date_trunc(month,current_date)
+					    
+					GROUP BY ALL
+				),
+				
+				PROVID AS (
+					with prov as (
+					select distinct
+					prov.provider_key,
+					prov.master_provider_key,
+					prov.provider_id,
+					prov.national_provider_id,
+					pnet.network_id,
+					rank() over(partition by prov.provider_id,pnet.network_id,pos.pos_id order by pnet.line_nbr) as rnk,
+					pcd.network_affiliation_status_nm,
+					pos.pos_id,
+					pos.pos_nm,
+					loc.pos_id as loc_id,
+					loc.report_grp_9_cd as loc_vendor_id,
+					ppos.first_pos_flg as primary_pos
+					
+					from prod.edwview.fact_provider_network pnet
+					join prod.edwview.dim_provider_network_cd pcd
+					    on pnet.provider_network_cd_key = pcd.provider_network_cd_key
+					    and pcd.src_systm_ind = 'EPIC'
+					join prod.edwview.dim_network_cur net
+					    on pnet.network_id = net.network_id
+					    and net.src_systm_ind = 'EPIC'
+					join prod.edwview.fact_provider_pos ppos
+					    on pnet.provider_id = ppos.provider_id
+					    and (pnet.pos_id = ppos.pos_id or pnet.pos_id = '-2')
+					    and ppos.src_systm_ind = 'EPIC'
+					    and nvl(ppos.delete_row_flg,'N') <> 'Y'
+					    and current_date between ppos.start_dt and nvl(termination_dt,'2999-12-31')
+					join (select provider_id,pos_id,max(post_tm) as post_tm
+					    from prod.edwview.fact_provider_pos
+					    where src_systm_ind = 'EPIC'
+					    and nvl(delete_row_flg,'N') <> 'Y'
+					    group by provider_id,pos_id
+					    ) ppos2 on ppos.provider_id = ppos2.provider_id
+					    and ppos.pos_id = ppos2.pos_id
+					    and ppos.post_tm = ppos2.post_tm
+					join prod.edwview.dim_pos_cur pos
+					    on ppos.pos_id = pos.pos_id
+					    and pos.src_systm_ind = 'EPIC'
+					    and pos.loc_type_nm = 'PLACE OF SERVICE'
+					left join (select ppos.*,pos.pos_nm,loc.report_grp_10_cd,loc.report_grp_9_cd,loc.report_grp_9_nm
+					    from prod.edwview.fact_provider_pos ppos
+					    join (select provider_id,pos_id,max(post_tm) as post_tm
+					        from prod.edwview.fact_provider_pos
+					        where src_systm_ind = 'EPIC'
+					        and nvl(delete_row_flg,'N') <> 'Y'
+					        group by provider_id,pos_id
+					        order by 1,2,3
+					        ) ppos2 on ppos.provider_id = ppos2.provider_id
+					        and ppos.pos_id = ppos2.pos_id and ppos.post_tm = ppos2.post_tm
+					    join prod.edwview.dim_pos_cur pos
+					    on ppos.pos_id = pos.pos_id
+					    and pos.src_systm_ind = 'EPIC'
+					    and pos.loc_type_nm = 'LOCATION'
+					    join prod.edwview.dim_location_cur loc
+					        on pos.pos_id = loc.loc_id
+					        and loc.src_systm_ind = 'EPIC'
+					    )loc
+					    on pnet.provider_id = loc.provider_id
+					    and pos.pos_id = loc.report_grp_10_cd
+					join prod.edwview.dim_provider_all_cur prov
+					    on pnet.provider_id = prov.provider_id
+					    and prov.src_systm_ind = 'EPIC'
+					    and prov.active_status = 'ACTIVE'  
+					    
+					where pnet.src_systm_ind = 'EPIC'
+					and nvl(pnet.delete_row_flg,'N') <> 'Y'
+					and current_date between pnet.network_effective_dt and pnet.network_end_dt
+					
+					order by prov.provider_id,pos.pos_id
+					
+					)
+				
+				select distinct
+					pp.unique_provider_id,
+					subnet.subnet_nm AS network_nm,
+					prov.pos_nm,
+					nvl(pcg.provider_contract_group,ven.vendor_nm) as loc_pcg,
+					CASE WHEN nvl(pcg.provider_contract_group,ven.vendor_nm) IN ('AURORA HEALTH CARE','GHS','PRO HEALTH','SAHS','UWH','MERITER HOSPITAL INC','GHS AFFILIATES','UNITYPOINT HEALTH') THEN 'SPONSOR'
+						ELSE 'NON-SPONSOR'
+						END AS PCG_TYPE,
+					concat(addr2.addr_line_1, coalesce(addr2.addr_line_2,'')) AS Pos_addr,
+					addr2.state_abbr as pos_state,
+					addr2.city_nm as pos_city,
+					addr2.county_nm as pos_county_nm,
+					coord.lat as latitude,
+					coord.lng as longitude,
+					risk.risk_owner_nm as loc_risk_owner,
+					pp.ethnicity AS provider_ethnicity,
+					pp.in_out_network_flag AS provider_in_out_network,
+					pp.gender AS provider_gender,
+					pp.Age AS provider_age,
+					pp.clinician_title,
+					pp.race AS provider_race,
+					pp.pla_pickable_pcp,
+					pp.accepting_patients_flag,
+					ppi.specialtyname,
+					ppi.specialtytype,
+					ppi.specialtygrouping,
+					ppi.languagename,
+					prov.primary_pos
+					
+					
+					from prov
+					left join prod.edwview.xref_pos_addr_cur addr
+					    on prov.pos_id = addr.pos_id
+					    and addr.src_systm_ind = 'EPIC'
+					left join prod.edwview.dim_addr addr2
+					    on addr.addr_key = addr2.addr_key
+					    and addr2.src_systm_ind = 'EPIC'
+					    and nvl(addr2.delete_row_flg,'N') <> 'Y'
+					left join prod.edwview.xref_provider_specialty spec1
+					    on prov.provider_id = spec1.provider_id
+					    and nvl(spec1.delete_row_flg,'N') <> 'Y'
+					left join prod.edwview.dim_provider_specialty spec2
+					    on spec1.provider_specialty_key = spec2.provider_specialty_key
+					    and nvl(spec2.delete_row_flg,'N') <> 'Y' 
+					left join (select npay.network_id,
+					    net.network_nm,
+					    cast(npay.payors_id as varchar) as subnet_id,
+					    pay.payor_nm as subnet_nm
+					    from prod.clunity.clarity_net_payor npay
+					    left join prod.edwview.dim_payor_cur pay
+					        on npay.payors_id = pay.payor_id
+					        and pay.src_systm_ind = 'EPIC'
+					    left join prod.edwview.dim_network_cur net
+					        on npay.network_id = net.network_id
+					        and net.src_systm_ind = 'EPIC'
+					    where current_date between payor_from_date and nvl(payor_thru_date,'2999-12-31')
+					    and npay.active_flg = 'Y'
+					    UNION
+					    select npay.network_id,
+					    net.network_nm,
+					    cast(npay.network_id as varchar) as subnet_id,
+					    net.network_nm as subnet_nm
+					    from prod.clunity.clarity_net_payor npay
+					    left join prod.edwview.dim_network_cur net
+					        on npay.network_id = net.network_id
+					        and net.src_systm_ind = 'EPIC'
+					    where current_date between payor_from_date and nvl(payor_thru_date,'2999-12-31')
+					    and npay.active_flg = 'Y'
+					    order by 2,4
+					) subnet
+					    on prov.network_id = subnet.network_id
+					left join (select distinct
+					    lat.facility_id as pos_id,
+					    lat.address_details_val as lat,
+					    lng.address_details_val as lng
+					    from prod.clunity.eaf_addl_addr_details lat
+					    join prod.clunity.eaf_addl_addr_details lng
+					    on lat.facility_id = lng.facility_id
+					    and lng.address_details_c = 2
+					    and lng.active_flg = 'Y'
+					    where lat.address_details_c = 1
+					    and lat.active_flg = 'Y'
+					    order by 1
+					    )coord
+					    on prov.pos_id = coord.pos_id
+					left join (select distinct
+					hx.facility_id,
+					hx.related_org_id as risk_owner_id,
+					risk.pos_name as risk_owner_nm
+					
+					from prod.clunity.ext_org_relation_hx hx
+					join prod.clunity.clarity_pos risk
+					    on hx.related_org_id = risk.pos_id
+					    and risk.active_flg = 'Y'
+					    and current_date between hx.operational_start_dt and nvl(hx.operational_end_dt,'2999-12-31')
+					order by 1,2
+					    )risk
+					    on prov.loc_id = risk.facility_id
+					left join prod.edwview.dim_vendor_cur ven
+					    on prov.loc_vendor_id = ven.vendor_id
+					    and ven.src_systm_ind = 'EPIC'
+					left join prod.udd.xref_provider_contract_group pcg
+					    on ven.tax_id = pcg.vendor_tax_id
+					left join analytics.pn_practitioners as pp
+					    on prov.master_provider_key = pp.master_provider_key
+					LEFT JOIN analytics.pn_practitioners_info AS ppi
+						ON pp.unique_provider_id = ppi.UNIQUE_provider_id
+					    
+					where prov.rnk = 1
+					and prov.network_affiliation_status_nm <> 'NOT ELIGIBLE'
+					
+				)
+				
+				
+				
+				SELECT 
+					nvl(risk_pool,'Unknown') AS ""Risk Pool"",
+					latitude AS ""Latitude"",
+					longitude AS ""Longitude"",
+					'Member' AS ""Type"",
+					nvl(patient_id,'Unknown') AS ""Member ID"",
+					NULL AS ""Provider ID"",
+					nvl(member_race,'Unknown') AS ""Member Race"",
+					nvl(patient_id,'Unknown') AS ""Combined ID"",
+					nvl(member_Ethnic_Group,'Unknown') AS ""Member Ethnicity"",
+					NULL AS ""Provider Ethnicity"",
+					NULL AS ""Provider In/Out Network"",
+					NULL AS ""Provider Gender"",
+					nvl(MEMBER_gender,'Unknown') AS ""Member Gender"",
+					NULL AS ""Provider Age"",
+					nvl(County_Name,'Unknown') AS ""Combined County"",
+					NULL AS ""POS Name"",
+					nvl(State_Abbr,'Unknown') AS ""Combined State"",
+					NULL AS ""POS Address"",
+					NULL as ""POS City"",
+					NULL AS ""Provider Contract Group"",
+					CASE WHEN member_age <= 19 THEN '<20'
+						WHEN member_age<=24 THEN '20-24'
+						WHEN member_age<=29 THEN '25-29'
+						WHEN member_age<=34 THEN '30-34'
+						WHEN member_age<=39 THEN '35-39' 
+						WHEN member_age<=44 THEN '40-44'
+						WHEN member_age<=49 THEN '45-49'
+						WHEN member_age<=54 THEN '50-54'
+						WHEN member_age<=59 THEN '55-59'
+						WHEN member_age<=64 THEN '60-64'
+						ELSE '65+'
+						END AS ""Member Age"",
+					NULL AS ""Provider Contract Group Type"",
+				    NULL AS ""Provider Specialty Name"",
+				    NULL AS ""Provider Specialty Type"",
+				    NULL AS ""Provider Speialty Grouping"",
+				    nvl(member_line_of_business,'Unknown') AS ""Member Line of Business"",
+				    nvl(Member_market_segment,'Unknown') AS ""Member Market Segment"",
+				    nvl(Member_Business_Group_Type,'Unknown') AS ""Member Business Group Type"",
+				    nvl(MEMBER_language,'Unknown') AS ""Member Language"",
+				    NULL AS ""Provider Language"",
+				    NULL AS ""Provider Network"",
+				    nvl(Network_Name,'Unknown') AS ""Member Network"",
+				    NULL AS ""Provider License"",
+				    NULL AS ""Provider Race"",
+					NULL AS ""Provider Pickable PCP"",
+					NULL AS ""Provider Accepting Patients Flag"",
+					NULL as ""Provider Primary POS""
+				FROM mem
+				
+				UNION ALL BY NAME
+				
+				SELECT 
+					nvl(loc_risk_owner,'Unknown') AS ""Risk Pool"",
+					latitude AS ""Latitude"",
+					longitude AS ""Longitude"",
+					'Provider' AS ""Type"",
+					NULL AS ""Member ID"",
+					nvl(unique_provider_id,'Unknown') AS ""Provider ID"",
+					NULL AS ""Member Race"",
+					nvl(unique_provider_id,'Unknown') AS ""Combined ID"",
+					NULL AS ""Member Ethnicity"",
+					nvl(provider_ethnicity,'Unknown') AS ""Provider Ethnicity"",
+					nvl(provider_in_out_network,'Unknown') AS ""Provider In/Out Network"",
+					nvl(provider_gender,'Unknown') AS ""Provider Gender"",
+					NULL AS ""Member Gender"",
+					CASE WHEN provider_age <= 19 THEN '<20'
+						WHEN provider_age<=24 THEN '20-24'
+						WHEN provider_age<=29 THEN '25-29'
+						WHEN provider_age<=34 THEN '30-34'
+						WHEN provider_age<=39 THEN '35-39' 
+						WHEN provider_age<=44 THEN '40-44'
+						WHEN provider_age<=49 THEN '45-49'
+						WHEN provider_age<=54 THEN '50-54'
+						WHEN provider_age<=59 THEN '55-59'
+						WHEN provider_age<=64 THEN '60-64'
+						ELSE '65+'
+						END AS ""Provider Age"",
+					nvl(pos_county_nm,'Unknown') AS ""Combined County"",
+					nvl(pos_nm,'Unknown') AS ""POS Name"",
+					nvl(pos_state,'Unknown') AS ""Combined State"",
+					nvl(Pos_addr,'Unknown') AS ""POS Address"",
+					nvl(pos_city,'Unknown') as ""POS City"",
+					nvl(loc_pcg,'Unknown') AS ""Provider Contract Group"",
+					NULL AS ""Member Age"",
+					nvl(pcg_type,'Unknown') AS ""Provider Contract Group Type"",
+				    nvl(specialtyname,'Unknown') AS ""Provider Specialty Name"",
+				    nvl(specialtytype,'Unknown') AS ""Provider Specialty Type"",
+				    nvl(specialtygrouping, 'Unknown') AS ""Provider Speialty Grouping"",
+				    NULL AS ""Member Line of Business"",
+				    NULL AS ""Member Market Segment"",
+				    NULL AS ""Member Business Group Type"",
+				    NULL AS ""Member Language"",
+				    nvl(languagename,'Unknown') AS ""Provider Language"",
+				    nvl(network_nm,'Unknown') AS ""Provider Network"",
+				    NULL AS ""Member Network"",
+				    nvl(clinician_title,'Unknown') AS ""Provider License"",
+				    nvl(provider_race,'Unknown') AS ""Provider Race"",
+					nvl(pla_pickable_pcp,'Unknown') AS ""Provider Pickable PCP"",
+					nvl(accepting_patients_flag,'Unknown') AS ""Provider Accepting Patients Flag"",
+					nvl(primary_pos,'N') AS ""Provider Primary POS""
+				FROM provid
+				    ", null, [EnableFolding=true]),
+				    #"Renamed Columns" = Table.RenameColumns(Source,{{"Provider Speialty Grouping", "Provider Specialty Grouping"}}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Renamed Columns","RISK -AAH","RISK - AAH",Replacer.ReplaceText,{"Risk Pool"}),
+				    #"Merged Columns" = Table.CombineColumns(#"Replaced Value",{"POS Address", "POS City"},Combiner.CombineTextByDelimiter(", ", QuoteStyle.None),"Full Address")
+				in
+				    #"Merged Columns"
+				```
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Exception
+

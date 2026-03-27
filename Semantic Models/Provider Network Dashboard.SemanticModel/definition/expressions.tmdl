@@ -1,0 +1,54 @@
+expression 'Snowflake Server' = "quartzbenefits-myconnection.snowflakecomputing.com" meta [IsParameterQuery=true, Type="Any", IsParameterQueryRequired=true]
+	lineageTag: 894c3537-1faa-4711-b73c-a4f6aa525cc1
+	queryGroup: Parameters
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+
+expression 'Snowflake Warehouse' = "WH_ENT_ANALYTICS" meta [IsParameterQuery=true, Type="Any", IsParameterQueryRequired=true]
+	lineageTag: 10028bef-eb23-4fb9-9f94-b90183b55c2f
+	queryGroup: Parameters
+
+	annotation PBI_ResultType = Text
+
+expression 'Snowflake Database - PN' = "TST" meta [IsParameterQuery=true, Type="Any", IsParameterQueryRequired=true]
+	lineageTag: 1d0e4bc0-d8c1-4bdb-b456-2d8dfbdac8dc
+	queryGroup: Parameters
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+
+expression 'Snowflake Database - Claims' = "PROD" meta [IsParameterQuery=true, Type="Any", IsParameterQueryRequired=true]
+	lineageTag: d7efe8cf-01b7-4933-a912-6f9513dec5d9
+	queryGroup: Parameters
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+
+expression 'Snowflake Role' = "R_SF_ENT_ANALYTICS" meta [IsParameterQuery=true, Type="Any", IsParameterQueryRequired=false]
+	lineageTag: c3881330-2d15-4488-9afe-e837960350b5
+	queryGroup: Parameters
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+
+expression 'Snowflake Row Count' = 10000000 meta [IsParameterQuery=true, Type="Any", IsParameterQueryRequired=true]
+	lineageTag: d75884aa-2ffb-401f-bf97-534267f57a58
+	queryGroup: Parameters
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Number
+
+expression 'Snowflake Schema' = "ANALYTICS" meta [IsParameterQuery=true, Type="Any", IsParameterQueryRequired=true]
+	lineageTag: fc2738c8-7b3c-40c3-8915-b54f5a5c6c7c
+	queryGroup: Parameters
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+
